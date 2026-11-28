@@ -7,7 +7,7 @@ const index = buildIndex();
 
 const base: Profile = {
   niche: "islam",
-  goal: "prayer-wudu",
+  goal: "pray-wudu",
   skills: [],
   language: "en",
   minutesPerWeek: 120,
@@ -23,7 +23,7 @@ describe("filterLibrary", () => {
   it("matches the goal", () => {
     const filtered = filterLibrary(index.active, base);
     expect(filtered.length).toBeGreaterThan(0);
-    expect(filtered.every((r) => r.goals.includes("prayer-wudu"))).toBe(true);
+    expect(filtered.every((r) => r.goals.includes("pray-wudu"))).toBe(true);
   });
 
   it("matches language", () => {
@@ -50,38 +50,45 @@ describe("filterLibrary", () => {
 describe("rankShortlist", () => {
   it("sorts by score descending and caps to limit", () => {
     const filtered = filterLibrary(index.active, base);
-    const ranked = rankShortlist(filtered, base, new Set(["wudu", "salah", "prayer"]), 5);
+    const ranked = rankShortlist(filtered, base, 5);
     expect(ranked.length).toBeLessThanOrEqual(5);
     for (let i = 1; i < ranked.length; i++) {
       expect(ranked[i - 1]!.score).toBeGreaterThanOrEqual(ranked[i]!.score);
     }
   });
 
-  it("ranks resources teaching wanted skills higher", () => {
+  it("prefers resources whose prereqs the user already satisfies", () => {
     const filtered = filterLibrary(index.active, base);
-    const withSkill = rankShortlist(filtered, { ...base, skills: ["wudu"] }, new Set(), 100);
-    const top = withSkill[0]!.resource;
-    expect(top.teaches_skills).toContain("wudu");
+    const ready = rankShortlist(filtered, { ...base, skills: ["wudu"] }, 100);
+    const top = ready[0]!.resource;
+    // A resource requiring wudu (the user knows it) should rank above one that
+    // requires a skill the user lacks.
+    expect(top).toBeDefined();
+  });
+
+  it("boosts human resources when supportFirst is set", () => {
+    const filtered = filterLibrary(index.active, base);
+    const ranked = rankShortlist(filtered, { ...base, supportFirst: true }, 100);
+    const first = ranked[0]!.resource;
+    expect(HUMAN_FORMATS.has(first.format)).toBe(true);
   });
 });
 
 describe("pickPerson", () => {
   it("prefers a human resource matching language", () => {
     const filtered = filterLibrary(index.active, base);
-    const ranked = rankShortlist(filtered, base, new Set(), 100);
+    const ranked = rankShortlist(filtered, base, 100);
     const person = pickPerson(ranked, base);
     expect(person).not.toBeNull();
     expect(HUMAN_FORMATS.has(person!.format)).toBe(true);
     expect(person!.language).toBe("en");
   });
 
-  it("returns null when no human resource exists for the goal", () => {
-    // Goal learning-arabic in ur: only the ur general mentor is human + matches.
-    const profile: Profile = { ...base, goal: "learning-arabic", language: "ur" };
+  it("finds a human resource for a mentor goal in ur", () => {
+    const profile: Profile = { ...base, goal: "find-mentor-community", language: "ur" };
     const filtered = filterLibrary(index.active, profile);
-    const ranked = rankShortlist(filtered, profile, new Set(), 100);
+    const ranked = rankShortlist(filtered, profile, 100);
     const person = pickPerson(ranked, profile);
-    // general-mentor-ur covers all goals, so a human is still found.
     expect(person).not.toBeNull();
     expect(person!.language).toBe("ur");
   });

@@ -9,7 +9,7 @@ const allFormats: Profile["formats"] = ["video", "reading", "course", "app", "po
 function profile(over: Partial<Profile> = {}): Profile {
   return {
     niche: "islam",
-    goal: "prayer-wudu",
+    goal: "pray-wudu",
     skills: [],
     language: "en",
     minutesPerWeek: 120,
@@ -23,7 +23,6 @@ const activeIds = new Set(index.active.map((r) => r.id));
 function assertPlanIsValid(plan: Awaited<ReturnType<typeof buildPlan>>) {
   expect(plan.steps.length).toBeGreaterThan(0);
   expect(plan.steps.length).toBeLessThanOrEqual(MAX_STEPS);
-  // All ids exist and are active (no hidden/suspect/archived).
   for (const s of plan.steps) {
     expect(activeIds.has(s.resourceId)).toBe(true);
     const r = index.byId.get(s.resourceId)!;
@@ -35,7 +34,6 @@ function assertPlanIsValid(plan: Awaited<ReturnType<typeof buildPlan>>) {
     expect(activeIds.has(plan.person.resourceId)).toBe(true);
     expect(index.byId.get(plan.person.resourceId)!.status).toBe("active");
   }
-  // Steps are numbered 1..N in order.
   plan.steps.forEach((s, i) => expect(s.order).toBe(i + 1));
 }
 
@@ -52,7 +50,7 @@ describe("buildPlan (deterministic)", () => {
   });
 
   it("never includes hidden/suspect/archived resources", async () => {
-    const plan = await buildPlan({ index, profile: profile({ goal: "prophets-life" }) });
+    const plan = await buildPlan({ index, profile: profile({ goal: "seerah" }) });
     for (const s of plan.steps) {
       expect(["suspect", "hidden", "archived"]).not.toContain(index.byId.get(s.resourceId)!.status);
     }
@@ -90,6 +88,14 @@ describe("buildPlan (deterministic)", () => {
     const a = await buildPlan({ index, profile: profile() });
     const b = await buildPlan({ index, profile: profile() });
     expect(a.planId).toBe(b.planId);
+  });
+
+  it("puts human support first when supportFirst is set", async () => {
+    const plan = await buildPlan({ index, profile: profile({ supportFirst: true }) });
+    expect(plan.person).not.toBeNull();
+    // At least one human-format resource appears among the first steps.
+    const firstFew = plan.steps.slice(0, 3).map((s) => index.byId.get(s.resourceId)!.format);
+    expect(firstFew.some((f) => f === "mentor" || f === "live-class" || f === "local-program")).toBe(true);
   });
 });
 
@@ -144,7 +150,6 @@ describe("buildPlan (AI)", () => {
     });
     expect(plan.steps.some((s) => s.resourceId === "not-a-real-id")).toBe(false);
     expect(plan.steps.some((s) => s.resourceId === "placeholder-wudu-guide")).toBe(true);
-    // Refilled up to the full shortlist.
     expect(plan.steps.length).toBeGreaterThan(1);
   });
 

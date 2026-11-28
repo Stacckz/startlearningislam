@@ -8,7 +8,7 @@ const baseResource = {
   creator: "Test Creator",
   summary: "A test resource.",
   topics: ["topic"],
-  goals: ["prayer-wudu"],
+  goals: ["pray-wudu"],
   level: "beginner",
   prereq_skills: [],
   teaches_skills: ["wudu"],
@@ -77,7 +77,7 @@ describe("LibrarySchema", () => {
 describe("PlanRequestSchema", () => {
   const valid = {
     niche: "islam",
-    goal: "prayer-wudu",
+    goal: "pray-wudu",
     skills: ["wudu"],
     language: "en",
     minutesPerWeek: 120,

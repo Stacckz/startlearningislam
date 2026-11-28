@@ -1,4 +1,5 @@
 // Shared domain types. Pure TypeScript — no Workers/Node-specific globals.
+import type { z } from "zod";
 
 export type Level = "absolute-beginner" | "beginner" | "intermediate" | "advanced";
 
@@ -55,9 +56,10 @@ export interface Resource {
 
 export interface Goal {
   code: string;
-  title: string;
+  label: string;
   description: string;
-  topics: string[];
+  icon: string;
+  topics?: string[];
 }
 
 export interface Skill {
@@ -65,6 +67,33 @@ export interface Skill {
   name: string;
   description: string;
   prerequisites: string[];
+}
+
+export interface LanguageEntry {
+  code: string;
+  label: string;
+}
+
+export interface TimeBucket {
+  code: string;
+  label: string;
+  minutesPerWeek: number;
+}
+
+export interface Constants {
+  niche: string;
+  version: number;
+  languages: LanguageEntry[];
+  formats: ResourceFormat[];
+  traditions: Tradition[];
+  regions: string[];
+  timeBuckets: TimeBucket[];
+  defaults: {
+    language: string;
+    minutesPerWeek: number;
+    tradition: Tradition;
+    formats: ResourceFormat[];
+  };
 }
 
 export interface LibraryIndex {
@@ -82,9 +111,15 @@ export interface LibraryIndex {
   skillsById: Map<string, Skill>;
   /** Goals keyed by code. */
   goalsById: Map<string, Goal>;
+  /** Constants (languages, formats, traditions, regions, time buckets, defaults). */
+  constants: Constants;
+  /** Runtime schema for the incoming profile (enums built from config). */
+  profileSchema: z.ZodType<Profile>;
+  /** The validated questions config (version/start/nodes). */
+  questions: { version: number; start: string; nodes: Record<string, unknown> };
 }
 
-/** The normalized, privacy-safe profile sent to the API. No free text, no identity labels. */
+/** The normalized, privacy-safe profile. No free text, no identity labels. */
 export interface Profile {
   niche: string;
   goal: string;
@@ -93,7 +128,8 @@ export interface Profile {
   minutesPerWeek: number;
   formats: ResourceFormat[];
   tradition?: Tradition;
-  level?: Level;
+  supportFirst?: boolean;
+  region?: string;
 }
 
 export interface PlanStep {

@@ -1,88 +1,343 @@
 {
-  "niche": "islam",
+  "version": 1,
   "start": "goal",
   "nodes": {
     "goal": {
-      "id": "goal",
-      "question": "What would you like to learn first?",
       "type": "single",
+      "prompt": "What would you like to learn first?",
       "options": [
-        { "label": "How to pray and wudu", "set": { "goal": "prayer-wudu" }, "next": "time" },
-        { "label": "Arabic letters", "set": { "goal": "arabic-letters" }, "next": "time" },
-        { "label": "Quran reading and tajweed", "set": { "goal": "quran-reading-tajweed" }, "next": "time" },
-        { "label": "Quran memorization", "set": { "goal": "quran-memorization" }, "next": "time" },
-        { "label": "Understanding the Quran", "set": { "goal": "quran-understanding" }, "next": "time" },
-        { "label": "The names of Allah", "set": { "goal": "names-of-allah" }, "next": "time" },
-        { "label": "Basics of belief and halal/haram", "set": { "goal": "belief-halal-haram" }, "next": "time" },
-        { "label": "The Prophet's life", "set": { "goal": "prophets-life" }, "next": "time" },
-        { "label": "Finding mentors and community", "set": { "goal": "mentors-community" }, "next": "time" },
-        { "label": "Learning Arabic", "set": { "goal": "learning-arabic" }, "next": "time" }
+        { "id": "pray-wudu", "label": "Learn to pray and do wudu", "sets": { "goal": "pray-wudu" }, "next": "pray-wudu-check" },
+        { "id": "arabic-letters", "label": "Learn the Arabic letters", "sets": { "goal": "arabic-letters" }, "next": "arabic-letters-check" },
+        { "id": "quran-reading-tajweed", "label": "Read the Quran with tajweed", "sets": { "goal": "quran-reading-tajweed" }, "next": "quran-reading-check" },
+        { "id": "memorize-quran", "label": "Memorize the Quran", "sets": { "goal": "memorize-quran" }, "next": "memorize-check" },
+        { "id": "understand-quran", "label": "Understand the Quran", "sets": { "goal": "understand-quran" }, "next": "understand-check" },
+        { "id": "names-of-allah", "label": "Learn the names of Allah", "sets": { "goal": "names-of-allah" }, "next": "names-check" },
+        { "id": "belief-halal-haram", "label": "Belief and what is halal and haram", "sets": { "goal": "belief-halal-haram" }, "next": "belief-check" },
+        { "id": "seerah", "label": "The life of the Prophet", "sets": { "goal": "seerah" }, "next": "seerah-check" },
+        { "id": "find-mentor-community", "label": "Find a teacher or community", "sets": { "goal": "find-mentor-community" }, "next": "mentor-kind" },
+        { "id": "learn-arabic-language", "label": "Learn the Arabic language", "sets": { "goal": "learn-arabic-language" }, "next": "arabic-language-check" }
+      ]
+    },
+
+    "pray-wudu-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "pray-wudu-arabic",
+      "options": [
+        { "id": "can-wudu", "label": "I can do wudu (the washing before prayer) on my own", "adds": ["wudu"] },
+        { "id": "know-positions", "label": "I know the prayer positions (standing, bowing, prostrating)", "adds": ["prayer-movements"] },
+        { "id": "know-fatiha", "label": "I know Surah Al-Fatihah by heart", "adds": ["fatiha"] },
+        { "id": "know-short-surah", "label": "I know a short surah (chapter) by heart", "adds": ["short-surahs"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "pray-wudu-arabic": {
+      "type": "single",
+      "prompt": "When you pray, how much can you say in Arabic?",
+      "helper": "You do not need to read Arabic to pray. Many people learn the words by ear.",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "nothing-yet", "label": "Nothing yet", "adds": [] },
+        { "id": "fatiha-only", "label": "Al-Fatihah only", "adds": ["fatiha"] },
+        { "id": "fatiha-and-surah", "label": "Al-Fatihah and a short surah", "adds": ["fatiha", "short-surahs"] },
+        { "id": "can-read", "label": "I can read Arabic too", "adds": ["letters-joined", "fatiha", "short-surahs"] }
+      ]
+    },
+
+    "arabic-letters-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "letters-alone", "label": "I know the letters on their own", "adds": ["letters-isolated"] },
+        { "id": "letters-joined", "label": "I can read letters joined into words", "adds": ["letters-joined"] },
+        { "id": "vowel-marks", "label": "I can read with vowel marks", "adds": ["short-vowels"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "quran-reading-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "quran-reading-follow",
+      "options": [
+        { "id": "know-letters", "label": "I know the Arabic letters", "adds": ["letters-isolated"] },
+        { "id": "joined-words", "label": "I can read letters joined into words", "adds": ["letters-joined"] },
+        { "id": "vowels", "label": "I can read with vowel marks", "adds": ["short-vowels"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "quran-reading-follow": {
+      "type": "single",
+      "prompt": "Can you read the Quran out loud right now?",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "fluently", "label": "Yes, fairly fluently", "adds": ["fluent-reading"] },
+        { "id": "slowly", "label": "I can sound out the letters slowly", "adds": ["letters-joined"] },
+        { "id": "not-yet", "label": "Not yet", "adds": [] }
+      ]
+    },
+
+    "memorize-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "memorize-method",
+      "options": [
+        { "id": "know-fatiha", "label": "I know Surah Al-Fatihah by heart", "adds": ["fatiha"] },
+        { "id": "know-short-surahs", "label": "I know a few short surahs by heart", "adds": ["short-surahs"] },
+        { "id": "read-letters", "label": "I can read the Arabic letters", "adds": ["letters-joined"] },
+        { "id": "read-fluently", "label": "I can read Arabic fluently", "adds": ["fluent-reading"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "memorize-method": {
+      "type": "single",
+      "prompt": "How do you like to memorize?",
+      "helper": "Some people learn by listening, some by reading from the page. Both work.",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "by-ear", "label": "By listening and repeating", "adds": ["podcast"] },
+        { "id": "from-page", "label": "By reading from the page", "adds": ["reading"] },
+        { "id": "both", "label": "Both", "adds": ["podcast", "reading"] },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "understand-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "understand-follow",
+      "options": [
+        { "id": "read-arabic", "label": "I can read Arabic", "adds": ["letters-joined"] },
+        { "id": "read-translation", "label": "I have read a translation of the Quran", "adds": ["read-translation"] },
+        { "id": "know-word-meanings", "label": "I know the meaning of a few Quranic words", "adds": ["word-meaning-short-surahs"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "understand-follow": {
+      "type": "single",
+      "prompt": "When you read the Quran, do you use a translation in your language?",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "yes", "label": "Yes", "adds": ["read-translation"] },
+        { "id": "no", "label": "No", "adds": [] },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "names-check": {
+      "type": "multi",
+      "prompt": "What do you already know?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "know-tawhid", "label": "The basics of tawhid (the oneness of Allah)", "adds": ["tawhid-basics"] },
+        { "id": "know-some-names", "label": "The meaning of a few names of Allah", "adds": ["ten-to-twenty-names"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "belief-check": {
+      "type": "multi",
+      "prompt": "What do you already know?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "belief-area",
+      "options": [
+        { "id": "pillars-faith", "label": "The pillars of faith (what Muslims believe)", "adds": ["pillars-faith"] },
+        { "id": "pillars-islam", "label": "The pillars of Islam (the main acts of worship)", "adds": ["pillars-islam"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "belief-area": {
+      "type": "single",
+      "prompt": "Which area matters most to you right now?",
+      "helper": "We will not ask about your personal faith. This only helps us pick the most useful resources.",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "food", "label": "Food and drink", "adds": [] },
+        { "id": "money", "label": "Money and work", "adds": [] },
+        { "id": "relationships", "label": "Relationships and family", "adds": [] },
+        { "id": "worship", "label": "Worship", "adds": [] },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "seerah-check": {
+      "type": "multi",
+      "prompt": "What do you already know?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "know-overview", "label": "A short overview of the Prophet's life", "adds": ["short-overview"] },
+        { "id": "know-order", "label": "The main events in order", "adds": ["chronological-seerah"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "mentor-kind": {
+      "type": "single",
+      "prompt": "What kind of help are you looking for?",
+      "skippable": true,
+      "next": "mentor-location",
+      "options": [
+        { "id": "teacher", "label": "A teacher to guide me", "adds": ["find-recitation-teacher"] },
+        { "id": "group", "label": "A study group or friends to learn with", "adds": ["find-study-circle"] },
+        { "id": "both", "label": "Both a teacher and a group", "adds": ["find-recitation-teacher", "find-study-circle"] },
+        { "id": "local", "label": "A local mosque or community", "adds": ["find-masjid-or-group"] },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "mentor-location": {
+      "type": "single",
+      "prompt": "Do you want to connect online or in person, and where are you located?",
+      "helper": "We only use this to suggest programs near you. You can choose \"Online only\" if you prefer.",
+      "skippable": true,
+      "next": "mentor-support",
+      "options": [
+        { "id": "online", "label": "Online only", "sets": { "region": "online" } },
+        { "id": "us", "label": "In person — United States", "sets": { "region": "us" } },
+        { "id": "ca", "label": "In person — Canada", "sets": { "region": "ca" } },
+        { "id": "uk", "label": "In person — United Kingdom", "sets": { "region": "uk" } },
+        { "id": "eu", "label": "In person — Europe", "sets": { "region": "eu" } },
+        { "id": "mena", "label": "In person — Middle East or North Africa", "sets": { "region": "mena" } },
+        { "id": "south-asia", "label": "In person — South Asia", "sets": { "region": "south-asia" } },
+        { "id": "southeast-asia", "label": "In person — Southeast Asia", "sets": { "region": "southeast-asia" } },
+        { "id": "sub-saharan-africa", "label": "In person — Sub-Saharan Africa", "sets": { "region": "sub-saharan-africa" } },
+        { "id": "au-nz", "label": "In person — Australia or New Zealand", "sets": { "region": "au" } },
+        { "id": "other", "label": "In person — somewhere else", "sets": { "region": "other" } },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "mentor-support": {
+      "type": "single",
+      "prompt": "Would you like to talk to a person first?",
+      "helper": "This helps us put human support and helpline resources first in your plan.",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "support-first", "label": "I'm going through a hard time with my faith and would like a person to talk to first", "sets": { "supportFirst": true } },
+        { "id": "no", "label": "No, I'm okay", "adds": [] }
+      ]
+    },
+
+    "arabic-language-check": {
+      "type": "multi",
+      "prompt": "What can you already do?",
+      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
+      "skippable": true,
+      "next": "arabic-language-focus",
+      "options": [
+        { "id": "know-letters", "label": "I know the Arabic letters", "adds": ["letters-joined"] },
+        { "id": "know-words", "label": "I know some common Arabic words", "adds": ["high-frequency-vocab"] },
+        { "id": "read-arabic", "label": "I can read Arabic", "adds": ["fluent-reading"] },
+        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+    "arabic-language-focus": {
+      "type": "single",
+      "prompt": "What is your main goal for Arabic?",
+      "skippable": true,
+      "next": "language",
+      "options": [
+        { "id": "quran", "label": "To understand the Quran", "adds": [] },
+        { "id": "speak", "label": "To speak with people", "adds": [] },
+        { "id": "both", "label": "Both", "adds": [] },
+        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      ]
+    },
+
+    "language": {
+      "type": "single",
+      "prompt": "What language should the resources be in?",
+      "skippable": true,
+      "next": "time",
+      "options": [
+        { "id": "en", "label": "English", "sets": { "language": "en" } },
+        { "id": "es", "label": "Español", "sets": { "language": "es" } },
+        { "id": "fr", "label": "Français", "sets": { "language": "fr" } },
+        { "id": "ar", "label": "العربية", "sets": { "language": "ar" } },
+        { "id": "ur", "label": "اردو", "sets": { "language": "ur" } },
+        { "id": "id", "label": "Bahasa Indonesia", "sets": { "language": "id" } },
+        { "id": "tr", "label": "Türkçe", "sets": { "language": "tr" } },
+        { "id": "vi", "label": "Tiếng Việt", "sets": { "language": "vi" } },
+        { "id": "other", "label": "Another language", "sets": { "language": "other" } }
       ]
     },
     "time": {
-      "id": "time",
-      "question": "How much time can you give each week?",
       "type": "single",
+      "prompt": "About how much time can you give each week?",
+      "skippable": true,
+      "next": "formats",
       "options": [
-        { "label": "Under 1 hour", "set": { "minutesPerWeek": 30 }, "next": "language" },
-        { "label": "1–2 hours", "set": { "minutesPerWeek": 90 }, "next": "language" },
-        { "label": "3–5 hours", "set": { "minutesPerWeek": 240 }, "next": "language" },
-        { "label": "5 or more hours", "set": { "minutesPerWeek": 420 }, "next": "language" }
-      ]
-    },
-    "language": {
-      "id": "language",
-      "question": "What language should the resources be in?",
-      "type": "single",
-      "options": [
-        { "label": "English", "set": { "language": "en" }, "next": "formats" },
-        { "label": "Arabic", "set": { "language": "ar" }, "next": "formats" },
-        { "label": "Urdu", "set": { "language": "ur" }, "next": "formats" },
-        { "label": "Other", "set": { "language": "other" }, "next": "formats" }
+        { "id": "little", "label": "About 1 hour a week", "sets": { "minutesPerWeek": 60 } },
+        { "id": "some", "label": "2–3 hours a week", "sets": { "minutesPerWeek": 150 } },
+        { "id": "lots", "label": "4 or more hours a week", "sets": { "minutesPerWeek": 300 } }
       ]
     },
     "formats": {
-      "id": "formats",
-      "question": "Which formats do you prefer? (pick any)",
       "type": "multi",
+      "prompt": "How do you like to learn?",
+      "helper": "Pick as many as you like. We will match resources to your preferences.",
+      "skippable": true,
+      "next": {
+        "rules": [
+          { "when": { "goalIn": ["pray-wudu", "memorize-quran", "quran-reading-tajweed"] }, "to": "tradition" }
+        ],
+        "default": "END"
+      },
       "options": [
-        { "label": "Video", "add": { "formats": ["video"] }, "next": "reading" },
-        { "label": "Reading", "add": { "formats": ["reading"] }, "next": "reading" },
-        { "label": "Course", "add": { "formats": ["course"] }, "next": "reading" },
-        { "label": "App", "add": { "formats": ["app"] }, "next": "reading" },
-        { "label": "Podcast", "add": { "formats": ["podcast"] }, "next": "reading" },
-        { "label": "Live class / mentor", "add": { "formats": ["live-class", "mentor", "local-program"] }, "next": "reading" },
-        { "label": "No preference", "add": { "formats": [] }, "next": "reading" }
-      ]
-    },
-    "reading": {
-      "id": "reading",
-      "question": "Can you read Arabic script?",
-      "type": "single",
-      "options": [
-        { "label": "Not yet", "addSkills": ["arabic-alphabet"], "next": "tradition" },
-        { "label": "A little", "addSkills": ["arabic-reading"], "next": "tradition" },
-        { "label": "Yes, comfortably", "addSkills": ["arabic-reading", "quran-vocabulary"], "next": "tradition" }
+        { "id": "video", "label": "Videos", "adds": ["video"] },
+        { "id": "reading", "label": "Reading", "adds": ["reading"] },
+        { "id": "course", "label": "Structured courses", "adds": ["course"] },
+        { "id": "app", "label": "Apps", "adds": ["app"] },
+        { "id": "live-class", "label": "Live classes", "adds": ["live-class"] },
+        { "id": "mentor", "label": "A mentor or teacher", "adds": ["mentor"] },
+        { "id": "podcast", "label": "Podcasts", "adds": ["podcast"] },
+        { "id": "local-program", "label": "Local in-person programs", "adds": ["local-program"] },
+        { "id": "no-preference", "label": "No preference", "adds": [] }
       ]
     },
     "tradition": {
-      "id": "tradition",
-      "question": "Do you follow a particular school or tradition? (optional)",
       "type": "single",
+      "prompt": "Some details of prayer differ between traditions. Do you follow a particular tradition, or are you not sure?",
+      "helper": "Not sure is fine. A tradition (madhab) is a school of Islamic thought. We will not tell you which to pick.",
+      "skippable": true,
+      "next": "END",
       "options": [
-        { "label": "Hanafi", "set": { "tradition": "hanafi" }, "next": "done" },
-        { "label": "Maliki", "set": { "tradition": "maliki" }, "next": "done" },
-        { "label": "Shafi'i", "set": { "tradition": "shafii" }, "next": "done" },
-        { "label": "Hanbali", "set": { "tradition": "hanbali" }, "next": "done" },
-        { "label": "Shia", "set": { "tradition": "shia" }, "next": "done" },
-        { "label": "No preference", "set": { "tradition": "general" }, "next": "done" }
+        { "id": "hanafi", "label": "Hanafi", "sets": { "tradition": "hanafi" } },
+        { "id": "maliki", "label": "Maliki", "sets": { "tradition": "maliki" } },
+        { "id": "shafii", "label": "Shafi'i", "sets": { "tradition": "shafii" } },
+        { "id": "hanbali", "label": "Hanbali", "sets": { "tradition": "hanbali" } },
+        { "id": "shia", "label": "Shia (Ja'fari)", "sets": { "tradition": "shia" } },
+        { "id": "not-sure", "label": "I'm not sure", "sets": { "tradition": "unstated" } }
       ]
-    },
-    "done": {
-      "id": "done",
-      "question": null,
-      "type": "terminal",
-      "options": []
     }
   }
 }

@@ -1,0 +1,60 @@
+{
+  "niche": "islam",
+  "version": 1,
+  "languages": [
+    { "code": "en", "label": "English" },
+    { "code": "es", "label": "Español" },
+    { "code": "fr", "label": "Français" },
+    { "code": "ar", "label": "العربية" },
+    { "code": "ur", "label": "اردو" },
+    { "code": "id", "label": "Bahasa Indonesia" },
+    { "code": "tr", "label": "Türkçe" },
+    { "code": "vi", "label": "Tiếng Việt" },
+    { "code": "other", "label": "Another language" }
+  ],
+  "formats": [
+    "video",
+    "reading",
+    "course",
+    "app",
+    "live-class",
+    "mentor",
+    "podcast",
+    "local-program"
+  ],
+  "traditions": [
+    "general",
+    "hanafi",
+    "maliki",
+    "shafii",
+    "hanbali",
+    "shia",
+    "unstated"
+  ],
+  "regions": [
+    "online",
+    "worldwide",
+    "us",
+    "ca",
+    "uk",
+    "eu",
+    "au",
+    "nz",
+    "mena",
+    "south-asia",
+    "southeast-asia",
+    "sub-saharan-africa",
+    "other"
+  ],
+  "time_buckets": [
+    { "code": "little", "label": "About 1 hour a week", "minutesPerWeek": 60 },
+    { "code": "some", "label": "2–3 hours a week", "minutesPerWeek": 150 },
+    { "code": "lots", "label": "4 or more hours a week", "minutesPerWeek": 300 }
+  ],
+  "defaults": {
+    "language": "en",
+    "minutesPerWeek": 60,
+    "tradition": "unstated",
+    "formats": []
+  }
+}

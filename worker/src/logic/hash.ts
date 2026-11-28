@@ -40,7 +40,8 @@ export function profileKey(p: {
   minutesPerWeek: number;
   formats: string[];
   tradition?: string;
-  level?: string;
+  supportFirst?: boolean;
+  region?: string;
 }): string {
   const skills = [...p.skills].sort().join(",");
   const formats = [...p.formats].sort().join(",");
@@ -52,6 +53,7 @@ export function profileKey(p: {
     p.minutesPerWeek,
     formats,
     p.tradition ?? "",
-    p.level ?? "",
+    p.supportFirst ? "1" : "",
+    p.region ?? "",
   ]);
 }

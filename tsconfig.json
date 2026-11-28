@@ -15,5 +15,5 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["worker/src/**/*", "tests/**/*", "vitest.config.ts"]
+  "include": ["worker/src/**/*", "tests/**/*", "packages/quiz-engine/src/**/*", "vitest.config.ts"]
 }

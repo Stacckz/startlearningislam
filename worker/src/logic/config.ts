@@ -1,19 +1,27 @@
-// Loads and validates the niche config + library, and builds the LibraryIndex
-// used by the ranking and plan logic. The JSON is bundled in at build time
-// (source of truth lives in the repo, not at runtime).
+// Loads and validates the niche config + library, and builds the LibraryIndex.
+import type { z } from "zod";
+import { z as zz } from "zod";
 import goalsJson from "../../../config/islam/goals.json";
 import skillsJson from "../../../config/islam/skills.json";
 import questionsJson from "../../../config/islam/questions.json";
+import constantsJson from "../../../config/islam/constants.json";
 import libraryJson from "../../../library/resources.json";
-import type { z } from "zod";
 import {
+  ConstantsSchema,
   GoalsConfigSchema,
   LibrarySchema,
   QuestionsConfigSchema,
   SkillsConfigSchema,
 } from "./schema";
 import { libraryVersion } from "./hash";
-import type { Goal, LibraryIndex, Resource } from "./types";
+import type {
+  Constants,
+  Goal,
+  LibraryIndex,
+  Profile,
+  Resource,
+  Skill,
+} from "./types";
 
 function parseOrThrow<T>(schema: z.ZodType<T>, data: unknown, label: string): T {
   const result = schema.safeParse(data);
@@ -36,9 +44,7 @@ export function validateLibrary(
   const errors: string[] = [];
   const seen = new Set<string>();
   for (const r of resources) {
-    if (seen.has(r.id)) {
-      errors.push(`duplicate resource id: ${r.id}`);
-    }
+    if (seen.has(r.id)) errors.push(`duplicate resource id: ${r.id}`);
     seen.add(r.id);
     for (const g of r.goals) {
       if (!goalCodes.has(g)) errors.push(`resource ${r.id}: unknown goal code "${g}"`);
@@ -53,29 +59,119 @@ export function validateLibrary(
   return errors;
 }
 
+/**
+ * Detect cycles in the skill prerequisite DAG. Returns a list of problem
+ * descriptions (empty = acyclic).
+ */
+export function validateSkillDag(skills: Skill[]): string[] {
+  const errors: string[] = [];
+  const byCode = new Map(skills.map((s) => [s.code, s]));
+  const codes = new Set(byCode.keys());
+
+  for (const s of skills) {
+    for (const p of s.prerequisites) {
+      if (!codes.has(p)) {
+        errors.push(`skill ${s.code}: unknown prerequisite "${p}"`);
+      }
+    }
+  }
+
+  // Cycle detection via DFS (three-color).
+  const WHITE = 0;
+  const GRAY = 1;
+  const BLACK = 2;
+  const color = new Map<string, number>();
+
+  function visit(code: string, stack: string[]): void {
+    color.set(code, GRAY);
+    stack.push(code);
+    const skill = byCode.get(code);
+    if (skill) {
+      for (const p of skill.prerequisites) {
+        const c = color.get(p) ?? WHITE;
+        if (c === GRAY) {
+          const cycle = [...stack.slice(stack.indexOf(p)), p].join(" -> ");
+          errors.push(`skill prerequisite cycle: ${cycle}`);
+        } else if (c === WHITE && codes.has(p)) {
+          visit(p, stack);
+        }
+      }
+    }
+    stack.pop();
+    color.set(code, BLACK);
+  }
+
+  for (const code of codes) {
+    if ((color.get(code) ?? WHITE) === WHITE) visit(code, []);
+  }
+
+  return [...new Set(errors)];
+}
+
+function buildProfileSchema(
+  constants: Constants,
+  goalCodes: Set<string>,
+  skillCodes: Set<string>,
+): z.ZodType<Profile> {
+  const languageCodes = constants.languages.map((l) => l.code);
+  const formatCodes = constants.formats;
+  const traditionCodes = constants.traditions;
+  const regionCodes = constants.regions;
+
+  const enumOf = <T extends readonly string[]>(values: T) =>
+    zz.enum(values as unknown as [string, ...string[]]);
+
+  return zz
+    .object({
+      niche: zz.literal(constants.niche),
+      goal: enumOf([...goalCodes] as string[]),
+      skills: zz.array(enumOf([...skillCodes] as string[])).max(50).default([]),
+      language: enumOf(languageCodes),
+      minutesPerWeek: zz.number().int().min(5).max(10080),
+      formats: zz.array(enumOf(formatCodes)).min(1).max(formatCodes.length),
+      tradition: enumOf(traditionCodes).optional(),
+      supportFirst: zz.boolean().optional(),
+      region: enumOf(regionCodes).optional(),
+    })
+    .strict() as unknown as z.ZodType<Profile>;
+}
+
 export function buildIndex(): LibraryIndex {
   const goalsConfig = parseOrThrow(GoalsConfigSchema, goalsJson, "config/islam/goals.json");
   const skillsConfig = parseOrThrow(SkillsConfigSchema, skillsJson, "config/islam/skills.json");
-  // questions.json is validated on load but not used by the backend plan path.
-  parseOrThrow(QuestionsConfigSchema, questionsJson, "config/islam/questions.json");
-
+  const questionsConfig = parseOrThrow(QuestionsConfigSchema, questionsJson, "config/islam/questions.json");
+  const constantsRaw = parseOrThrow(ConstantsSchema, constantsJson, "config/islam/constants.json");
   const library = parseOrThrow(LibrarySchema, libraryJson, "library/resources.json");
+
+  const constants: Constants = {
+    niche: constantsRaw.niche,
+    version: constantsRaw.version,
+    languages: constantsRaw.languages,
+    formats: constantsRaw.formats,
+    traditions: constantsRaw.traditions,
+    regions: constantsRaw.regions,
+    timeBuckets: constantsRaw.time_buckets,
+    defaults: constantsRaw.defaults,
+  };
 
   const goalCodes = new Set(goalsConfig.goals.map((g) => g.code));
   const skillCodes = new Set(skillsConfig.skills.map((s) => s.code));
 
-  const errors = validateLibrary(library.resources, goalCodes, skillCodes);
+  const errors = [
+    ...validateLibrary(library.resources as Resource[], goalCodes, skillCodes),
+    ...validateSkillDag(skillsConfig.skills as Skill[]),
+  ];
   if (errors.length > 0) {
-    throw new Error(`library cross-reference errors:\n${errors.join("\n")}`);
+    throw new Error(`config cross-reference errors:\n${errors.join("\n")}`);
   }
 
   const byId = new Map<string, Resource>();
-  for (const r of library.resources) byId.set(r.id, r);
+  for (const r of library.resources) byId.set(r.id, r as Resource);
 
-  const skillsById = new Map(skillsConfig.skills.map((s) => [s.code, s]));
-  const goalsById = new Map<string, Goal>(goalsConfig.goals.map((g) => [g.code, g]));
+  const skillsById = new Map<string, Skill>(skillsConfig.skills.map((s) => [s.code, s as Skill]));
+  const goalsById = new Map<string, Goal>(goalsConfig.goals.map((g) => [g.code, g as Goal]));
 
-  const active = library.resources.filter((r) => r.status === "active");
+  const active = (library.resources as Resource[]).filter((r) => r.status === "active");
 
   return {
     niche: library.niche,
@@ -86,5 +182,8 @@ export function buildIndex(): LibraryIndex {
     skillCodes,
     skillsById,
     goalsById,
+    constants,
+    profileSchema: buildProfileSchema(constants, goalCodes, skillCodes),
+    questions: questionsConfig,
   };
 }

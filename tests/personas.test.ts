@@ -8,42 +8,40 @@ const allFormats: Profile["formats"] = ["video", "reading", "course", "app", "po
 const activeIds = new Set(index.active.map((r) => r.id));
 
 const goals = [
-  "prayer-wudu",
+  "pray-wudu",
   "arabic-letters",
   "quran-reading-tajweed",
-  "quran-memorization",
-  "quran-understanding",
+  "memorize-quran",
+  "understand-quran",
   "names-of-allah",
   "belief-halal-haram",
-  "prophets-life",
-  "mentors-community",
-  "learning-arabic",
+  "seerah",
+  "find-mentor-community",
+  "learn-arabic-language",
 ];
 const languages = ["en", "ar", "ur"];
 const skillSets: string[][] = [
   [],
-  ["wudu", "salah"],
-  ["arabic-alphabet"],
-  ["arabic-reading"],
-  ["arabic-reading", "tajweed"],
-  ["arabic-reading", "quran-vocabulary"],
+  ["wudu", "prayer-movements"],
+  ["letters-isolated"],
+  ["letters-joined"],
+  ["letters-joined", "basic-tajweed"],
+  ["letters-joined", "word-meaning-short-surahs"],
   ["wudu"],
-  ["aqeedah-basics"],
-  ["aqeedah-basics", "fiqh-basics"],
-  ["arabic-reading", "arabic-grammar"],
-  ["duaa"],
-  ["seerah-basics"],
-  ["arabic-reading", "hifz-foundations"],
+  ["tawhid-basics"],
+  ["tawhid-basics", "core-rulings-food-money-daily"],
+  ["letters-joined", "simple-grammar"],
+  ["core-duas"],
+  ["short-overview"],
+  ["letters-joined", "short-surahs-by-ear"],
 ];
-const times = [30, 90, 240, 420];
+const times = [60, 150, 300];
 const traditions: (Profile["tradition"] | undefined)[] = [undefined, "general", "hanafi", "shia"];
-const levels: (Profile["level"] | undefined)[] = [undefined, "absolute-beginner", "beginner", "intermediate"];
 
 function makePersonas(): Profile[] {
   const personas: Profile[] = [];
   for (let i = 0; i < 50; i++) {
     const tradition = traditions[i % traditions.length];
-    const level = levels[i % levels.length];
     personas.push({
       niche: "islam",
       goal: goals[i % goals.length]!,
@@ -52,22 +50,21 @@ function makePersonas(): Profile[] {
       minutesPerWeek: times[i % times.length]!,
       formats: allFormats,
       ...(tradition ? { tradition } : {}),
-      ...(level ? { level } : {}),
     });
   }
-  // Two explicit "odd combination" personas from the spec.
+  // Two explicit "odd combination" personas from the brief.
   personas[0] = {
     niche: "islam",
     goal: "quran-reading-tajweed",
-    skills: ["wudu", "salah"], // can pray but can't read Arabic
+    skills: ["wudu", "prayer-movements"], // can pray but can't read Arabic
     language: "en",
     minutesPerWeek: 90,
     formats: allFormats,
   };
   personas[1] = {
     niche: "islam",
-    goal: "prayer-wudu",
-    skills: ["arabic-reading", "quran-vocabulary"], // reads Arabic but doesn't know prayer
+    goal: "pray-wudu",
+    skills: ["letters-joined", "word-meaning-short-surahs"], // reads Arabic but doesn't know prayer
     language: "en",
     minutesPerWeek: 60,
     formats: allFormats,
@@ -79,7 +76,7 @@ const failingFetch = (async () => {
   throw new Error("AI unavailable");
 }) as unknown as typeof fetch;
 
-describe("persona suite (50 profiles)", () => {
+describe("plan persona suite (50 profiles)", () => {
   const personas = makePersonas();
 
   it("generates exactly 50 personas", () => {
@@ -90,22 +87,18 @@ describe("persona suite (50 profiles)", () => {
     it(`persona #${i}: goal=${p.goal} lang=${p.language} skills=[${p.skills.join(",")}]`, async () => {
       const plan = await buildPlan({ index, profile: p });
 
-      // All ids exist.
       for (const s of plan.steps) {
         expect(activeIds.has(s.resourceId), `unknown id ${s.resourceId}`).toBe(true);
       }
-      // Steps within max.
       expect(plan.steps.length).toBeLessThanOrEqual(MAX_STEPS);
-      // A human option is included.
       expect(plan.person).not.toBeNull();
-      // No hidden resources (only active).
       for (const s of plan.steps) {
         expect(index.byId.get(s.resourceId)!.status).toBe("active");
       }
       if (plan.person) {
         expect(index.byId.get(plan.person.resourceId)!.status).toBe("active");
       }
-      // Prerequisites respected: no step requires a skill taught by a later step.
+      // Prerequisites respected.
       const pos = new Map<string, number>();
       for (const s of p.skills) pos.set(s, 0);
       plan.steps.forEach((s) => {

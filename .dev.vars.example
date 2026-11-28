@@ -4,7 +4,6 @@
 # --- AI ---
 GEMINI_API_KEY=
 # Model id. Paid tier only (data is not used to improve products).
-# Default in code: gemini-3.5-flash-lite (current Flash-Lite class, callable by new keys).
 GEMINI_MODEL=gemini-3.5-flash-lite
 # "true" enables the Gemini step; "false"/unset falls back to deterministic ordering.
 GEMINI_ENABLED=false
@@ -16,11 +15,15 @@ RESEND_FROM=
 
 # --- Bot protection ---
 TURNSTILE_SECRET_KEY=
-# TURNSTILE_SITE_KEY is used by the front end only.
+# TURNSTILE_SITE_KEY (front end): 0x4AAAAAAGWk8wEiqYY08Quj
 
 # --- Report endpoint (GitHub Issues) ---
 GITHUB_TOKEN=
 GITHUB_REPO=Stacckz/startlearningislam
+
+# --- Discovery (scripts) ---
+BRAVE_API_KEY=
+YOUTUBE_API_KEY=
 
 # --- CORS ---
 ALLOWED_ORIGIN=https://startlearningislam.com

@@ -1,42 +1,20 @@
-// Zod schemas for the library, config, and API inputs. All inputs are treated as untrusted.
+// Zod schemas for the library, config, and API inputs. All inputs are untrusted.
 import { z } from "zod";
 
 // ---------------------------------------------------------------------------
-// Enums shared across the library and the API
+// Enums shared across the library and config
 // ---------------------------------------------------------------------------
 
-export const LEVELS = [
-  "absolute-beginner",
-  "beginner",
-  "intermediate",
-  "advanced",
-] as const;
+export const LEVELS = ["absolute-beginner", "beginner", "intermediate", "advanced"] as const;
 export const LevelSchema = z.enum(LEVELS);
 
-export const FORMATS = [
-  "video",
-  "reading",
-  "course",
-  "app",
-  "live-class",
-  "mentor",
-  "podcast",
-  "local-program",
-] as const;
+export const FORMATS = ["video", "reading", "course", "app", "live-class", "mentor", "podcast", "local-program"] as const;
 export const FormatSchema = z.enum(FORMATS);
 
 export const COSTS = ["free", "freemium", "paid"] as const;
 export const CostSchema = z.enum(COSTS);
 
-export const TRADITIONS = [
-  "general",
-  "hanafi",
-  "maliki",
-  "shafii",
-  "hanbali",
-  "shia",
-  "unstated",
-] as const;
+export const TRADITIONS = ["general", "hanafi", "maliki", "shafii", "hanbali", "shia", "unstated"] as const;
 export const TraditionSchema = z.enum(TRADITIONS);
 
 export const STATUSES = ["active", "suspect", "hidden", "archived"] as const;
@@ -49,23 +27,27 @@ const slugSchema = z
   .max(80)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be a kebab-case slug");
 
-/** Niche identifiers follow the same slug rule (rejects free text). */
-const nicheSchema = z
-  .string()
-  .min(1)
-  .max(50)
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be a kebab-case niche");
-
 const codeSchema = z
   .string()
   .min(1)
   .max(80)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be a kebab-case code");
 
+const nicheSchema = z
+  .string()
+  .min(1)
+  .max(50)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be a kebab-case niche");
+
 /** ISO 8601 date (YYYY-MM-DD). */
 const isoDateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "must be an ISO date (YYYY-MM-DD)");
+
+const languageCodeSchema = z
+  .string()
+  .max(20)
+  .regex(/^[a-z]{2}(-[A-Z]{2})?$|^other$/, "ISO 639-1 code or 'other'");
 
 // ---------------------------------------------------------------------------
 // Library resource
@@ -83,7 +65,7 @@ export const ResourceSchema = z
     level: LevelSchema,
     prereq_skills: z.array(codeSchema).max(20),
     teaches_skills: z.array(codeSchema).max(20),
-    language: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/, "ISO 639-1 or BCP-47 code"),
+    language: languageCodeSchema,
     format: FormatSchema,
     est_hours: z.number().positive().max(10000),
     cost: CostSchema,
@@ -107,21 +89,60 @@ export const LibrarySchema = z
   .strict();
 
 // ---------------------------------------------------------------------------
-// Config schemas
+// Constants
+// ---------------------------------------------------------------------------
+
+export const LanguageEntrySchema = z
+  .object({
+    code: languageCodeSchema,
+    label: z.string().min(1).max(200),
+  })
+  .strict();
+
+export const TimeBucketSchema = z
+  .object({
+    code: z.string().min(1).max(80),
+    label: z.string().min(1).max(200),
+    minutesPerWeek: z.number().int().positive().max(10080),
+  })
+  .strict();
+
+export const ConstantsSchema = z
+  .object({
+    niche: nicheSchema,
+    version: z.number().int().positive(),
+    languages: z.array(LanguageEntrySchema).min(1),
+    formats: z.array(FormatSchema).min(1),
+    traditions: z.array(TraditionSchema).min(1),
+    regions: z.array(z.string().min(1).max(50)).min(1),
+    time_buckets: z.array(TimeBucketSchema).min(1),
+    defaults: z
+      .object({
+        language: languageCodeSchema,
+        minutesPerWeek: z.number().int().positive(),
+        tradition: TraditionSchema,
+        formats: z.array(FormatSchema),
+      })
+      .strict(),
+  })
+  .strict();
+
+// ---------------------------------------------------------------------------
+// Goals, skills, questions
 // ---------------------------------------------------------------------------
 
 export const GoalSchema = z
   .object({
     code: codeSchema,
-    title: z.string().min(1).max(200),
+    label: z.string().min(1).max(200),
     description: z.string().min(1).max(2000),
-    topics: z.array(z.string().min(1).max(80)).max(20),
+    icon: z.string().min(1).max(80),
   })
   .strict();
 
 export const GoalsConfigSchema = z
   .object({
-    niche: z.string().min(1).max(50),
+    niche: nicheSchema,
     goals: z.array(GoalSchema).min(1),
   })
   .strict();
@@ -137,37 +158,59 @@ export const SkillSchema = z
 
 export const SkillsConfigSchema = z
   .object({
-    niche: z.string().min(1).max(50),
+    niche: nicheSchema,
+    note: z.string().max(2000).optional(),
     skills: z.array(SkillSchema).min(1),
   })
   .strict();
 
-// The branching question graph (consumed primarily by the front end).
-const QuestionOptionSchema = z
+export const NextRulesSchema = z
   .object({
+    rules: z.array(
+      z
+        .object({
+          when: z
+            .object({
+              goalIn: z.array(codeSchema).optional(),
+              hasSkill: codeSchema.optional(),
+              lacksSkill: codeSchema.optional(),
+            })
+            .strict(),
+          to: z.string().min(1).max(80),
+        })
+        .strict(),
+    ),
+    default: z.string().min(1).max(80),
+  })
+  .strict();
+
+const NextSchema = z.union([z.string().min(1).max(80), NextRulesSchema]);
+
+export const QuestionOptionSchema = z
+  .object({
+    id: z.string().min(1).max(80),
     label: z.string().min(1).max(200),
-    // Scalar profile fields to set on this answer.
-    set: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
-    // Formats to append to the profile's format list.
-    add: z.object({ formats: z.array(FormatSchema) }).optional(),
-    // Skills to append to the profile's skill list.
-    addSkills: z.array(codeSchema).optional(),
-    next: z.string().min(1).max(80),
+    sets: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+    adds: z.array(codeSchema).max(50).optional(),
+    exclusive: z.boolean().optional(),
+    next: z.string().min(1).max(80).optional(),
   })
   .strict();
 
 export const QuestionNodeSchema = z
   .object({
-    id: z.string().min(1).max(80),
-    question: z.string().min(1).max(500).nullable(),
-    type: z.enum(["single", "multi", "terminal"]),
+    type: z.enum(["single", "multi"]),
+    prompt: z.string().max(500),
+    helper: z.string().max(500).optional(),
+    skippable: z.boolean().optional(),
     options: z.array(QuestionOptionSchema),
+    next: NextSchema.optional(),
   })
   .strict();
 
 export const QuestionsConfigSchema = z
   .object({
-    niche: z.string().min(1).max(50),
+    version: z.number().int().positive(),
     start: z.string().min(1).max(80),
     nodes: z.record(z.string(), QuestionNodeSchema),
   })
@@ -185,29 +228,25 @@ export const SeedQueriesSchema = z
   .strict();
 
 // ---------------------------------------------------------------------------
-// API request schemas
+// API request schemas (static parts; enum-validated against config at runtime)
 // ---------------------------------------------------------------------------
-
-const MAX_SKILLS = 20;
 
 /** /api/plan request body. No free text, no identity labels. */
 export const PlanRequestSchema = z
   .object({
     niche: nicheSchema.default("islam"),
     goal: codeSchema,
-    skills: z.array(codeSchema).max(MAX_SKILLS).default([]),
-    language: z
-      .string()
-      .regex(/^[a-z]{2}(-[A-Z]{2})?$/, "ISO 639-1 or BCP-47 code")
-      .max(20),
+    skills: z.array(codeSchema).max(50).default([]),
+    language: languageCodeSchema,
     minutesPerWeek: z.number().int().min(5).max(10080),
     formats: z.array(FormatSchema).min(1).max(FORMATS.length),
     tradition: TraditionSchema.optional(),
-    level: LevelSchema.optional(),
+    supportFirst: z.boolean().optional(),
+    region: z.string().min(1).max(50).optional(),
   })
   .strict();
 
-/** /api/email request body. `profile` is preferred; `planId` is the cache fallback. */
+/** /api/email request body. */
 export const EmailRequestSchema = z
   .object({
     email: z.email().max(320),

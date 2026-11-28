@@ -5,14 +5,15 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  ConstantsSchema,
   GoalsConfigSchema,
   LibrarySchema,
   QuestionsConfigSchema,
   SeedQueriesSchema,
   SkillsConfigSchema,
 } from "../worker/src/logic/schema";
-import { validateLibrary } from "../worker/src/logic/config";
-import type { Resource } from "../worker/src/logic/types";
+import { validateLibrary, validateSkillDag } from "../worker/src/logic/config";
+import type { Resource, Skill } from "../worker/src/logic/types";
 
 const ROOT = resolve(process.cwd());
 
@@ -26,6 +27,7 @@ const checks: Array<[string, string, { safeParse(v: unknown): { success: boolean
   ["goals", "config/islam/goals.json", GoalsConfigSchema],
   ["skills", "config/islam/skills.json", SkillsConfigSchema],
   ["questions", "config/islam/questions.json", QuestionsConfigSchema],
+  ["constants", "config/islam/constants.json", ConstantsSchema],
   ["seed-queries", "config/islam/seed-queries.json", SeedQueriesSchema],
 ];
 
@@ -78,10 +80,30 @@ try {
     }
   }
 
+  // Skill prerequisite DAG must have no cycles.
+  const dagErrors = validateSkillDag(skills.skills as Skill[]);
+  for (const e of dagErrors) {
+    failures++;
+    console.error(`✗ ${e}`);
+  }
+
   const refErrors = validateLibrary(library.resources as Resource[], goalCodes, skillCodes);
   for (const e of refErrors) {
     failures++;
     console.error(`✗ ${e}`);
+  }
+
+  // Duplicate-URL check.
+  const urls = new Map<string, string>();
+  for (const r of library.resources as Resource[]) {
+    const key = r.url.trim().replace(/\/+$/, "");
+    const existing = urls.get(key);
+    if (existing) {
+      failures++;
+      console.error(`✗ duplicate URL: ${key} (${existing} and ${r.id})`);
+    } else {
+      urls.set(key, r.id);
+    }
   }
 
   console.log(

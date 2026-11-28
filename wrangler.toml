@@ -10,7 +10,7 @@ compatibility_flags = ["nodejs_compat"]
 # then paste the id below, or keep it unbound for local dev (in-memory fallback).
 [[kv_namespaces]]
 binding = "PLAN_CACHE"
-id = "PLACEHOLDER_KV_NAMESPACE_ID"
+id = "015395dca2ab4dcb8889701ee4334ed0"
 
 [observability]
 enabled = true

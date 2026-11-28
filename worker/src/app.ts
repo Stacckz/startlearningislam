@@ -5,7 +5,6 @@ import { buildIndex } from "./logic/config";
 import { buildPlan } from "./logic/plan";
 import {
   EmailRequestSchema,
-  PlanRequestSchema,
   ReportRequestSchema,
 } from "./logic/schema";
 import { planId, profileKey } from "./logic/hash";
@@ -133,23 +132,13 @@ export function createApp(deps: AppDeps): Hono {
 
   app.post("/api/plan", async (c) => {
     const body = await readJson(c.req.raw);
-    const parsed = PlanRequestSchema.safeParse(body);
+    // Validate against enums built from constants/goals/skills; .strict()
+    // rejects unknown codes and extra fields. No free text, no identity labels.
+    const parsed = index.profileSchema.safeParse(body);
     if (!parsed.success) {
       return c.json({ error: "invalid_request", details: parsed.error.issues }, 400);
     }
     const profile = parsed.data as Profile;
-
-    if (profile.niche !== index.niche) {
-      return c.json({ error: "unknown_niche" }, 400);
-    }
-    if (!index.goalCodes.has(profile.goal)) {
-      return c.json({ error: "unknown_goal" }, 400);
-    }
-    for (const s of profile.skills) {
-      if (!index.skillCodes.has(s)) {
-        return c.json({ error: "unknown_skill", skill: s }, 400);
-      }
-    }
 
     const key = planId(profileKey(profile), index.version);
     const cache = createCache(env.PLAN_CACHE);
@@ -208,12 +197,13 @@ export function createApp(deps: AppDeps): Hono {
 
     let plan: PlanResponse | null = null;
     if (profile) {
-      if (profile.niche !== index.niche || !index.goalCodes.has(profile.goal)) {
+      const validProfile = index.profileSchema.safeParse(profile);
+      if (!validProfile.success) {
         return c.json({ error: "unknown_profile" }, 400);
       }
       plan = await buildPlan({
         index,
-        profile,
+        profile: validProfile.data as Profile,
         ai: {
           enabled: flag(env.GEMINI_ENABLED),
           apiKey: env.GEMINI_API_KEY,

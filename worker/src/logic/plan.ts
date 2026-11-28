@@ -74,7 +74,7 @@ function deterministicReason(r: Resource, profile: Profile, index: LibraryIndex)
     return `Builds on ${names.slice(0, 2).join(" and ")}`;
   }
   const goal = index.goalsById.get(profile.goal);
-  return `A starting point for ${goal?.title ?? profile.goal}`;
+  return `A starting point for ${goal?.label ?? profile.goal}`;
 }
 
 function sanitizeReason(text: string | undefined, fallback: string): string {
@@ -140,9 +140,7 @@ export async function buildPlan(opts: BuildPlanOptions): Promise<PlanResponse> {
   const { index, profile } = opts;
 
   const filtered = filterLibrary(index.active, profile);
-  const goal = index.goalsById.get(profile.goal);
-  const goalTopics = new Set(goal?.topics ?? []);
-  const ranked = rankShortlist(filtered, profile, goalTopics, SHORTLIST_MAX);
+  const ranked = rankShortlist(filtered, profile, SHORTLIST_MAX);
 
   let aiResult: AiPlanResult | null = null;
   let generatedBy: PlanResponse["generatedBy"] = "deterministic";

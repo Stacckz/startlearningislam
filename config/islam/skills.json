@@ -1,113 +1,66 @@
 {
   "niche": "islam",
+  "note": "DRAFT — needs teacher review. Prerequisites form a DAG (no cycles).",
   "skills": [
-    {
-      "code": "wudu",
-      "name": "Wudu (ablution)",
-      "description": "The ritual washing before prayer.",
-      "prerequisites": []
-    },
-    {
-      "code": "salah",
-      "name": "Salah (prayer)",
-      "description": "The five daily prayers — how to perform them correctly.",
-      "prerequisites": ["wudu"]
-    },
-    {
-      "code": "arabic-alphabet",
-      "name": "Arabic alphabet",
-      "description": "Recognizing, pronouncing, and writing the Arabic letters.",
-      "prerequisites": []
-    },
-    {
-      "code": "arabic-reading",
-      "name": "Reading Arabic script",
-      "description": "Reading Arabic words and sentences fluently.",
-      "prerequisites": ["arabic-alphabet"]
-    },
-    {
-      "code": "tajweed",
-      "name": "Tajweed rules",
-      "description": "The rules of correct Quranic recitation.",
-      "prerequisites": ["arabic-reading"]
-    },
-    {
-      "code": "quran-recitation",
-      "name": "Quran recitation",
-      "description": "Reciting the Quran with correct pronunciation and rhythm.",
-      "prerequisites": ["tajweed"]
-    },
-    {
-      "code": "hifz-foundations",
-      "name": "Memorization foundations",
-      "description": "Basic techniques for memorizing short surahs.",
-      "prerequisites": ["arabic-reading"]
-    },
-    {
-      "code": "hifz",
-      "name": "Quran memorization",
-      "description": "Structured memorization of longer portions of the Quran.",
-      "prerequisites": ["hifz-foundations"]
-    },
-    {
-      "code": "quran-vocabulary",
-      "name": "Quranic vocabulary",
-      "description": "Common words and roots of the Quran.",
-      "prerequisites": ["arabic-reading"]
-    },
-    {
-      "code": "tafsir-basics",
-      "name": "Tafsir basics",
-      "description": "Understanding the meaning and context of the Quran.",
-      "prerequisites": ["quran-vocabulary"]
-    },
-    {
-      "code": "aqeedah-basics",
-      "name": "Foundations of belief",
-      "description": "Core Islamic beliefs — who Allah is, the pillars of faith.",
-      "prerequisites": []
-    },
-    {
-      "code": "fiqh-basics",
-      "name": "Fiqh basics",
-      "description": "Everyday rulings — what is halal and haram and why.",
-      "prerequisites": ["aqeedah-basics"]
-    },
-    {
-      "code": "seerah-basics",
-      "name": "Seerah basics",
-      "description": "The life of the Prophet Muhammad.",
-      "prerequisites": []
-    },
-    {
-      "code": "arabic-grammar",
-      "name": "Arabic grammar",
-      "description": "Nahw and sarf — the structure of the Arabic language.",
-      "prerequisites": ["arabic-reading"]
-    },
-    {
-      "code": "arabic-conversation",
-      "name": "Arabic conversation",
-      "description": "Speaking and understanding everyday Arabic.",
-      "prerequisites": ["arabic-grammar"]
-    },
-    {
-      "code": "names-of-allah",
-      "name": "Names of Allah study",
-      "description": "The 99 names of Allah and their meanings.",
-      "prerequisites": ["aqeedah-basics"]
-    },
-    {
-      "code": "duaa",
-      "name": "Supplications (dua)",
-      "description": "Daily supplications and remembrance.",
-      "prerequisites": []
-    },
-    {
-      "code": "community-connection",
-      "name": "Community & mentors",
-      "description": "Connecting with knowledgeable teachers and a community.",
-      "prerequisites": []
-    }
+    { "code": "shahada-meaning", "name": "Meaning of the shahada", "description": "Know what the shahada (the statement of faith) means in simple words.", "prerequisites": [] },
+    { "code": "wudu", "name": "Wudu (ablution)", "description": "Do the washing before prayer (wudu) on your own.", "prerequisites": [] },
+    { "code": "prayer-movements", "name": "Prayer movements", "description": "Know the standing, bowing, and prostrating positions of the prayer.", "prerequisites": ["wudu"] },
+    { "code": "fatiha", "name": "Surah Al-Fatihah", "description": "Know Surah Al-Fatihah, the opening chapter of the Quran, by heart.", "prerequisites": [] },
+    { "code": "short-surahs", "name": "A few short surahs", "description": "Know a few short chapters of the Quran by heart for the prayer.", "prerequisites": ["fatiha"] },
+    { "code": "core-duas", "name": "Daily duas", "description": "Know the main supplications (duas) said during the prayer.", "prerequisites": ["fatiha"] },
+    { "code": "prayer-times", "name": "The five prayer times", "description": "Know the five daily prayer times and how to find them.", "prerequisites": ["prayer-movements"] },
+    { "code": "prayer-conditions", "name": "Conditions of the prayer", "description": "Know the conditions that must be met for the prayer to be valid.", "prerequisites": ["prayer-movements"] },
+
+    { "code": "letters-isolated", "name": "Letters on their own", "description": "Recognize each Arabic letter when it stands alone.", "prerequisites": [] },
+    { "code": "letters-joined", "name": "Letters joined together", "description": "Read letters when they are joined into words.", "prerequisites": ["letters-isolated"] },
+    { "code": "short-vowels", "name": "Short vowels", "description": "Read with the short vowel marks (fatha, kasra, damma).", "prerequisites": ["letters-joined"] },
+    { "code": "tanween", "name": "Tanween", "description": "Read the double vowel marks (tanween).", "prerequisites": ["short-vowels"] },
+    { "code": "sukoon", "name": "Sukoon", "description": "Read letters that carry no vowel (sukoon).", "prerequisites": ["tanween"] },
+    { "code": "shaddah", "name": "Shaddah", "description": "Read doubled letters (shaddah).", "prerequisites": ["sukoon"] },
+    { "code": "madd", "name": "Madd (lengthening)", "description": "Read the lengthened vowel sounds (madd).", "prerequisites": ["shaddah"] },
+
+    { "code": "makharij", "name": "Letter sounds (makharij)", "description": "Pronounce each Arabic letter from its correct place in the mouth.", "prerequisites": ["madd"] },
+    { "code": "noon-meem-sakinah", "name": "Rules of noon and meem sakinah", "description": "Apply the rules for noon and meem when they carry no vowel.", "prerequisites": ["makharij"] },
+    { "code": "madd-rules", "name": "Rules of madd", "description": "Apply the rules for lengthening sounds when reciting.", "prerequisites": ["noon-meem-sakinah"] },
+    { "code": "stopping-rules", "name": "Stopping rules (waqf)", "description": "Know where and how to stop when reciting the Quran.", "prerequisites": ["madd-rules"] },
+    { "code": "read-with-listener", "name": "Read to a teacher or listener", "description": "Recite to a teacher or a recording to correct your reading.", "prerequisites": ["stopping-rules"] },
+
+    { "code": "short-surahs-by-ear", "name": "Short surahs by ear", "description": "Memorize short chapters by listening and repeating.", "prerequisites": ["fatiha"] },
+    { "code": "fluent-reading", "name": "Fluent reading", "description": "Read the Quran smoothly without struggling over letters.", "prerequisites": ["letters-joined"] },
+    { "code": "basic-tajweed", "name": "Basic tajweed", "description": "Apply the main rules of tajweed (correct recitation) while memorizing.", "prerequisites": ["fluent-reading"] },
+    { "code": "daily-revision", "name": "Daily revision", "description": "Keep a daily habit of reviewing what you have memorized.", "prerequisites": ["short-surahs-by-ear"] },
+    { "code": "longer-portions", "name": "Longer portions", "description": "Memorize longer passages of the Quran with a plan.", "prerequisites": ["daily-revision", "basic-tajweed"] },
+
+    { "code": "word-meaning-short-surahs", "name": "Word meanings of short surahs", "description": "Know the meaning of each word in the short chapters.", "prerequisites": ["letters-joined"] },
+    { "code": "read-translation", "name": "Read a translation", "description": "Read the Quran's meaning in your own language.", "prerequisites": [] },
+    { "code": "themes", "name": "Big themes of the Quran", "description": "Understand the main themes that run through the Quran.", "prerequisites": ["read-translation"] },
+    { "code": "revelation-context", "name": "Context of revelation", "description": "Know the background of when and why verses were revealed.", "prerequisites": ["themes"] },
+    { "code": "tafsir-basics", "name": "Basics of tafsir", "description": "Understand the Quran with the help of tafsir (explanation of the Quran).", "prerequisites": ["revelation-context", "word-meaning-short-surahs"] },
+
+    { "code": "tawhid-basics", "name": "Basics of tawhid", "description": "Know the oneness of Allah (tawhid) in simple terms.", "prerequisites": [] },
+    { "code": "ten-to-twenty-names", "name": "Ten to twenty names", "description": "Know the meaning of ten to twenty of Allah's names.", "prerequisites": ["tawhid-basics"] },
+    { "code": "names-in-quran-and-dua", "name": "Names in the Quran and dua", "description": "Recognize Allah's names in the Quran and use them in dua.", "prerequisites": ["ten-to-twenty-names"] },
+    { "code": "attributes", "name": "Attributes of Allah", "description": "Understand the attributes of Allah and what they mean for us.", "prerequisites": ["names-in-quran-and-dua"] },
+
+    { "code": "pillars-faith", "name": "Pillars of faith", "description": "Know the six pillars of faith (iman).", "prerequisites": [] },
+    { "code": "pillars-islam", "name": "Pillars of Islam", "description": "Know the five pillars of Islam.", "prerequisites": ["pillars-faith"] },
+    { "code": "core-rulings-food-money-daily", "name": "Core rulings: food, money, daily life", "description": "Know the main rulings about food, money, and daily life.", "prerequisites": ["pillars-islam"] },
+    { "code": "uncertain-cases", "name": "Handling uncertain cases", "description": "Know what to do when a ruling is unclear or you are unsure.", "prerequisites": ["core-rulings-food-money-daily"] },
+    { "code": "when-to-ask-scholar", "name": "When to ask a scholar", "description": "Know when a question needs a qualified scholar.", "prerequisites": ["uncertain-cases"] },
+
+    { "code": "short-overview", "name": "Short overview of the life of the Prophet", "description": "Know the main events of the Prophet Muhammad's life.", "prerequisites": [] },
+    { "code": "chronological-seerah", "name": "Chronological seerah", "description": "Know the life of the Prophet in order, from birth to passing.", "prerequisites": ["short-overview"] },
+    { "code": "character-sunnah", "name": "His character and sunnah", "description": "Learn the Prophet's character and everyday example (sunnah).", "prerequisites": ["chronological-seerah"] },
+    { "code": "hadith-basics", "name": "Basics of hadith", "description": "Understand what hadith (recorded sayings of the Prophet) are.", "prerequisites": ["chronological-seerah"] },
+
+    { "code": "find-masjid-or-group", "name": "Find a masjid or group", "description": "Find a local masjid (mosque) or community group.", "prerequisites": [] },
+    { "code": "find-recitation-teacher", "name": "Find a recitation teacher", "description": "Find a teacher to correct your Quran recitation.", "prerequisites": [] },
+    { "code": "find-study-circle", "name": "Find a study circle", "description": "Join a study circle to learn with others.", "prerequisites": ["find-masjid-or-group"] },
+    { "code": "build-routine", "name": "Build a learning routine", "description": "Build a steady routine for learning.", "prerequisites": [] },
+
+    { "code": "high-frequency-vocab", "name": "High-frequency vocabulary", "description": "Learn the most common Arabic words.", "prerequisites": ["letters-joined"] },
+    { "code": "noun-verb-basics", "name": "Nouns and verbs", "description": "Understand the basics of nouns and verbs in Arabic.", "prerequisites": ["high-frequency-vocab"] },
+    { "code": "simple-grammar", "name": "Simple grammar", "description": "Understand simple Arabic grammar (nahw and sarf).", "prerequisites": ["noun-verb-basics"] },
+    { "code": "quranic-phrases", "name": "Phrases from the Quran", "description": "Recognize and understand common phrases from the Quran.", "prerequisites": ["high-frequency-vocab"] }
   ]
 }

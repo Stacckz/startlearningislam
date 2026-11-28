@@ -2,64 +2,64 @@
   "niche": "islam",
   "goals": [
     {
-      "code": "prayer-wudu",
-      "title": "How to pray and wudu",
-      "description": "Learn the ritual purification (wudu) and the five daily prayers (salah), step by step.",
-      "topics": ["wudu", "salah", "prayer", "purification"]
+      "code": "pray-wudu",
+      "label": "Learn to pray and do wudu",
+      "description": "Learn the washing before prayer (wudu) and how to perform the five daily prayers.",
+      "icon": "hands-praying"
     },
     {
       "code": "arabic-letters",
-      "title": "Arabic letters",
-      "description": "Learn to recognize, pronounce, and write the Arabic alphabet from scratch.",
-      "topics": ["arabic-alphabet", "pronunciation", "letters"]
+      "label": "Learn the Arabic letters",
+      "description": "Learn to recognize, pronounce, and join the Arabic letters from the very beginning.",
+      "icon": "alphabet"
     },
     {
       "code": "quran-reading-tajweed",
-      "title": "Quran reading and tajweed",
-      "description": "Read the Quran in Arabic with correct pronunciation and the rules of tajweed.",
-      "topics": ["quran", "tajweed", "recitation", "reading"]
+      "label": "Read the Quran with tajweed",
+      "description": "Learn to read the Quran correctly, including tajweed (the rules for reciting the Quran).",
+      "icon": "book-open"
     },
     {
-      "code": "quran-memorization",
-      "title": "Quran memorization",
-      "description": "Begin memorizing the Quran (hifz) with a sustainable, structured method.",
-      "topics": ["quran", "hifz", "memorization", "revision"]
+      "code": "memorize-quran",
+      "label": "Memorize the Quran",
+      "description": "Start memorizing the Quran with a method that fits you, by ear or from text.",
+      "icon": "brain"
     },
     {
-      "code": "quran-understanding",
-      "title": "Understanding the Quran",
-      "description": "Understand the meaning and context (tafsir) of the Quran in your language.",
-      "topics": ["quran", "tafsir", "meaning", "reflection"]
+      "code": "understand-quran",
+      "label": "Understand the Quran",
+      "description": "Learn what the Quran means, from the words of short surahs to the bigger themes.",
+      "icon": "lightbulb"
     },
     {
       "code": "names-of-allah",
-      "title": "Names of Allah",
-      "description": "Learn the beautiful names of Allah and what they mean for everyday life.",
-      "topics": ["asma-ul-husna", "names-of-allah", "aqeedah"]
+      "label": "Learn the names of Allah",
+      "description": "Learn the beautiful names of Allah and what they mean for how we live.",
+      "icon": "sparkles"
     },
     {
       "code": "belief-halal-haram",
-      "title": "Basics of belief and halal/haram",
-      "description": "Foundations of belief (aqeedah) and everyday rulings of what is halal and haram.",
-      "topics": ["aqeedah", "fiqh", "halal", "haram", "belief"]
+      "label": "Belief and what is halal and haram",
+      "description": "Learn the foundations of belief and everyday rulings on what is halal (allowed) and haram (not allowed).",
+      "icon": "scale"
     },
     {
-      "code": "prophets-life",
-      "title": "The Prophet's life",
-      "description": "Learn the life of the Prophet Muhammad (seerah) from beginning to end.",
-      "topics": ["seerah", "prophet", "biography", "history"]
+      "code": "seerah",
+      "label": "The life of the Prophet",
+      "description": "Learn the life of the Prophet Muhammad (seerah), from the beginning to the end.",
+      "icon": "footprints"
     },
     {
-      "code": "mentors-community",
-      "title": "Finding mentors and community",
-      "description": "Connect with knowledgeable teachers and a supportive local or online community.",
-      "topics": ["mentor", "community", "mosque", "connection"]
+      "code": "find-mentor-community",
+      "label": "Find a teacher or community",
+      "description": "Connect with a teacher, a study circle, or a community — online or near you.",
+      "icon": "users"
     },
     {
-      "code": "learning-arabic",
-      "title": "Learning Arabic",
-      "description": "Learn the Arabic language — grammar, vocabulary, and understanding — as a path to the Quran.",
-      "topics": ["arabic", "grammar", "vocabulary", "language"]
+      "code": "learn-arabic-language",
+      "label": "Learn the Arabic language",
+      "description": "Learn Arabic as a language — useful words, grammar, and phrases from the Quran.",
+      "icon": "language"
     }
   ]
 }

@@ -10,25 +10,19 @@ export const LEVEL_ORDER = [
 
 export const HUMAN_FORMATS = new Set(["live-class", "mentor", "local-program"]);
 
-/** True if `candidate` is at or below the requested level (inclusive). */
-function levelFits(candidate: Resource["level"], requested?: Profile["level"]): boolean {
-  if (!requested) return true;
-  return LEVEL_ORDER.indexOf(candidate) <= LEVEL_ORDER.indexOf(requested);
-}
-
 /**
- * Hard filter per the API contract: active only, then goal, language, level,
- * format, tradition. Returns resources in their library order.
+ * Hard filter per the API contract: active only, then goal, language, format,
+ * tradition. (No level filter — the profile models ability by skills, not a
+ * self-assessed level.)
  */
 export function filterLibrary(resources: Resource[], profile: Profile): Resource[] {
-  const { goal, language, level, formats, tradition } = profile;
+  const { goal, language, formats, tradition } = profile;
   const formatSet = new Set(formats);
 
   return resources.filter((r) => {
     if (r.status !== "active") return false;
     if (!r.goals.includes(goal)) return false;
     if (r.language !== language) return false;
-    if (!levelFits(r.level, level)) return false;
     if (!formatSet.has(r.format)) return false;
     if (tradition && tradition !== "general") {
       if (r.tradition !== tradition && r.tradition !== "general") return false;
@@ -39,26 +33,34 @@ export function filterLibrary(resources: Resource[], profile: Profile): Resource
 
 /**
  * Score a resource against the profile. Higher is better. Deterministic.
+ * `profile.skills` are skills the user already has, so we reward readiness
+ * (prerequisites satisfied) and novelty (teaches something new), and avoid
+ * resources that only teach what the user already knows.
  */
-export function scoreResource(r: Resource, profile: Profile, goalTopics: Set<string>): number {
+export function scoreResource(r: Resource, profile: Profile): number {
   let score = 0;
+  const known = new Set(profile.skills);
 
-  // Skill match: resources that teach what the user still needs.
-  const wanted = new Set(profile.skills);
+  // Readiness: prerequisites satisfied by the user's known skills.
+  for (const p of r.prereq_skills) {
+    if (known.has(p)) score += 3;
+    else score -= 2;
+  }
+
+  // Novelty: reward resources that teach at least one new skill.
+  let novel = 0;
   for (const s of r.teaches_skills) {
-    if (wanted.has(s)) score += 10;
+    if (!known.has(s)) novel += 1;
   }
+  score += novel;
 
-  // Topic overlap with the chosen goal.
-  for (const t of r.topics) {
-    if (goalTopics.has(t)) score += 5;
-  }
+  // Support-first: put human support resources at the front.
+  if (profile.supportFirst && HUMAN_FORMATS.has(r.format)) score += 25;
 
-  // Level proximity: exactly at the user's level is best.
-  if (profile.level) {
-    const diff = LEVEL_ORDER.indexOf(profile.level) - LEVEL_ORDER.indexOf(r.level);
-    if (diff === 0) score += 4;
-    else if (diff === 1) score += 1; // one step below the user's stated level
+  // Region preference (find-a-mentor goal): prefer nearby or online resources.
+  if (profile.region) {
+    if (r.region === profile.region) score += 15;
+    else if (r.region === "online" || r.region == null) score += 5;
   }
 
   // Prefer free resources (the site is free and non-commercial).
@@ -89,12 +91,11 @@ export interface RankedResource {
 export function rankShortlist(
   filtered: Resource[],
   profile: Profile,
-  goalTopics: Set<string>,
   limit: number,
 ): RankedResource[] {
   const ranked: RankedResource[] = filtered.map((resource, index) => ({
     resource,
-    score: scoreResource(resource, profile, goalTopics),
+    score: scoreResource(resource, profile),
     index,
   }));
 
