@@ -1,5 +1,5 @@
 // Filtering + ranking of library resources. Pure logic, no I/O.
-import type { Profile, Resource } from "./types";
+import type { Level, Profile, Resource } from "./types";
 
 export const LEVEL_ORDER = [
   "absolute-beginner",
@@ -9,6 +9,25 @@ export const LEVEL_ORDER = [
 ] as const;
 
 export const HUMAN_FORMATS = new Set(["live-class", "mentor", "local-program"]);
+
+/** Formats that count as "human support" (helplines + live people). */
+export const SUPPORT_FORMATS = new Set(["live-class", "mentor", "local-program", "helpline"]);
+
+/** Map a placement band to the resource levels it should prefer (at, then just above). */
+export function bandToResourceLevels(band: Profile["level"]): { at: Set<Level>; above: Set<Level> } {
+  switch (band) {
+    case "beginner":
+      return { at: new Set(["absolute-beginner"]), above: new Set(["beginner"]) };
+    case "early":
+      return { at: new Set(["beginner"]), above: new Set(["intermediate"]) };
+    case "developing":
+      return { at: new Set(["intermediate"]), above: new Set(["advanced"]) };
+    case "confident":
+      return { at: new Set(["advanced"]), above: new Set() };
+    default:
+      return { at: new Set(), above: new Set() };
+  }
+}
 
 /**
  * Hard filter per the API contract: active only, then goal, language, format,
@@ -54,8 +73,15 @@ export function scoreResource(r: Resource, profile: Profile): number {
   }
   score += novel;
 
-  // Support-first: put human support resources at the front.
-  if (profile.supportFirst && HUMAN_FORMATS.has(r.format)) score += 25;
+  // Support-first: put human support + helplines at the front.
+  if (profile.supportFirst && SUPPORT_FORMATS.has(r.format)) score += 25;
+
+  // Level placement: prefer resources at or just above the learner's band.
+  if (profile.level) {
+    const { at, above } = bandToResourceLevels(profile.level);
+    if (at.has(r.level)) score += 8;
+    else if (above.has(r.level)) score += 4;
+  }
 
   // Region preference (find-a-mentor goal): prefer nearby or online resources.
   if (profile.region) {

@@ -86,19 +86,69 @@ const next = evaluateNext(node, option, profile); // pure
 ```jsonc
 {
   "goal": "pray-wudu",
-  "skills": ["wudu", "prayer-movements"],     // deduped, sorted
+  "skills": ["wudu"],                            // deduped, sorted (see scale below)
   "language": "en",
   "minutesPerWeek": 60,
-  "formats": ["video"],                       // deduped
-  "tradition": "unstated",                    // default
+  "formats": ["video"],                          // deduped
+  "tradition": "unstated",                       // default
   // optional:
   "supportFirst": true,
-  "region": "online"
+  "region": "online",
+  "level": "beginner",                           // placement band (never shown as a grade)
+  "needsOverview": true                          // learner was unsure of 2+ scale statements
 }
 ```
 
 Defaults for skipped questions: `language "en"`, `minutesPerWeek` lowest bucket,
 `formats []`, `tradition "unstated"`.
+
+## Scale nodes (adaptive self-assessment)
+
+A `scale` node replaces the old "What can you already do?" checklist with a
+short adaptive 5-point "I can…" probe:
+
+```jsonc
+{
+  "type": "scale",
+  "prompt": "How well can you do these things right now?",
+  "helper": "Tap how true each statement is for you.",
+  "maxQuestions": 4,
+  "items": [
+    { "id": "wudu-steps", "text": "I know the steps of wudu in order.", "skill": "wudu" }
+    // ... ordered easiest (index 0) to hardest (index 5)
+  ],
+  "next": "follow-up-node",
+  "review": "NEEDS HUMAN REVIEW"   // present on drafted (non-seed) sets
+}
+```
+
+- `items` is a pool (6 per goal) ordered easiest → hardest. `skill` must be an
+  existing skills.json code. `text` is a concrete "I can…" statement; gloss
+  jargon on first use. `simplerText` is an optional easier wording.
+- `maxQuestions` ≤ items length.
+
+### Next-item rule (pure, `nextItemIndex` in `packages/quiz-engine/src/next-item.ts`)
+
+Given `history` = list of `{index, score|null, unsure}`:
+
+- Stop when asked ≥ `maxQuestions`, or `unsureCount` ≥ 2, or nothing remains.
+- First item: the pool middle (`floor(poolSize / 2)`).
+- Never repeat an item; when a direction is exhausted, use the nearest item in
+  the other direction.
+- After "unsure": nearest unanswered easier item (uses `simplerText` when
+  present); if none, stop.
+- score 3/4 → harder; score 0/1 → easier; score 2 → one step easier first, else
+  harder.
+
+### Placement outputs from the probe
+
+- `skills[]`: the skill of every item scored ≥ 3 that is not an isolated
+  outlier. An item is an outlier if a lower-index answered item scored ≤ 1.
+- `level`: band from the mean score over answered (non-unsure) items, scaled to
+  0–16 → `beginner` (0–4) | `early` (5–9) | `developing` (10–13) |
+  `confident` (14–16). Never shown to the user as a grade.
+- `needsOverview`: true when `unsureCount` ≥ 2.
+- Nothing else: no raw scores or text in the profile.
 
 ## Validator
 
@@ -108,8 +158,9 @@ options, unreachable nodes, paths that cannot reach `END`, forward cycles,
 `exclusive` on single nodes, multi nodes without a "none" option, skill
 prerequisite cycles, the tradition question reachable from non-prayer goals,
 the location question reachable from non-mentor goals, path lengths outside
-4–8, labels > 100 chars, helpers > 160 chars, and the forbidden words
-"new Muslim", "revert", "convert".
+4–8, labels > 100 chars, helpers > 160 chars, the forbidden words "new
+Muslim", "revert", "convert", and (scale nodes) unknown `skill`, empty/over-long
+item text, duplicate item ids, and `maxQuestions` > items length.
 
 ## Path report
 
@@ -141,3 +192,25 @@ three prayer-related goals, which is why their depth is one higher.)
 1. Create `config/<niche>/constants.json`, `goals.json`, `skills.json`, `questions.json`.
 2. Create `library/<niche>/resources.json`.
 3. The Worker loads config per-niche; extend the niche routing in `worker/src/logic/config.ts` when more than one niche is active.
+
+## Open review items
+
+These need human (subject-matter) review before launch:
+
+- **Scale statement sets** — the seeded sets for `pray-wudu`, `arabic-letters`
+  and `quran-reading-tajweed` are from the brief; the other six sets carry
+  `"review": "NEEDS HUMAN REVIEW"` in `questions.json`:
+  `memorize-check`, `understand-check`, `names-check`, `belief-check`,
+  `seerah-check`, `arabic-language-check`.
+- **Skill mappings** — each scale item maps to a skills.json code. Verify the
+  item→skill mapping, especially where one item maps a statement to a skill
+  that sits elsewhere in the prerequisite DAG.
+- **`pray-wudu` measures wudu only** — the seeded statements all target the
+  `wudu` skill; prayer movements / recitation are handled by the follow-up
+  question. Confirm this is the intended placement signal.
+- **`simplerText`** — currently unused; the engine shows it when the previous
+  answer was "unsure". Decide whether to author simpler wording for the harder
+  items.
+- **`level` bands** — `beginner/early/developing/confident` (0–16) are the
+  placement bands; confirm the band boundaries and how they map to resource
+  levels (`absolute-beginner`…`advanced`) in the plan builder.

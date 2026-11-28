@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  CardsConfigSchema,
   ConstantsSchema,
   GoalsConfigSchema,
   LibrarySchema,
@@ -28,6 +29,7 @@ const checks: Array<[string, string, { safeParse(v: unknown): { success: boolean
   ["skills", "config/islam/skills.json", SkillsConfigSchema],
   ["questions", "config/islam/questions.json", QuestionsConfigSchema],
   ["constants", "config/islam/constants.json", ConstantsSchema],
+  ["cards", "config/islam/cards.json", CardsConfigSchema],
   ["seed-queries", "config/islam/seed-queries.json", SeedQueriesSchema],
 ];
 
@@ -103,6 +105,31 @@ try {
       console.error(`✗ duplicate URL: ${key} (${existing} and ${r.id})`);
     } else {
       urls.set(key, r.id);
+    }
+  }
+
+  // Placeholder-host check (production guard): example.com / example.org.
+  const placeholderHosts: string[] = [];
+  for (const r of library.resources as Resource[]) {
+    let host = "";
+    try {
+      host = new URL(r.url).host;
+    } catch {
+      placeholderHosts.push(r.id);
+      continue;
+    }
+    if (host === "example.com" || host === "example.org" || host.endsWith(".example.com") || host.endsWith(".example.org")) {
+      placeholderHosts.push(r.id);
+    }
+  }
+  if (placeholderHosts.length > 0) {
+    if (process.env.PRODUCTION === "true") {
+      for (const id of placeholderHosts) {
+        failures++;
+        console.error(`✗ production guard: ${id} uses a placeholder host`);
+      }
+    } else {
+      console.log(`⚠ ${placeholderHosts.length} resource(s) use placeholder hosts (not production)`);
     }
   }
 

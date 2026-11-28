@@ -1,7 +1,7 @@
 // Hono app + route handlers. All input is untrusted; no free text reaches the
 // model; no personal data is logged.
 import { Hono } from "hono";
-import { buildIndex } from "./logic/config";
+import { buildIndex, placeholderHostIds } from "./logic/config";
 import { buildPlan } from "./logic/plan";
 import {
   EmailRequestSchema,
@@ -88,6 +88,16 @@ export function createApp(deps: AppDeps): Hono {
   const allow = makeRateLimiter();
   const allowedOrigin = (env.ALLOWED_ORIGIN || DEFAULT_ORIGIN).trim();
 
+  // Production safety guard: refuse to serve placeholder hosts.
+  if (flag(env.PRODUCTION)) {
+    const bad = placeholderHostIds(index);
+    if (bad.length > 0) {
+      throw new Error(
+        `PRODUCTION guard: placeholder hosts must not be served: ${bad.join(", ")}`,
+      );
+    }
+  }
+
   const app = new Hono();
 
   // CORS + security headers on every response.
@@ -97,6 +107,10 @@ export function createApp(deps: AppDeps): Hono {
       c.header(k, v);
     }
     c.header("Cache-Control", "no-store");
+    // Do not index until explicitly enabled.
+    if (!flag(env.INDEXING_ENABLED)) {
+      c.header("X-Robots-Tag", "noindex");
+    }
     if (isAllowedOrigin(origin, allowedOrigin)) {
       c.header("Access-Control-Allow-Origin", origin!);
       c.header("Vary", "Origin");

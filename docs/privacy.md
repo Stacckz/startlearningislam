@@ -2,8 +2,11 @@
 
 - The profile sent to `/api/plan` contains **only codes**: `goal`, `skills`,
   `language`, `minutesPerWeek`, `formats`, `tradition?`, `supportFirst?`,
-  `region?`. No identity labels ("new Muslim", "convert", "born Muslim"), no
-  free text, no location coordinates.
+  `region?`, `level?`, `needsOverview?`. No identity labels ("new Muslim",
+  "convert", "born Muslim"), no free text, no location coordinates.
+- `level` is a coarse placement band (`beginner/early/developing/confident`)
+  derived from the self-assessment; no raw scores or "I can…" statements are
+  ever stored or sent. `needsOverview` is a boolean.
 - The quiz engine makes **no network calls, no logging, no storage**. The
   front end owns `localStorage`.
 - Location is only collected for the `find-mentor-community` goal as a coarse

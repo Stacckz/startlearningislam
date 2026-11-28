@@ -57,14 +57,26 @@ describe("prompt injection is blocked (worker profile schema)", () => {
     it(`rejects injection in supportFirst`, () => {
       expect(index.profileSchema.safeParse({ ...valid, supportFirst: payload }).success).toBe(false);
     });
+
+    it(`rejects injection in level`, () => {
+      expect(index.profileSchema.safeParse({ ...valid, level: payload }).success).toBe(false);
+    });
   }
 
   it("rejects an identity label as free text", () => {
     expect(index.profileSchema.safeParse({ ...valid, identity: "new Muslim" }).success).toBe(false);
   });
 
-  it("rejects the removed `level` field (extra field, strict)", () => {
-    expect(index.profileSchema.safeParse({ ...valid, level: "beginner" }).success).toBe(false);
+  it("accepts a valid level band", () => {
+    expect(index.profileSchema.safeParse({ ...valid, level: "beginner" }).success).toBe(true);
+  });
+
+  it("rejects an unknown level band", () => {
+    expect(index.profileSchema.safeParse({ ...valid, level: "expert" }).success).toBe(false);
+  });
+
+  it("rejects a removed/unknown extra field (strict)", () => {
+    expect(index.profileSchema.safeParse({ ...valid, someFutureField: 1 }).success).toBe(false);
   });
 
   it("rejects an unknown goal code", () => {

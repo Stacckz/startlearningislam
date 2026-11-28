@@ -6,13 +6,9 @@ export type ScalarValue = string | number | boolean;
 export interface QuizOption {
   id: string;
   label: string;
-  /** Scalar profile fields to write on this answer (goal, language, minutesPerWeek, tradition, supportFirst, region). */
   sets?: Record<string, ScalarValue>;
-  /** Codes to append to a list (skills or formats). */
   adds?: string[];
-  /** Multi-select only: clears the other selections (e.g. "None of these yet"). */
   exclusive?: boolean;
-  /** Overrides the node-level `next`. */
   next?: string;
 }
 
@@ -32,7 +28,7 @@ export interface NextRules {
 
 export type Next = string | NextRules;
 
-export interface QuizNode {
+export interface ChoiceNode {
   type: "single" | "multi";
   prompt: string;
   helper?: string;
@@ -41,11 +37,35 @@ export interface QuizNode {
   next?: Next;
 }
 
+export interface ScaleItem {
+  id: string;
+  text: string;
+  simplerText?: string;
+  skill: string;
+}
+
+export interface ScaleNode {
+  type: "scale";
+  prompt: string;
+  helper?: string;
+  maxQuestions: number;
+  items: ScaleItem[];
+  next?: Next;
+  review?: string;
+}
+
+export type QuizNode = ChoiceNode | ScaleNode;
+
+export interface LevelBand {
+  code: string;
+  min: number;
+  max: number;
+}
+
 export interface QuizConfig {
   version: number;
   start: string;
   nodes: Record<string, QuizNode>;
-  /** Optional lists used to validate the final profile. */
   validation?: {
     goals: string[];
     skills: string[];
@@ -53,6 +73,8 @@ export interface QuizConfig {
     languages: string[];
     traditions: string[];
     regions: string[];
+    scaleLabels?: string[];
+    levelBands?: LevelBand[];
     defaults: {
       language: string;
       minutesPerWeek: number;
@@ -62,19 +84,24 @@ export interface QuizConfig {
   };
 }
 
-export interface TrailEntry {
-  nodeId: string;
-  optionIds: string[];
+export interface ProbeHistoryItem {
+  index: number;
+  score: number | null;
+  unsure: boolean;
 }
+
+export type TrailEntry =
+  | { nodeId: string; optionIds: string[] }
+  | { nodeId: string; probe: ProbeHistoryItem[] };
 
 export interface QuizState {
   version: number;
-  /** Committed answers, in order. */
   trail: TrailEntry[];
-  /** The node currently being answered, or "END". */
   current: string;
-  /** Previous selection restored by `back`, if any. Not committed. */
+  /** Previous selection restored by `back` (choice nodes). */
   pending: string[] | null;
+  /** In-progress scale probe (when current is a scale node). */
+  scale: { history: ProbeHistoryItem[] } | null;
 }
 
 export interface Profile {
@@ -86,17 +113,30 @@ export interface Profile {
   tradition?: string;
   supportFirst?: boolean;
   region?: string;
+  level?: string;
+  needsOverview?: boolean;
 }
 
-export interface CurrentView {
+export interface ChoiceView {
+  kind: "choice";
   nodeId: string;
-  node: QuizNode;
+  node: ChoiceNode;
   selectedIds: string[];
   canSkip: boolean;
   canBack: boolean;
 }
 
-export type CurrentResult = CurrentView | { done: true };
+export interface ScaleView {
+  kind: "scale";
+  nodeId: string;
+  itemId: string;
+  text: string;
+  helper?: string;
+  labels: string[];
+  estimate: number;
+}
+
+export type CurrentResult = ChoiceView | ScaleView | { done: true };
 
 export interface ProgressView {
   step: number;

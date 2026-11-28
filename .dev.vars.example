@@ -27,3 +27,11 @@ YOUTUBE_API_KEY=
 
 # --- CORS ---
 ALLOWED_ORIGIN=https://startlearningislam.com
+
+# --- Safety / indexing ---
+# "true" in production: refuses to serve placeholder (example.com/org) hosts.
+PRODUCTION=false
+# "true" allows indexing; otherwise every response sends X-Robots-Tag: noindex.
+INDEXING_ENABLED=false
+# "true" (local/preview only, never production) serves candidate resources.
+INCLUDE_CANDIDATES=false

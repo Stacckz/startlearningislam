@@ -32,18 +32,23 @@ function randomAnswers(): void {
         expect(config.validation!.languages.includes(profile.language)).toBe(true);
         break;
       }
-      if (++guard > 100) throw new Error("random walk: too many steps (cycle)");
+      if (++guard > 200) throw new Error("random walk: too many steps (cycle)");
 
-      const node = view.node;
-      if (view.canSkip && rand() < 0.4) {
+      const node = view.kind === "scale" ? null : view.node;
+
+      if (view.kind === "scale") {
+        if (rand() < 0.25) {
+          s = skip(s, config); // unsure
+        } else {
+          const score = Math.floor(rand() * 5);
+          s = answer(s, view.nodeId, { score }, config);
+        }
+      } else if (view.canSkip && rand() < 0.4) {
         s = skip(s, config);
-        continue;
-      }
-      if (node.type === "single") {
+      } else if (node && node.type === "single") {
         const opt = node.options[Math.floor(rand() * node.options.length)]!;
         s = answer(s, view.nodeId, [opt.id], config);
-      } else {
-        // Multi: pick a random subset (may include the exclusive option).
+      } else if (node) {
         const picked = node.options.filter(() => rand() < 0.5).map((o) => o.id);
         s = answer(s, view.nodeId, picked, config);
       }
