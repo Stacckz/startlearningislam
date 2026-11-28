@@ -1,0 +1,16 @@
+# startlearningislam — Cloudflare Worker config
+# Run `wrangler dev` locally. `wrangler secret put` for production secrets.
+name = "startlearningislam"
+main = "worker/src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The plan cache KV namespace. Create it once with:
+#   wrangler kv namespace create plan_cache
+# then paste the id below, or keep it unbound for local dev (in-memory fallback).
+[[kv_namespaces]]
+binding = "PLAN_CACHE"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true

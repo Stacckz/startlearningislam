@@ -1,0 +1,55 @@
+{
+  "niche": "islam",
+  "search_queries": [
+    "learn to pray islam beginners",
+    "how to do wudu step by step",
+    "learn arabic alphabet for beginners",
+    "quran tajweed course online",
+    "quran memorization program free",
+    "understand the quran tafsir in english",
+    "99 names of allah explained",
+    "islamic beliefs basics aqeedah for beginners",
+    "halal and haram basics for new muslims",
+    "seerah of the prophet muhammad series",
+    "find a local mosque mentor new muslim",
+    "learn arabic grammar for quran",
+    "islamic studies free course beginner",
+    "quran reading course free online",
+    "how to pray salah for beginners",
+    "islamic podcasts for new muslims",
+    "free islamic apps to learn prayer",
+    "tajweed rules for beginners",
+    "quranic vocabulary word by word",
+    "islamic mentorship program online",
+    "learn quran with tajweed youtube",
+    "islamic foundations course english",
+    "new muslim guide essentials",
+    "arabic reading practice quran",
+    "islamic community for reverts",
+    "best islamic lectures for beginners",
+    "fiqh of worship basics",
+    "dua and supplications for daily life",
+    "islamic online academy free courses",
+    "sunnah and seerah for kids beginners"
+  ],
+  "youtube_channels": [
+    "https://www.youtube.com/@YaqeenInstitute",
+    "https://www.youtube.com/@Bayyinah",
+    "https://www.youtube.com/@NoumanAliKhanOfficial",
+    "https://www.youtube.com/@AlMaghribInstitute",
+    "https://www.youtube.com/@IslamicOnlineUniversity"
+  ],
+  "feeds": [
+    "https://yaqeeninstitute.org/rss.xml",
+    "https://seekersguidance.org/feed/"
+  ],
+  "awesome_lists": [
+    "https://github.com/search?q=awesome+islam&type=repositories"
+  ],
+  "blacklist_domains": [
+    "reddit.com",
+    "t.me",
+    "discord.com",
+    "discord.gg"
+  ]
+}

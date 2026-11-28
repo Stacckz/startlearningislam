@@ -1,0 +1,88 @@
+{
+  "niche": "islam",
+  "start": "goal",
+  "nodes": {
+    "goal": {
+      "id": "goal",
+      "question": "What would you like to learn first?",
+      "type": "single",
+      "options": [
+        { "label": "How to pray and wudu", "set": { "goal": "prayer-wudu" }, "next": "time" },
+        { "label": "Arabic letters", "set": { "goal": "arabic-letters" }, "next": "time" },
+        { "label": "Quran reading and tajweed", "set": { "goal": "quran-reading-tajweed" }, "next": "time" },
+        { "label": "Quran memorization", "set": { "goal": "quran-memorization" }, "next": "time" },
+        { "label": "Understanding the Quran", "set": { "goal": "quran-understanding" }, "next": "time" },
+        { "label": "The names of Allah", "set": { "goal": "names-of-allah" }, "next": "time" },
+        { "label": "Basics of belief and halal/haram", "set": { "goal": "belief-halal-haram" }, "next": "time" },
+        { "label": "The Prophet's life", "set": { "goal": "prophets-life" }, "next": "time" },
+        { "label": "Finding mentors and community", "set": { "goal": "mentors-community" }, "next": "time" },
+        { "label": "Learning Arabic", "set": { "goal": "learning-arabic" }, "next": "time" }
+      ]
+    },
+    "time": {
+      "id": "time",
+      "question": "How much time can you give each week?",
+      "type": "single",
+      "options": [
+        { "label": "Under 1 hour", "set": { "minutesPerWeek": 30 }, "next": "language" },
+        { "label": "1–2 hours", "set": { "minutesPerWeek": 90 }, "next": "language" },
+        { "label": "3–5 hours", "set": { "minutesPerWeek": 240 }, "next": "language" },
+        { "label": "5 or more hours", "set": { "minutesPerWeek": 420 }, "next": "language" }
+      ]
+    },
+    "language": {
+      "id": "language",
+      "question": "What language should the resources be in?",
+      "type": "single",
+      "options": [
+        { "label": "English", "set": { "language": "en" }, "next": "formats" },
+        { "label": "Arabic", "set": { "language": "ar" }, "next": "formats" },
+        { "label": "Urdu", "set": { "language": "ur" }, "next": "formats" },
+        { "label": "Other", "set": { "language": "other" }, "next": "formats" }
+      ]
+    },
+    "formats": {
+      "id": "formats",
+      "question": "Which formats do you prefer? (pick any)",
+      "type": "multi",
+      "options": [
+        { "label": "Video", "add": { "formats": ["video"] }, "next": "reading" },
+        { "label": "Reading", "add": { "formats": ["reading"] }, "next": "reading" },
+        { "label": "Course", "add": { "formats": ["course"] }, "next": "reading" },
+        { "label": "App", "add": { "formats": ["app"] }, "next": "reading" },
+        { "label": "Podcast", "add": { "formats": ["podcast"] }, "next": "reading" },
+        { "label": "Live class / mentor", "add": { "formats": ["live-class", "mentor", "local-program"] }, "next": "reading" },
+        { "label": "No preference", "add": { "formats": [] }, "next": "reading" }
+      ]
+    },
+    "reading": {
+      "id": "reading",
+      "question": "Can you read Arabic script?",
+      "type": "single",
+      "options": [
+        { "label": "Not yet", "addSkills": ["arabic-alphabet"], "next": "tradition" },
+        { "label": "A little", "addSkills": ["arabic-reading"], "next": "tradition" },
+        { "label": "Yes, comfortably", "addSkills": ["arabic-reading", "quran-vocabulary"], "next": "tradition" }
+      ]
+    },
+    "tradition": {
+      "id": "tradition",
+      "question": "Do you follow a particular school or tradition? (optional)",
+      "type": "single",
+      "options": [
+        { "label": "Hanafi", "set": { "tradition": "hanafi" }, "next": "done" },
+        { "label": "Maliki", "set": { "tradition": "maliki" }, "next": "done" },
+        { "label": "Shafi'i", "set": { "tradition": "shafii" }, "next": "done" },
+        { "label": "Hanbali", "set": { "tradition": "hanbali" }, "next": "done" },
+        { "label": "Shia", "set": { "tradition": "shia" }, "next": "done" },
+        { "label": "No preference", "set": { "tradition": "general" }, "next": "done" }
+      ]
+    },
+    "done": {
+      "id": "done",
+      "question": null,
+      "type": "terminal",
+      "options": []
+    }
+  }
+}

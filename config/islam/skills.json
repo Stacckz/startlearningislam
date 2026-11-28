@@ -1,0 +1,113 @@
+{
+  "niche": "islam",
+  "skills": [
+    {
+      "code": "wudu",
+      "name": "Wudu (ablution)",
+      "description": "The ritual washing before prayer.",
+      "prerequisites": []
+    },
+    {
+      "code": "salah",
+      "name": "Salah (prayer)",
+      "description": "The five daily prayers — how to perform them correctly.",
+      "prerequisites": ["wudu"]
+    },
+    {
+      "code": "arabic-alphabet",
+      "name": "Arabic alphabet",
+      "description": "Recognizing, pronouncing, and writing the Arabic letters.",
+      "prerequisites": []
+    },
+    {
+      "code": "arabic-reading",
+      "name": "Reading Arabic script",
+      "description": "Reading Arabic words and sentences fluently.",
+      "prerequisites": ["arabic-alphabet"]
+    },
+    {
+      "code": "tajweed",
+      "name": "Tajweed rules",
+      "description": "The rules of correct Quranic recitation.",
+      "prerequisites": ["arabic-reading"]
+    },
+    {
+      "code": "quran-recitation",
+      "name": "Quran recitation",
+      "description": "Reciting the Quran with correct pronunciation and rhythm.",
+      "prerequisites": ["tajweed"]
+    },
+    {
+      "code": "hifz-foundations",
+      "name": "Memorization foundations",
+      "description": "Basic techniques for memorizing short surahs.",
+      "prerequisites": ["arabic-reading"]
+    },
+    {
+      "code": "hifz",
+      "name": "Quran memorization",
+      "description": "Structured memorization of longer portions of the Quran.",
+      "prerequisites": ["hifz-foundations"]
+    },
+    {
+      "code": "quran-vocabulary",
+      "name": "Quranic vocabulary",
+      "description": "Common words and roots of the Quran.",
+      "prerequisites": ["arabic-reading"]
+    },
+    {
+      "code": "tafsir-basics",
+      "name": "Tafsir basics",
+      "description": "Understanding the meaning and context of the Quran.",
+      "prerequisites": ["quran-vocabulary"]
+    },
+    {
+      "code": "aqeedah-basics",
+      "name": "Foundations of belief",
+      "description": "Core Islamic beliefs — who Allah is, the pillars of faith.",
+      "prerequisites": []
+    },
+    {
+      "code": "fiqh-basics",
+      "name": "Fiqh basics",
+      "description": "Everyday rulings — what is halal and haram and why.",
+      "prerequisites": ["aqeedah-basics"]
+    },
+    {
+      "code": "seerah-basics",
+      "name": "Seerah basics",
+      "description": "The life of the Prophet Muhammad.",
+      "prerequisites": []
+    },
+    {
+      "code": "arabic-grammar",
+      "name": "Arabic grammar",
+      "description": "Nahw and sarf — the structure of the Arabic language.",
+      "prerequisites": ["arabic-reading"]
+    },
+    {
+      "code": "arabic-conversation",
+      "name": "Arabic conversation",
+      "description": "Speaking and understanding everyday Arabic.",
+      "prerequisites": ["arabic-grammar"]
+    },
+    {
+      "code": "names-of-allah",
+      "name": "Names of Allah study",
+      "description": "The 99 names of Allah and their meanings.",
+      "prerequisites": ["aqeedah-basics"]
+    },
+    {
+      "code": "duaa",
+      "name": "Supplications (dua)",
+      "description": "Daily supplications and remembrance.",
+      "prerequisites": []
+    },
+    {
+      "code": "community-connection",
+      "name": "Community & mentors",
+      "description": "Connecting with knowledgeable teachers and a community.",
+      "prerequisites": []
+    }
+  ]
+}

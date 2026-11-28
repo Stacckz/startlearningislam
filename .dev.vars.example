@@ -1,0 +1,26 @@
+# Local secrets for `wrangler dev`. Copy to `.dev.vars` and fill in values.
+# NEVER commit `.dev.vars`. This example file is safe to commit (names only).
+
+# --- AI ---
+GEMINI_API_KEY=
+# Model id. Paid tier only (data is not used to improve products).
+# Default in code: gemini-3.5-flash-lite (current Flash-Lite class, callable by new keys).
+GEMINI_MODEL=gemini-3.5-flash-lite
+# "true" enables the Gemini step; "false"/unset falls back to deterministic ordering.
+GEMINI_ENABLED=false
+
+# --- Email (optional, behind flag) ---
+EMAIL_ENABLED=false
+RESEND_API_KEY=
+RESEND_FROM=
+
+# --- Bot protection ---
+TURNSTILE_SECRET_KEY=
+# TURNSTILE_SITE_KEY is used by the front end only.
+
+# --- Report endpoint (GitHub Issues) ---
+GITHUB_TOKEN=
+GITHUB_REPO=Stacckz/startlearningislam
+
+# --- CORS ---
+ALLOWED_ORIGIN=https://startlearningislam.com

@@ -1,0 +1,34 @@
+{
+  "name": "startlearningislam",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend + tooling for startlearningislam.com — a free, non-commercial, no-signup librarian for curated Islamic learning resources.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "schema:validate": "tsx scripts/schema-validate.ts",
+    "link-check": "tsx scripts/link-checker.ts",
+    "discovery": "tsx scripts/discovery.ts"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "resend": "^6.41.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "@mozilla/readability": "^0.6.0",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  }
+}

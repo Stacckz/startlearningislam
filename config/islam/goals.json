@@ -1,0 +1,65 @@
+{
+  "niche": "islam",
+  "goals": [
+    {
+      "code": "prayer-wudu",
+      "title": "How to pray and wudu",
+      "description": "Learn the ritual purification (wudu) and the five daily prayers (salah), step by step.",
+      "topics": ["wudu", "salah", "prayer", "purification"]
+    },
+    {
+      "code": "arabic-letters",
+      "title": "Arabic letters",
+      "description": "Learn to recognize, pronounce, and write the Arabic alphabet from scratch.",
+      "topics": ["arabic-alphabet", "pronunciation", "letters"]
+    },
+    {
+      "code": "quran-reading-tajweed",
+      "title": "Quran reading and tajweed",
+      "description": "Read the Quran in Arabic with correct pronunciation and the rules of tajweed.",
+      "topics": ["quran", "tajweed", "recitation", "reading"]
+    },
+    {
+      "code": "quran-memorization",
+      "title": "Quran memorization",
+      "description": "Begin memorizing the Quran (hifz) with a sustainable, structured method.",
+      "topics": ["quran", "hifz", "memorization", "revision"]
+    },
+    {
+      "code": "quran-understanding",
+      "title": "Understanding the Quran",
+      "description": "Understand the meaning and context (tafsir) of the Quran in your language.",
+      "topics": ["quran", "tafsir", "meaning", "reflection"]
+    },
+    {
+      "code": "names-of-allah",
+      "title": "Names of Allah",
+      "description": "Learn the beautiful names of Allah and what they mean for everyday life.",
+      "topics": ["asma-ul-husna", "names-of-allah", "aqeedah"]
+    },
+    {
+      "code": "belief-halal-haram",
+      "title": "Basics of belief and halal/haram",
+      "description": "Foundations of belief (aqeedah) and everyday rulings of what is halal and haram.",
+      "topics": ["aqeedah", "fiqh", "halal", "haram", "belief"]
+    },
+    {
+      "code": "prophets-life",
+      "title": "The Prophet's life",
+      "description": "Learn the life of the Prophet Muhammad (seerah) from beginning to end.",
+      "topics": ["seerah", "prophet", "biography", "history"]
+    },
+    {
+      "code": "mentors-community",
+      "title": "Finding mentors and community",
+      "description": "Connect with knowledgeable teachers and a supportive local or online community.",
+      "topics": ["mentor", "community", "mosque", "connection"]
+    },
+    {
+      "code": "learning-arabic",
+      "title": "Learning Arabic",
+      "description": "Learn the Arabic language — grammar, vocabulary, and understanding — as a path to the Quran.",
+      "topics": ["arabic", "grammar", "vocabulary", "language"]
+    }
+  ]
+}
