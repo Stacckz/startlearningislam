@@ -113,18 +113,31 @@ export function rankShortlist(
 }
 
 /**
- * Pick the best human option (live person, mentor, or class) from the
- * filtered, ranked resources. Goal + language match first; if none match on
- * language, fall back to any human resource for the goal so the user is never
- * left without a human to ask. Returns null only if the library has none.
+ * Pick the best human option (live person, mentor, or class) for the profile.
+ * Searches active human-format resources matching goal + language + tradition,
+ * regardless of the user's preferred formats (a person is always useful).
+ * Returns null only if the library has no matching human resource.
  */
-export function pickPerson(ranked: RankedResource[], profile: Profile): Resource | null {
-  const humans = ranked.filter((r) => HUMAN_FORMATS.has(r.resource.format));
+export function pickPerson(resources: Resource[], profile: Profile): Resource | null {
+  const candidates = resources.filter((r) => {
+    if (r.status !== "active") return false;
+    if (!HUMAN_FORMATS.has(r.format)) return false;
+    if (!r.goals.includes(profile.goal)) return false;
+    if (r.language !== profile.language) return false;
+    if (profile.tradition && profile.tradition !== "general") {
+      if (r.tradition !== profile.tradition && r.tradition !== "general") return false;
+    }
+    return true;
+  });
 
-  const sameLang = humans.filter((r) => r.resource.language === profile.language);
-  const pool = sameLang.length > 0 ? sameLang : humans;
+  if (candidates.length === 0) return null;
 
-  if (pool.length === 0) return null;
-  // Already sorted best-first by rankShortlist.
-  return pool[0]!.resource;
+  candidates.sort((a, b) => {
+    const sa = scoreResource(a, profile);
+    const sb = scoreResource(b, profile);
+    if (sb !== sa) return sb - sa;
+    return LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level);
+  });
+
+  return candidates[0]!;
 }

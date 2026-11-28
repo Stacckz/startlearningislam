@@ -12,5 +12,11 @@ compatibility_flags = ["nodejs_compat"]
 binding = "PLAN_CACHE"
 id = "015395dca2ab4dcb8889701ee4334ed0"
 
+[vars]
+GEMINI_ENABLED = "true"
+EMAIL_ENABLED = "true"
+# Replace with a verified sender once the domain is verified in Resend.
+RESEND_FROM = "onboarding@resend.dev"
+
 [observability]
 enabled = true

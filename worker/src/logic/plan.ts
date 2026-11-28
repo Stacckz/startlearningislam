@@ -171,7 +171,7 @@ export async function buildPlan(opts: BuildPlanOptions): Promise<PlanResponse> {
 
   const { steps, usedAi } = resolveSteps(aiResult, ranked, profile, index);
 
-  const personResource = pickPerson(ranked, profile);
+  const personResource = pickPerson(index.active, profile);
   const person = personResource
     ? toStep(
         personResource,

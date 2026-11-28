@@ -76,9 +76,7 @@ describe("rankShortlist", () => {
 
 describe("pickPerson", () => {
   it("prefers a human resource matching language", () => {
-    const filtered = filterLibrary(index.active, base);
-    const ranked = rankShortlist(filtered, base, 100);
-    const person = pickPerson(ranked, base);
+    const person = pickPerson(index.active, base);
     expect(person).not.toBeNull();
     expect(HUMAN_FORMATS.has(person!.format)).toBe(true);
     expect(person!.language).toBe("en");
@@ -86,10 +84,15 @@ describe("pickPerson", () => {
 
   it("finds a human resource for a mentor goal in ur", () => {
     const profile: Profile = { ...base, goal: "find-mentor-community", language: "ur" };
-    const filtered = filterLibrary(index.active, profile);
-    const ranked = rankShortlist(filtered, profile, 100);
-    const person = pickPerson(ranked, profile);
+    const person = pickPerson(index.active, profile);
     expect(person).not.toBeNull();
     expect(person!.language).toBe("ur");
+  });
+
+  it("finds a person even when the format preference excludes human formats", () => {
+    const profile: Profile = { ...base, formats: ["video"] };
+    const person = pickPerson(index.active, profile);
+    expect(person).not.toBeNull();
+    expect(HUMAN_FORMATS.has(person!.format)).toBe(true);
   });
 });
