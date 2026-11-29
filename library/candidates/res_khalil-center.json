@@ -1,0 +1,50 @@
+{
+  "id": "res_khalil-center",
+  "url": "https://khalilcenter.com/",
+  "title": "Khalil Center",
+  "creator": "Khalil Center (Zakat Foundation of America project); Exec. Dir. Dr. Hooman Keshavarzi",
+  "summary": "Faith-integrated professional psychotherapy with licensed clinicians in the US and Canada. Accepts insurance and offers financial assistance. Free articles; paid training programmes.",
+  "topics": [
+    "mental-health",
+    "counseling"
+  ],
+  "goals": [
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "mentor",
+  "est_hours": null,
+  "cost": "paid",
+  "registration_required": true,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "US; Canada",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Clinical referral only, not a learning resource. Show last, as paid.",
+  "anonymous_friendly": false,
+  "contact_type": "phone",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "donate button"
+  ],
+  "confidence": "high",
+  "how_verified": "Homepage opened by research subagent 2026-11-28 (article dated 1/5/26)",
+  "type": "live-help",
+  "framing": "clinical",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

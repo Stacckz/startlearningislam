@@ -1,0 +1,58 @@
+{
+  "id": "res_zad-academy",
+  "url": "https://zad-academy.com/en",
+  "title": "Zad Academy",
+  "creator": "Zad Academy",
+  "summary": "Free two-year, four-semester online Islamic studies programme (about 15 hrs/week) with certificate. Separate male and female logins. Site in Arabic, English and Spanish; next semester starts 17 January.",
+  "topics": [
+    "aqidah",
+    "fiqh",
+    "seerah",
+    "tafsir",
+    "arabic"
+  ],
+  "goals": [
+    "belief-halal-haram",
+    "seerah",
+    "understand-quran"
+  ],
+  "level": "beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "ar",
+  "languages_available": [
+    "ar",
+    "en",
+    "es"
+  ],
+  "format": "course",
+  "est_hours": null,
+  "cost": "freemium",
+  "registration_required": true,
+  "tradition": "unstated",
+  "tradition_stated": "'understanding of the pious predecessors' (as stated by source)",
+  "region": "global",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Faculty page not opened. Printed books sold.",
+  "anonymous_friendly": false,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "unpriced 'Premium' flexible track (possible upsell)",
+    "no named teachers on homepage"
+  ],
+  "confidence": "medium",
+  "how_verified": "Homepage opened by research subagent 2026-11-28",
+  "type": "learning",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

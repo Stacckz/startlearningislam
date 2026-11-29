@@ -1,0 +1,54 @@
+{
+  "id": "res_african-islamic-academy-swahili-app-swahili-islamic-academy",
+  "url": "https://www.aia-academy.com/sw",
+  "title": "African Islamic Academy – Swahili (app: 'Swahili Islamic Academy')",
+  "creator": "African Islamic Academy (app developer 'Fadaa')",
+  "summary": "Free Swahili-language online Islamic courses with certificates, aimed at Kenya and Tanzania, with an Android app. Sister Hausa site exists. Registration needed.",
+  "topics": [
+    "courses",
+    "basics"
+  ],
+  "goals": [
+    "belief-halal-haram",
+    "pray-wudu",
+    "seerah"
+  ],
+  "level": "beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "sw",
+  "languages_available": [
+    "sw"
+  ],
+  "format": "course",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": true,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "East Africa",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Linked to 'Ibn Kathir International University' and Tadarus Institute. Needs human review.",
+  "anonymous_friendly": false,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "no named teachers or leaders",
+    "cash-prize contests",
+    "unverified university accreditation claims"
+  ],
+  "confidence": "low",
+  "how_verified": "Site and Play Store page opened by research subagent 2026-11-28",
+  "type": "learning",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

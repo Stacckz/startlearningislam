@@ -1,0 +1,50 @@
+{
+  "id": "res_tafaqquh-online-formerly-tafaqquh-video",
+  "url": "https://www.youtube.com/user/tafaqquhvideo",
+  "title": "Tafaqquh Online (formerly Tafaqquh Video)",
+  "creator": "Tafaqquh media team, Pekanbaru (teacher incl. Ustadz Dr. Musthafa Umar per snippet)",
+  "summary": "Indonesian-language YouTube channel of study-circle lectures from Pekanbaru, Riau. The old 'tafaqquhvideo' URL redirects to @tafaqquhonline.",
+  "topics": [
+    "lectures",
+    "tafsir",
+    "fiqh"
+  ],
+  "goals": [
+    "understand-quran",
+    "belief-halal-haram"
+  ],
+  "level": "beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "id",
+  "languages_available": [
+    "id"
+  ],
+  "format": "video",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "Indonesia",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Recent activity unconfirmed. Re-check in the Part 6 Indonesian pass, with ordered playlists.",
+  "anonymous_friendly": true,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [],
+  "confidence": "low",
+  "how_verified": "Channel About page opened by research subagent 2026-11-28; upload dates not visible",
+  "type": "learning",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

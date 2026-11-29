@@ -1,0 +1,53 @@
+{
+  "id": "res_resources-for-new-muslims-muslim-community-association",
+  "url": "https://www.mcabayarea.org/outreach/resources/",
+  "title": "Resources for New Muslims – Muslim Community Association",
+  "creator": "Muslim Community Association (Bay Area)",
+  "summary": "Mosque convert page recommending first steps (pillars, five prayers) with prayer and wudu tutorials, Tarteel, an azkar app, Quran audio, Arabic, convert stories. Links to 'Entering Islam', 'Discovering Islam' and 'Ask The Shaikh'.",
+  "topics": [
+    "new-muslim",
+    "prayer",
+    "quran"
+  ],
+  "goals": [
+    "pray-wudu",
+    "quran-reading-tajweed",
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "reading",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "US (California)",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Outbound app links not individually confirmed.",
+  "anonymous_friendly": true,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "donation prompts on site"
+  ],
+  "confidence": "medium",
+  "how_verified": "Page fetched 2026-11-28; body partly rendered",
+  "type": "directory",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

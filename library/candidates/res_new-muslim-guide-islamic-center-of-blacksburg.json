@@ -1,0 +1,53 @@
+{
+  "id": "res_new-muslim-guide-islamic-center-of-blacksburg",
+  "url": "https://www.icbmasjid.org/New-Muslim",
+  "title": "New Muslim Guide – Islamic Center of Blacksburg",
+  "creator": "Islamic Center of Blacksburg (Virginia)",
+  "summary": "Mosque-run starter page: basic Q&A on Islam, about 20 links (WhyIslam, IslamReligion, IslamQA, Discover Islam, IslamiCity, New Muslim Academy, IslamWise), book list, free prayer booklet and an email for questions.",
+  "topics": [
+    "new-muslim",
+    "directory",
+    "prayer"
+  ],
+  "goals": [
+    "pray-wudu",
+    "belief-halal-haram",
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "reading",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "US (Virginia)",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Describes IslamQA as Sunni. Books link to Amazon. Prayer booklet hosted on SharePoint (may break).",
+  "anonymous_friendly": true,
+  "contact_type": "email",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "donation button on page"
+  ],
+  "confidence": "high",
+  "how_verified": "Page fetched in full 2026-11-28",
+  "type": "directory",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}
