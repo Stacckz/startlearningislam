@@ -1,7 +1,7 @@
 // Cards validator: rendered cards must reference real goals with a question
 // path; production additionally requires enough active records and reviewed
 // paths/skills. Pure function, no I/O.
-import type { Card } from "./types";
+import type { Card, CardRouter } from "./types";
 
 export interface BacklogCardInput {
   id: string;
@@ -28,6 +28,7 @@ export interface CardsValidateContext {
   /** goal code -> number of active library records. */
   activeCounts: Map<string, number>;
   production: boolean;
+  router?: CardRouter;
 }
 
 export interface CardsValidationResult {
@@ -115,6 +116,16 @@ export function validateCards(ctx: CardsValidateContext): CardsValidationResult 
   for (const card of ctx.cards) {
     if (seen.has(card.id)) errors.push(`card ${card.id}: duplicate id`);
     seen.add(card.id);
+  }
+
+  // Router options must point to a live card.
+  if (ctx.router) {
+    const liveGoals = new Set(ctx.cards.filter((c) => c.status === "live").map((c) => c.goal));
+    for (const opt of ctx.router.options) {
+      if (!liveGoals.has(opt.goal)) {
+        errors.push(`router option "${opt.label}" points to non-live goal "${opt.goal}"`);
+      }
+    }
   }
 
   return { errors: [...new Set(errors)], warnings: [...new Set(warnings)] };

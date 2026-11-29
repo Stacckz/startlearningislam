@@ -6,12 +6,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { validateCards } from "../worker/src/logic/cards";
-import type { Card } from "../worker/src/logic/types";
+import type { Card, CardRouter } from "../worker/src/logic/types";
 
 const ROOT = resolve(process.cwd());
 const load = <T>(p: string): T => JSON.parse(readFileSync(resolve(ROOT, p), "utf8")) as T;
 
-const cardsFile = load<{ cards: Card[] }>("config/islam/cards.json");
+const cardsFile = load<{ cards: Card[]; router?: CardRouter }>("config/islam/cards.json");
 const backlogFile = load<{ cards: unknown[] }>("config/islam/cards.backlog.json");
 const goals = load<{ goals: { code: string }[] }>("config/islam/goals.json");
 const skills = load<{ note?: string }>("config/islam/skills.json");
@@ -32,6 +32,7 @@ const result = validateCards({
   questions,
   activeCounts,
   production: process.env.PRODUCTION === "true",
+  router: cardsFile.router,
 });
 
 console.log(`Cards: ${cardsFile.cards.length} rendered, ${backlogFile.cards.length} backlog.`);

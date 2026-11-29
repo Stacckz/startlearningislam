@@ -2,67 +2,7 @@
   "niche": "islam",
   "cards": [
     {
-      "id": "situation-just-became-muslim",
-      "type": "situation",
-      "title": "I just became Muslim",
-      "description": "A gentle first step. We'll help you learn the basics at your own pace.",
-      "group": "start-here",
-      "startNode": "goal",
-      "status": "live",
-      "order": 0
-    },
-    {
-      "id": "situation-never-learned",
-      "type": "situation",
-      "title": "I'm Muslim but never really learned",
-      "description": "Start where you are. We'll match resources to what you already know.",
-      "group": "start-here",
-      "startNode": "goal",
-      "status": "live",
-      "order": 1
-    },
-    {
-      "id": "situation-curious",
-      "type": "situation",
-      "title": "I'm curious about Islam",
-      "description": "Explore the basics with no pressure and no account needed.",
-      "group": "start-here",
-      "startNode": "goal",
-      "status": "live",
-      "order": 2
-    },
-    {
-      "id": "situation-talk-privately",
-      "type": "situation",
-      "title": "Talk to someone privately",
-      "description": "Find a helpline or a private person to talk to. NEEDS HUMAN REVIEW.",
-      "group": "start-here",
-      "startNode": "mentor-support",
-      "status": "coming-soon",
-      "order": 3
-    },
-    {
-      "id": "goal-fasting-ramadan",
-      "type": "goal",
-      "title": "Fasting and Ramadan",
-      "description": "PLACEHOLDER — learn how to fast and prepare for Ramadan. NEEDS HUMAN REVIEW.",
-      "group": "pray-practice",
-      "goal": "fasting-ramadan",
-      "status": "coming-soon",
-      "order": 5
-    },
-    {
-      "id": "goal-duas-adhkar",
-      "type": "goal",
-      "title": "Duas and daily remembrance",
-      "description": "PLACEHOLDER — learn daily supplications (duas) and remembrance (adhkar). NEEDS HUMAN REVIEW.",
-      "group": "pray-practice",
-      "goal": "duas-adhkar",
-      "status": "coming-soon",
-      "order": 6
-    },
-    {
-      "id": "goal-memorize-quran",
+      "id": "memorize-quran",
       "type": "goal",
       "title": "Memorize the Quran",
       "description": "Start memorizing the Quran with a method that fits you, by ear or from text.",
@@ -72,7 +12,7 @@
       "order": 9
     },
     {
-      "id": "goal-learn-arabic-language",
+      "id": "learn-arabic-language",
       "type": "goal",
       "title": "Learn the Arabic language",
       "description": "Learn Arabic as a language — useful words, grammar, and phrases from the Quran.",
@@ -82,7 +22,7 @@
       "order": 10
     },
     {
-      "id": "goal-understand-quran",
+      "id": "understand-quran",
       "type": "goal",
       "title": "Understand the Quran",
       "description": "Learn what the Quran means, from the words of short surahs to the bigger themes.",
@@ -92,7 +32,7 @@
       "order": 11
     },
     {
-      "id": "goal-names-of-allah",
+      "id": "names-of-allah",
       "type": "goal",
       "title": "Learn the names of Allah",
       "description": "Learn the beautiful names of Allah and what they mean for how we live.",
@@ -102,7 +42,7 @@
       "order": 12
     },
     {
-      "id": "goal-belief-halal-haram",
+      "id": "belief-halal-haram",
       "type": "goal",
       "title": "Belief and what is halal and haram",
       "description": "Learn the foundations of belief and everyday rulings on what is halal (allowed) and haram (not allowed).",
@@ -112,7 +52,7 @@
       "order": 13
     },
     {
-      "id": "goal-seerah",
+      "id": "seerah",
       "type": "goal",
       "title": "The life of the Prophet",
       "description": "Learn the life of the Prophet Muhammad (seerah), from the beginning to the end.",
@@ -120,26 +60,6 @@
       "goal": "seerah",
       "status": "coming-soon",
       "order": 14
-    },
-    {
-      "id": "goal-first-mosque-visit",
-      "type": "goal",
-      "title": "Your first mosque visit",
-      "description": "PLACEHOLDER — what to expect and how to prepare for a first visit. NEEDS HUMAN REVIEW.",
-      "group": "people-life",
-      "goal": "first-mosque-visit",
-      "status": "coming-soon",
-      "order": 16
-    },
-    {
-      "id": "goal-life-family",
-      "type": "goal",
-      "title": "Life and family",
-      "description": "PLACEHOLDER — everyday living, family, and relationships. NEEDS HUMAN REVIEW.",
-      "group": "people-life",
-      "goal": "life-family",
-      "status": "coming-soon",
-      "order": 17
     },
     {
       "id": "find-mosque",
@@ -370,6 +290,26 @@
       "order": 23,
       "sensitive": true,
       "artSubject": "a quiet window with a lamp"
+    },
+    {
+      "id": "hadith-basics",
+      "title": "Hadith basics",
+      "description": "How the Prophet's sayings were collected and how to read them.",
+      "group": "understand",
+      "goal": "hadith-basics",
+      "order": 24,
+      "sensitive": true,
+      "artSubject": "a stack of old books and a feather pen"
+    },
+    {
+      "id": "islamic-history",
+      "title": "Islamic history",
+      "description": "The early years and what came after.",
+      "group": "understand",
+      "goal": "islamic-history",
+      "order": 25,
+      "sensitive": true,
+      "artSubject": "a simple old city skyline with arches in warm light"
     }
   ]
 }

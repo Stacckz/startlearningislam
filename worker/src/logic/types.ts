@@ -90,6 +90,17 @@ export interface Card {
   featured?: boolean;
 }
 
+export interface RouterOption {
+  label: string;
+  goal: string;
+}
+
+export interface CardRouter {
+  prompt: string;
+  helper?: string;
+  options: RouterOption[];
+}
+
 export interface Skill {
   code: string;
   name: string;
@@ -154,7 +165,7 @@ export interface LibraryIndex {
   /** The validated questions config (version/start/nodes). */
   questions: { version: number; start: string; nodes: Record<string, unknown> };
   /** The validated cards config (first screen). */
-  cards: { niche: string; cards: Card[] };
+  cards: { niche: string; cards: Card[]; router?: CardRouter; layout?: string; topLabel?: string; groups?: Record<string, string> };
 }
 
 /** The normalized, privacy-safe profile. No free text, no identity labels. */

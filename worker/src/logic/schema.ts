@@ -310,12 +310,28 @@ export const CardSchema = z
   })
   .strict();
 
+export const RouterOptionSchema = z
+  .object({
+    label: z.string().min(1).max(200),
+    goal: codeSchema,
+  })
+  .strict();
+
+export const RouterSchema = z
+  .object({
+    prompt: z.string().min(1).max(500),
+    helper: z.string().max(500).optional(),
+    options: z.array(RouterOptionSchema).min(1).max(20),
+  })
+  .strict();
+
 export const CardsConfigSchema = z
   .object({
     niche: nicheSchema,
     layout: z.string().min(1).max(50).optional(),
     topLabel: z.string().max(200).optional(),
     groups: z.record(z.string(), z.string().min(1).max(200)).optional(),
+    router: RouterSchema.optional(),
     cards: z.array(CardSchema).min(1),
   })
   .strict();

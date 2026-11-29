@@ -9,6 +9,15 @@
     "people-life": "People and support",
     "life-events": "Life events"
   },
+  "router": {
+    "prompt": "What sounds closest?",
+    "helper": "We'll point you to a good first path.",
+    "options": [
+      { "label": "I want to learn how to pray", "goal": "pray-wudu" },
+      { "label": "I want to read Arabic or the Quran", "goal": "arabic-letters" },
+      { "label": "I want to talk to a real person", "goal": "find-mentor-community" }
+    ]
+  },
   "cards": [
     {
       "id": "goal-pray-wudu",
@@ -18,7 +27,7 @@
       "group": "pray-practice",
       "goal": "pray-wudu",
       "status": "live",
-      "order": 4
+      "order": 1
     },
     {
       "id": "goal-arabic-letters",
@@ -28,7 +37,7 @@
       "group": "read-arabic",
       "goal": "arabic-letters",
       "status": "live",
-      "order": 7
+      "order": 2
     },
     {
       "id": "goal-quran-reading-tajweed",
@@ -38,7 +47,7 @@
       "group": "read-arabic",
       "goal": "quran-reading-tajweed",
       "status": "live",
-      "order": 8
+      "order": 3
     },
     {
       "id": "goal-find-mentor-community",
@@ -48,7 +57,7 @@
       "group": "people-life",
       "goal": "find-mentor-community",
       "status": "live",
-      "order": 15
+      "order": 4
     }
   ]
 }

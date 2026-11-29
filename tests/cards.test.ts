@@ -24,6 +24,7 @@ function makeContext(production: boolean): CardsValidateContext {
     questions: questionsJson as never,
     activeCounts,
     production,
+    router: (cardsJson as { router?: CardsValidateContext["router"] }).router,
   };
 }
 
@@ -71,6 +72,35 @@ describe("cards validator", () => {
       .filter((g): g is string => !!g)
       .filter((g) => !goalsJson.goals.some((x) => x.code === g));
     expect(unknownBacklogGoals.length).toBeGreaterThan(0);
+  });
+
+  it("situation cards are gone from the backlog", () => {
+    const situationIds = (backlogJson.cards as { id: string; type?: string }[])
+      .filter((c) => c.type === "situation")
+      .map((c) => c.id);
+    expect(situationIds).toEqual([]);
+  });
+
+  it("backlog has no goal-* prefixed ids (deduped/renamed)", () => {
+    const prefixed = (backlogJson.cards as { id: string }[]).filter((c) => c.id.startsWith("goal-"));
+    expect(prefixed).toEqual([]);
+  });
+});
+
+describe("router", () => {
+  it("every router option points to a live card (no errors)", () => {
+    const r = validateCards(makeContext(false));
+    expect(r.errors).toEqual([]);
+  });
+
+  it("errors when a router option points to a non-live goal", () => {
+    const ctx = makeContext(false);
+    ctx.router = {
+      prompt: "P",
+      options: [{ label: "X", goal: "seerah" }], // seerah is not a live card
+    };
+    const r = validateCards(ctx);
+    expect(r.errors.some((e) => e.includes("non-live goal"))).toBe(true);
   });
 });
 

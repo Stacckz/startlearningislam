@@ -33,25 +33,30 @@ is the staging backlog — it is never rendered and never sent to the front end.
 ```
 
 - Only **live** goal cards are rendered: `pray-wudu`, `arabic-letters`,
-  `quran-reading-tajweed`, `find-mentor-community`.
+  `quran-reading-tajweed`, `find-mentor-community` (order 1–4).
 - `status: "live"` requires a goal in `goals.json` **with a question path**, and
   (in production) at least 5 active library records and a reviewed question
   path + reviewed skills.
 - `groups` is the display name map for the `group` field. `layout` is `"flat"`,
   `topLabel` is the heading shown above the cards.
+- `router` is the "Not sure where to start?" helper: a prompt plus options that
+  each point at a live card's `goal`. Every router option **must** point at a
+  live card (the validator enforces this). Router choices are **never saved** in
+  the profile — they only pick a starting card.
 
 ## cards.backlog.json (never rendered)
 
 Backlog cards may reference `goal` codes that do **not** exist in `goals.json`
 yet. A card with `"sensitive": true` must be reviewed (and `reviewed_by` set)
 before it can be promoted. `artSubject` is a note for generating art (objects
-and scenes only, no people).
+and scenes only, no people). Situation cards were removed from the backlog.
 
 ## Validation
 
 - `npm run cards:validate` — rendered cards must reference a real goal with a
-  question path. Production gaps (fewer than 5 active records, unreviewed
-  skills/path) are **warnings** in dev and **errors** with `PRODUCTION=true`.
+  question path, and router options must point at live cards. Production gaps
+  (fewer than 5 active records, unreviewed skills/path) are **warnings** in dev
+  and **errors** with `PRODUCTION=true`.
 - `npm run cards:promote -- <id> [--reviewer "Name"]` — moves a backlog card
   into `cards.json` as `live`, runs the same checks, and refuses if they fail.
   Sensitive cards require `--reviewer`.
