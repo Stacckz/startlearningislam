@@ -1,27 +1,63 @@
 {
   "niche": "islam",
+  "layout": "flat",
+  "topLabel": "Good first steps",
+  "groups": {
+    "pray-practice": "Pray and practice",
+    "read-arabic": "Read and Arabic",
+    "understand": "Understand",
+    "people-life": "People and support",
+    "life-events": "Life events"
+  },
+  "router": {
+    "prompt": "What sounds closest?",
+    "helper": "We'll point you to a good first path.",
+    "options": [
+      { "label": "I want to learn how to pray", "goal": "pray-wudu" },
+      { "label": "I want to read Arabic or the Quran", "goal": "arabic-letters" },
+      { "label": "I want to talk to a real person", "goal": "find-mentor-community" }
+    ]
+  },
   "cards": [
-    { "id": "situation-just-became-muslim", "type": "situation", "title": "I just became Muslim", "description": "A gentle first step. We'll help you learn the basics at your own pace.", "group": "start-here", "startNode": "goal", "status": "live", "order": 0 },
-    { "id": "situation-never-learned", "type": "situation", "title": "I'm Muslim but never really learned", "description": "Start where you are. We'll match resources to what you already know.", "group": "start-here", "startNode": "goal", "status": "live", "order": 1 },
-    { "id": "situation-curious", "type": "situation", "title": "I'm curious about Islam", "description": "Explore the basics with no pressure and no account needed.", "group": "start-here", "startNode": "goal", "status": "live", "order": 2 },
-    { "id": "situation-talk-privately", "type": "situation", "title": "Talk to someone privately", "description": "Find a helpline or a private person to talk to. NEEDS HUMAN REVIEW.", "group": "start-here", "startNode": "mentor-support", "status": "coming-soon", "order": 3 },
-
-    { "id": "goal-pray-wudu", "type": "goal", "title": "Learn to pray and do wudu", "description": "Learn the washing before prayer (wudu) and how to perform the five daily prayers.", "group": "pray-practice", "goal": "pray-wudu", "status": "live", "order": 4 },
-    { "id": "goal-fasting-ramadan", "type": "goal", "title": "Fasting and Ramadan", "description": "PLACEHOLDER — learn how to fast and prepare for Ramadan. NEEDS HUMAN REVIEW.", "group": "pray-practice", "goal": "fasting-ramadan", "status": "coming-soon", "order": 5 },
-    { "id": "goal-duas-adhkar", "type": "goal", "title": "Duas and daily remembrance", "description": "PLACEHOLDER — learn daily supplications (duas) and remembrance (adhkar). NEEDS HUMAN REVIEW.", "group": "pray-practice", "goal": "duas-adhkar", "status": "coming-soon", "order": 6 },
-
-    { "id": "goal-arabic-letters", "type": "goal", "title": "Learn the Arabic letters", "description": "Learn to recognize, pronounce, and join the Arabic letters from the very beginning.", "group": "read-arabic", "goal": "arabic-letters", "status": "live", "order": 7 },
-    { "id": "goal-quran-reading-tajweed", "type": "goal", "title": "Read the Quran with tajweed", "description": "Learn to read the Quran correctly, including tajweed (the rules for reciting the Quran).", "group": "read-arabic", "goal": "quran-reading-tajweed", "status": "live", "order": 8 },
-    { "id": "goal-memorize-quran", "type": "goal", "title": "Memorize the Quran", "description": "Start memorizing the Quran with a method that fits you, by ear or from text.", "group": "read-arabic", "goal": "memorize-quran", "status": "coming-soon", "order": 9 },
-    { "id": "goal-learn-arabic-language", "type": "goal", "title": "Learn the Arabic language", "description": "Learn Arabic as a language — useful words, grammar, and phrases from the Quran.", "group": "read-arabic", "goal": "learn-arabic-language", "status": "coming-soon", "order": 10 },
-
-    { "id": "goal-understand-quran", "type": "goal", "title": "Understand the Quran", "description": "Learn what the Quran means, from the words of short surahs to the bigger themes.", "group": "understand", "goal": "understand-quran", "status": "coming-soon", "order": 11 },
-    { "id": "goal-names-of-allah", "type": "goal", "title": "Learn the names of Allah", "description": "Learn the beautiful names of Allah and what they mean for how we live.", "group": "understand", "goal": "names-of-allah", "status": "coming-soon", "order": 12 },
-    { "id": "goal-belief-halal-haram", "type": "goal", "title": "Belief and what is halal and haram", "description": "Learn the foundations of belief and everyday rulings on what is halal (allowed) and haram (not allowed).", "group": "understand", "goal": "belief-halal-haram", "status": "coming-soon", "order": 13 },
-    { "id": "goal-seerah", "type": "goal", "title": "The life of the Prophet", "description": "Learn the life of the Prophet Muhammad (seerah), from the beginning to the end.", "group": "understand", "goal": "seerah", "status": "coming-soon", "order": 14 },
-
-    { "id": "goal-find-mentor-community", "type": "goal", "title": "Find a teacher or community", "description": "Connect with a teacher, a study circle, or a community — online or near you.", "group": "people-life", "goal": "find-mentor-community", "status": "live", "order": 15 },
-    { "id": "goal-first-mosque-visit", "type": "goal", "title": "Your first mosque visit", "description": "PLACEHOLDER — what to expect and how to prepare for a first visit. NEEDS HUMAN REVIEW.", "group": "people-life", "goal": "first-mosque-visit", "status": "coming-soon", "order": 16 },
-    { "id": "goal-life-family", "type": "goal", "title": "Life and family", "description": "PLACEHOLDER — everyday living, family, and relationships. NEEDS HUMAN REVIEW.", "group": "people-life", "goal": "life-family", "status": "coming-soon", "order": 17 }
+    {
+      "id": "goal-pray-wudu",
+      "type": "goal",
+      "title": "Learn to pray and do wudu",
+      "description": "Learn the washing before prayer (wudu) and how to perform the five daily prayers.",
+      "group": "pray-practice",
+      "goal": "pray-wudu",
+      "status": "live",
+      "order": 1
+    },
+    {
+      "id": "goal-arabic-letters",
+      "type": "goal",
+      "title": "Learn the Arabic letters",
+      "description": "Learn to recognize, pronounce, and join the Arabic letters from the very beginning.",
+      "group": "read-arabic",
+      "goal": "arabic-letters",
+      "status": "live",
+      "order": 2
+    },
+    {
+      "id": "goal-quran-reading-tajweed",
+      "type": "goal",
+      "title": "Read the Quran with tajweed",
+      "description": "Learn to read the Quran correctly, including tajweed (the rules for reciting the Quran).",
+      "group": "read-arabic",
+      "goal": "quran-reading-tajweed",
+      "status": "live",
+      "order": 3
+    },
+    {
+      "id": "goal-find-mentor-community",
+      "type": "goal",
+      "title": "Find a teacher or community",
+      "description": "Connect with a teacher, a study circle, or a community — online or near you.",
+      "group": "people-life",
+      "goal": "find-mentor-community",
+      "status": "live",
+      "order": 4
+    }
   ]
 }

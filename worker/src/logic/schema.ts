@@ -306,13 +306,59 @@ export const CardSchema = z
     status: z.enum(["live", "coming-soon"]),
     art: z.string().max(300).optional(),
     order: z.number().int().min(0),
+    featured: z.boolean().optional(),
+  })
+  .strict();
+
+export const RouterOptionSchema = z
+  .object({
+    label: z.string().min(1).max(200),
+    goal: codeSchema,
+  })
+  .strict();
+
+export const RouterSchema = z
+  .object({
+    prompt: z.string().min(1).max(500),
+    helper: z.string().max(500).optional(),
+    options: z.array(RouterOptionSchema).min(1).max(20),
   })
   .strict();
 
 export const CardsConfigSchema = z
   .object({
     niche: nicheSchema,
+    layout: z.string().min(1).max(50).optional(),
+    topLabel: z.string().max(200).optional(),
+    groups: z.record(z.string(), z.string().min(1).max(200)).optional(),
+    router: RouterSchema.optional(),
     cards: z.array(CardSchema).min(1),
+  })
+  .strict();
+
+/** Backlog cards are never rendered; `goal` codes may not exist in goals.json yet. */
+export const BacklogCardSchema = z
+  .object({
+    id: z.string().min(1).max(80),
+    type: z.enum(["goal", "situation"]).optional(),
+    title: z.string().min(1).max(200),
+    description: z.string().min(1).max(2000),
+    group: z.string().min(1).max(80),
+    goal: codeSchema.optional(),
+    startNode: z.string().min(1).max(80).optional(),
+    status: z.enum(["live", "coming-soon"]).optional(),
+    art: z.string().max(300).optional(),
+    order: z.number().int().min(0),
+    sensitive: z.boolean().optional(),
+    artSubject: z.string().max(500).optional(),
+    reviewed_by: z.string().max(200).optional(),
+  })
+  .strict();
+
+export const CardsBacklogSchema = z
+  .object({
+    niche: nicheSchema,
+    cards: z.array(BacklogCardSchema),
   })
   .strict();
 

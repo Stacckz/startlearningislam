@@ -13,6 +13,8 @@
     "typecheck": "tsc --noEmit",
     "schema:validate": "tsx scripts/schema-validate.ts",
     "questions:validate": "tsx scripts/validate-questions.ts",
+    "cards:validate": "tsx scripts/validate-cards.ts",
+    "cards:promote": "tsx scripts/cards-promote.ts",
     "link-check": "tsx scripts/link-checker.ts",
     "discovery": "tsx scripts/discovery.ts"
   },
