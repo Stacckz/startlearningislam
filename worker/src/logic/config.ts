@@ -143,13 +143,13 @@ function buildProfileSchema(
     .strict() as unknown as z.ZodType<Profile>;
 }
 
-export function buildIndex(): LibraryIndex {
+export function buildIndex(libraryOverride?: unknown): LibraryIndex {
   const goalsConfig = parseOrThrow(GoalsConfigSchema, goalsJson, "config/islam/goals.json");
   const skillsConfig = parseOrThrow(SkillsConfigSchema, skillsJson, "config/islam/skills.json");
   const questionsConfig = parseOrThrow(QuestionsConfigSchema, questionsJson, "config/islam/questions.json");
   const constantsRaw = parseOrThrow(ConstantsSchema, constantsJson, "config/islam/constants.json");
   const cardsConfig = parseOrThrow(CardsConfigSchema, cardsJson, "config/islam/cards.json");
-  const library = parseOrThrow(LibrarySchema, libraryJson, "library/resources.json");
+  const library = parseOrThrow(LibrarySchema, libraryOverride ?? libraryJson, "library/resources.json");
 
   const constants: Constants = {
     niche: constantsRaw.niche,

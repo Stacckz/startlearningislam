@@ -18,6 +18,8 @@
 - The email feature stores nothing; it sends and forgets.
 - Analytics: none in the backend (the front end uses cookieless Cloudflare Web
   Analytics).
+- **Helpline numbers and hours are never shown until a human has verified them
+  on the official page** (`numbers_verified`). Until then they stay candidates.
 - The AI sees only codes + the shortlist of library resources; every returned
   resource id is validated against the library, and URLs always come from the
   library, never from model text.

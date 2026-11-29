@@ -12,9 +12,10 @@ import { XMLParser } from "fast-xml-parser";
 import * as cheerio from "cheerio";
 import { Readability } from "@mozilla/readability";
 import { SeedQueriesSchema } from "../worker/src/logic/schema";
+import { extractOutboundLinks } from "../worker/src/logic/links";
 
 const ROOT = resolve(process.cwd());
-const UA = "startlearningislam-discovery/0.1 (+https://startlearningislam.com; contact: hello@startlearningislam.com)";
+const UA = "StartLearningIslamBot/0.1 (+https://startlearningislam.com; contact: hello@startlearningislam.com)";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const seed = SeedQueriesSchema.parse(
@@ -162,7 +163,7 @@ async function classify(url: string, text: string): Promise<Classification | nul
 }
 
 async function main(): Promise<void> {
-  const candidates = new Map<string, { url: string; title: string; text: string }>();
+  const candidates = new Map<string, { url: string; title: string; text: string; source?: string; anchor?: string }>();
 
   // RSS feeds.
   for (const feed of seed.feeds) {
@@ -180,10 +181,33 @@ async function main(): Promise<void> {
     }
   }
 
+  // Lead sources (library/leads.json): fetch keep/keep-with-flags pages,
+  // extract outbound links as raw leads. Polite: 1 request per host / 5s.
+  await fetchLeadSources(candidates);
+
   mkdirSync(resolve(ROOT, "library/candidates"), { recursive: true });
 
   let i = 0;
   for (const c of candidates.values()) {
+    // Raw leads from a source page keep only URL + anchor + source; no facts.
+    if (c.source) {
+      const slug = c.url.replace(/[^a-z0-9]+/gi, "-").slice(0, 50);
+      writeFileSync(
+        resolve(ROOT, `library/candidates/lead-${slug}-${i++}.json`),
+        JSON.stringify(
+          {
+            url: c.url,
+            source_page: c.source,
+            anchor_text: c.anchor ?? "",
+            found_on: new Date().toISOString().slice(0, 10),
+            note: "Raw lead — nothing is published without human review.",
+          },
+          null,
+          2,
+        ) + "\n",
+      );
+      continue;
+    }
     const html = await fetchText(c.url);
     if (html) {
       const article = extractArticle(html);
@@ -215,7 +239,52 @@ async function main(): Promise<void> {
     );
   }
 
-  console.log(`Discovered and wrote ${candidates.size} candidate(s) to library/candidates/.`);
+  console.log(`Discovered and wrote ${candidates.size} candidate(s)/lead(s) to library/candidates/.`);
+}
+
+interface LeadSource {
+  url: string;
+  verdict: string;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchLeadSources(
+  candidates: Map<string, { url: string; title: string; text: string; source?: string; anchor?: string }>,
+): Promise<void> {
+  let leads: LeadSource[] = [];
+  try {
+    const raw = JSON.parse(readFileSync(resolve(ROOT, "library/leads.json"), "utf8")) as { lead_sources?: LeadSource[] };
+    leads = raw.lead_sources ?? [];
+  } catch {
+    return; // no leads.json — skip
+  }
+
+  const keep = leads.filter((l) => l.verdict === "keep" || l.verdict === "keep-with-flags");
+  const lastFetch = new Map<string, number>();
+
+  for (const lead of keep) {
+    const host = new URL(lead.url).host;
+    const since = Date.now() - (lastFetch.get(host) ?? 0);
+    if (since < 5000) await sleep(5000 - since); // 1 request per host per 5s
+    lastFetch.set(host, Date.now());
+
+    const html = await fetchText(lead.url);
+    if (!html) continue;
+    for (const link of extractOutboundLinks(html)) {
+      let abs: string;
+      try {
+        abs = new URL(link.href, lead.url).toString();
+      } catch {
+        continue;
+      }
+      const n = normalizeUrl(abs);
+      if (!n || blacklisted(n)) continue;
+      if (candidates.has(n)) continue;
+      candidates.set(n, { url: n, title: "", text: "", source: lead.url, anchor: link.text });
+    }
+    await sleep(500); // small gap between hosts
+  }
 }
 
 main().catch((e) => {

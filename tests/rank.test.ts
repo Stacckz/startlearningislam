@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { buildIndex } from "../worker/src/logic/config";
+import { testIndex } from "./fixtures";
 import { filterLibrary, rankShortlist, pickPerson, HUMAN_FORMATS } from "../worker/src/logic/rank";
 import type { Profile } from "../worker/src/logic/types";
 
-const index = buildIndex();
+const index = testIndex();
 
 const base: Profile = {
   niche: "islam",
