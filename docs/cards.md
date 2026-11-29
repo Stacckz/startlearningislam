@@ -1,55 +1,64 @@
 # Cards (first screen)
 
-`config/islam/cards.json` drives the first screen — a card grid that routes a
-visitor into the quiz. Validated at build time by `CardsConfigSchema`.
+`config/islam/cards.json` drives the first screen. `config/islam/cards.backlog.json`
+is the staging backlog — it is never rendered and never sent to the front end.
 
-## Format
+## cards.json (rendered)
 
 ```jsonc
 {
   "niche": "islam",
+  "layout": "flat",
+  "topLabel": "Good first steps",
+  "groups": {
+    "pray-practice": "Pray and practice",
+    "read-arabic": "Read and Arabic",
+    "understand": "Understand",
+    "people-life": "People and support",
+    "life-events": "Life events"
+  },
   "cards": [
     {
       "id": "goal-pray-wudu",
-      "type": "goal",                 // "goal" | "situation"
+      "type": "goal",
       "title": "Learn to pray and do wudu",
       "description": "…",
-      "group": "pray-practice",       // start-here | pray-practice | read-arabic | understand | people-life
-      "goal": "pray-wudu",            // goal cards only
-      "status": "live",               // "live" | "coming-soon"
+      "group": "pray-practice",
+      "goal": "pray-wudu",
+      "status": "live",
       "order": 4
-    },
-    {
-      "id": "situation-talk-privately",
-      "type": "situation",
-      "title": "Talk to someone privately",
-      "description": "…",
-      "group": "start-here",
-      "startNode": "mentor-support",  // situation cards only
-      "status": "coming-soon",
-      "order": 3
     }
   ]
 }
 ```
 
+- Only **live** goal cards are rendered: `pray-wudu`, `arabic-letters`,
+  `quran-reading-tajweed`, `find-mentor-community`.
+- `status: "live"` requires a goal in `goals.json` **with a question path**, and
+  (in production) at least 5 active library records and a reviewed question
+  path + reviewed skills.
+- `groups` is the display name map for the `group` field. `layout` is `"flat"`,
+  `topLabel` is the heading shown above the cards.
+
+## cards.backlog.json (never rendered)
+
+Backlog cards may reference `goal` codes that do **not** exist in `goals.json`
+yet. A card with `"sensitive": true` must be reviewed (and `reviewed_by` set)
+before it can be promoted. `artSubject` is a note for generating art (objects
+and scenes only, no people).
+
+## Validation
+
+- `npm run cards:validate` — rendered cards must reference a real goal with a
+  question path. Production gaps (fewer than 5 active records, unreviewed
+  skills/path) are **warnings** in dev and **errors** with `PRODUCTION=true`.
+- `npm run cards:promote -- <id> [--reviewer "Name"]` — moves a backlog card
+  into `cards.json` as `live`, runs the same checks, and refuses if they fail.
+  Sensitive cards require `--reviewer`.
+
 ## Rules
 
-- **Goal cards** set a `goal` (one per goal code). They are live only when that
-  goal has verified library entries. Clicking one starts the quiz at that goal.
-- **Situation cards** set only a `startNode` (a router question or the support
-  path). They are **never stored in the profile** and carry no identity labels.
-- `status: "live"` only for goals with verified library entries; everything
-  else is `coming-soon`.
-- `art` is an optional image path; the front end falls back to an icon on a
-  tinted background when missing.
-
-## Current status
-
-Live goal cards: `pray-wudu`, `arabic-letters`, `quran-reading-tajweed`,
-`find-mentor-community`. Everything else (including the four new coming-soon
-goals `fasting-ramadan`, `duas-adhkar`, `first-mosque-visit`, `life-family`)
-and the "Talk to someone privately" situation card is `coming-soon`.
-
-Situation card titles/descriptions are short placeholders and are marked
-**NEEDS HUMAN REVIEW** in the JSON.
+- **Goal cards** set a `goal`; clicking one starts the quiz at that goal.
+- **Situation cards** set only a `startNode` and are never stored in the
+  profile. They live in the backlog for now.
+- The front end reads only `cards.json`; `cards.backlog.json` is never shipped.

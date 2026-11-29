@@ -87,6 +87,7 @@ export interface Card {
   status: "live" | "coming-soon";
   art?: string;
   order: number;
+  featured?: boolean;
 }
 
 export interface Skill {

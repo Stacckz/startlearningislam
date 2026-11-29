@@ -1,0 +1,375 @@
+{
+  "niche": "islam",
+  "cards": [
+    {
+      "id": "situation-just-became-muslim",
+      "type": "situation",
+      "title": "I just became Muslim",
+      "description": "A gentle first step. We'll help you learn the basics at your own pace.",
+      "group": "start-here",
+      "startNode": "goal",
+      "status": "live",
+      "order": 0
+    },
+    {
+      "id": "situation-never-learned",
+      "type": "situation",
+      "title": "I'm Muslim but never really learned",
+      "description": "Start where you are. We'll match resources to what you already know.",
+      "group": "start-here",
+      "startNode": "goal",
+      "status": "live",
+      "order": 1
+    },
+    {
+      "id": "situation-curious",
+      "type": "situation",
+      "title": "I'm curious about Islam",
+      "description": "Explore the basics with no pressure and no account needed.",
+      "group": "start-here",
+      "startNode": "goal",
+      "status": "live",
+      "order": 2
+    },
+    {
+      "id": "situation-talk-privately",
+      "type": "situation",
+      "title": "Talk to someone privately",
+      "description": "Find a helpline or a private person to talk to. NEEDS HUMAN REVIEW.",
+      "group": "start-here",
+      "startNode": "mentor-support",
+      "status": "coming-soon",
+      "order": 3
+    },
+    {
+      "id": "goal-fasting-ramadan",
+      "type": "goal",
+      "title": "Fasting and Ramadan",
+      "description": "PLACEHOLDER — learn how to fast and prepare for Ramadan. NEEDS HUMAN REVIEW.",
+      "group": "pray-practice",
+      "goal": "fasting-ramadan",
+      "status": "coming-soon",
+      "order": 5
+    },
+    {
+      "id": "goal-duas-adhkar",
+      "type": "goal",
+      "title": "Duas and daily remembrance",
+      "description": "PLACEHOLDER — learn daily supplications (duas) and remembrance (adhkar). NEEDS HUMAN REVIEW.",
+      "group": "pray-practice",
+      "goal": "duas-adhkar",
+      "status": "coming-soon",
+      "order": 6
+    },
+    {
+      "id": "goal-memorize-quran",
+      "type": "goal",
+      "title": "Memorize the Quran",
+      "description": "Start memorizing the Quran with a method that fits you, by ear or from text.",
+      "group": "read-arabic",
+      "goal": "memorize-quran",
+      "status": "coming-soon",
+      "order": 9
+    },
+    {
+      "id": "goal-learn-arabic-language",
+      "type": "goal",
+      "title": "Learn the Arabic language",
+      "description": "Learn Arabic as a language — useful words, grammar, and phrases from the Quran.",
+      "group": "read-arabic",
+      "goal": "learn-arabic-language",
+      "status": "coming-soon",
+      "order": 10
+    },
+    {
+      "id": "goal-understand-quran",
+      "type": "goal",
+      "title": "Understand the Quran",
+      "description": "Learn what the Quran means, from the words of short surahs to the bigger themes.",
+      "group": "understand",
+      "goal": "understand-quran",
+      "status": "coming-soon",
+      "order": 11
+    },
+    {
+      "id": "goal-names-of-allah",
+      "type": "goal",
+      "title": "Learn the names of Allah",
+      "description": "Learn the beautiful names of Allah and what they mean for how we live.",
+      "group": "understand",
+      "goal": "names-of-allah",
+      "status": "coming-soon",
+      "order": 12
+    },
+    {
+      "id": "goal-belief-halal-haram",
+      "type": "goal",
+      "title": "Belief and what is halal and haram",
+      "description": "Learn the foundations of belief and everyday rulings on what is halal (allowed) and haram (not allowed).",
+      "group": "understand",
+      "goal": "belief-halal-haram",
+      "status": "coming-soon",
+      "order": 13
+    },
+    {
+      "id": "goal-seerah",
+      "type": "goal",
+      "title": "The life of the Prophet",
+      "description": "Learn the life of the Prophet Muhammad (seerah), from the beginning to the end.",
+      "group": "understand",
+      "goal": "seerah",
+      "status": "coming-soon",
+      "order": 14
+    },
+    {
+      "id": "goal-first-mosque-visit",
+      "type": "goal",
+      "title": "Your first mosque visit",
+      "description": "PLACEHOLDER — what to expect and how to prepare for a first visit. NEEDS HUMAN REVIEW.",
+      "group": "people-life",
+      "goal": "first-mosque-visit",
+      "status": "coming-soon",
+      "order": 16
+    },
+    {
+      "id": "goal-life-family",
+      "type": "goal",
+      "title": "Life and family",
+      "description": "PLACEHOLDER — everyday living, family, and relationships. NEEDS HUMAN REVIEW.",
+      "group": "people-life",
+      "goal": "life-family",
+      "status": "coming-soon",
+      "order": 17
+    },
+    {
+      "id": "find-mosque",
+      "title": "Find a mosque or prayer space",
+      "description": "Places to pray and meet people near you.",
+      "group": "people-life",
+      "goal": "find-mosque",
+      "order": 1,
+      "sensitive": false,
+      "artSubject": "a map pin on a soft city map with a small dome silhouette"
+    },
+    {
+      "id": "become-muslim",
+      "title": "Becoming Muslim: first steps",
+      "description": "What happens, what to do first, and who can help.",
+      "group": "people-life",
+      "goal": "become-muslim",
+      "order": 2,
+      "sensitive": true,
+      "artSubject": "an open door with soft morning light"
+    },
+    {
+      "id": "pray-away-from-home",
+      "title": "Pray at work, school or while traveling",
+      "description": "Practical ways to keep your prayers on a busy day.",
+      "group": "pray-practice",
+      "goal": "pray-away-from-home",
+      "order": 3,
+      "sensitive": true,
+      "artSubject": "a folded prayer mat beside a small suitcase"
+    },
+    {
+      "id": "understand-muslim-friend",
+      "title": "Understand a Muslim friend or coworker",
+      "description": "Respectful basics, from Ramadan to everyday etiquette.",
+      "group": "people-life",
+      "goal": "understand-muslim-friend",
+      "order": 4,
+      "sensitive": false,
+      "artSubject": "two tea cups on a table, soft light"
+    },
+    {
+      "id": "questions-doubts",
+      "title": "Questions and doubts about faith",
+      "description": "Honest answers from teachers, at your own pace.",
+      "group": "understand",
+      "goal": "questions-doubts",
+      "order": 5,
+      "sensitive": true,
+      "artSubject": "a lantern and an open notebook with a question mark shape"
+    },
+    {
+      "id": "first-mosque-visit",
+      "title": "Your first mosque visit",
+      "description": "What to expect, what to wear, how to ask.",
+      "group": "people-life",
+      "goal": "first-mosque-visit",
+      "order": 6,
+      "sensitive": false,
+      "artSubject": "a pair of shoes by a doorway with soft light"
+    },
+    {
+      "id": "fasting-ramadan",
+      "title": "Fasting and Ramadan",
+      "description": "How fasting works and how to prepare.",
+      "group": "pray-practice",
+      "goal": "fasting-ramadan",
+      "order": 7,
+      "sensitive": false,
+      "artSubject": "a crescent moon over a plate of dates and a glass of water"
+    },
+    {
+      "id": "duas-adhkar",
+      "title": "Daily duas and remembrance",
+      "description": "Short phrases for every day.",
+      "group": "pray-practice",
+      "goal": "duas-adhkar",
+      "order": 8,
+      "sensitive": false,
+      "artSubject": "a string of prayer beads beside an open notebook"
+    },
+    {
+      "id": "loved-one-muslim",
+      "title": "A loved one became Muslim",
+      "description": "Calm, neutral guides for families and friends.",
+      "group": "people-life",
+      "goal": "loved-one-muslim",
+      "order": 9,
+      "sensitive": true,
+      "artSubject": "two chairs facing each other by a window"
+    },
+    {
+      "id": "hajj-umrah",
+      "title": "Hajj and Umrah basics",
+      "description": "How the pilgrimage works and how to prepare.",
+      "group": "pray-practice",
+      "goal": "hajj-umrah",
+      "order": 10,
+      "sensitive": true,
+      "artSubject": "a simple path through desert dunes with a cube-shaped silhouette far away"
+    },
+    {
+      "id": "zakat-charity",
+      "title": "Charity and zakat",
+      "description": "Giving, step by step.",
+      "group": "pray-practice",
+      "goal": "zakat-charity",
+      "order": 11,
+      "sensitive": false,
+      "artSubject": "a coin jar and open hands made of simple shapes"
+    },
+    {
+      "id": "listen-quran",
+      "title": "Listen to the Quran",
+      "description": "Recitations with translation, at your pace.",
+      "group": "read-arabic",
+      "goal": "listen-quran",
+      "order": 12,
+      "sensitive": false,
+      "artSubject": "headphones resting on a closed book"
+    },
+    {
+      "id": "quranic-arabic",
+      "title": "Quranic Arabic words and grammar",
+      "description": "Understand the words you read.",
+      "group": "read-arabic",
+      "goal": "quranic-arabic",
+      "order": 13,
+      "sensitive": false,
+      "artSubject": "stacked letter blocks and a small notebook"
+    },
+    {
+      "id": "stories-of-prophets",
+      "title": "Stories of the prophets",
+      "description": "Stories for the whole family.",
+      "group": "understand",
+      "goal": "stories-of-prophets",
+      "order": 14,
+      "sensitive": false,
+      "artSubject": "an open storybook with a small tree and star"
+    },
+    {
+      "id": "halal-everyday",
+      "title": "Halal and haram in everyday life",
+      "description": "Food, work and money questions.",
+      "group": "understand",
+      "goal": "halal-everyday",
+      "order": 15,
+      "sensitive": true,
+      "artSubject": "a market basket with fruit and bread"
+    },
+    {
+      "id": "life-family",
+      "title": "Family and life changes",
+      "description": "Talking with family about your faith and changes.",
+      "group": "people-life",
+      "goal": "life-family",
+      "order": 16,
+      "sensitive": true,
+      "artSubject": "a dinner table with soft light"
+    },
+    {
+      "id": "kids-family",
+      "title": "Teaching kids at home",
+      "description": "Simple ways to teach prayer and Arabic to children.",
+      "group": "people-life",
+      "goal": "kids-family",
+      "order": 17,
+      "sensitive": false,
+      "artSubject": "colored building blocks spelling a pattern"
+    },
+    {
+      "id": "women-questions",
+      "title": "Women's questions",
+      "description": "Common questions, answered by qualified teachers.",
+      "group": "people-life",
+      "goal": "women-questions",
+      "order": 18,
+      "sensitive": true,
+      "artSubject": "a soft scarf folded beside a cup of tea"
+    },
+    {
+      "id": "eid-calendar",
+      "title": "Eid and the Islamic calendar",
+      "description": "Key dates and what they mean.",
+      "group": "life-events",
+      "goal": "eid-calendar",
+      "order": 19,
+      "sensitive": false,
+      "artSubject": "a calendar page with a crescent"
+    },
+    {
+      "id": "marriage-basics",
+      "title": "Marriage basics (nikah)",
+      "description": "What it involves and where to learn more.",
+      "group": "life-events",
+      "goal": "marriage-basics",
+      "order": 20,
+      "sensitive": true,
+      "artSubject": "two tea cups and a small ribbon-tied box"
+    },
+    {
+      "id": "new-baby",
+      "title": "A new baby",
+      "description": "Naming and first customs.",
+      "group": "life-events",
+      "goal": "new-baby",
+      "order": 21,
+      "sensitive": true,
+      "artSubject": "a soft blanket and a star mobile"
+    },
+    {
+      "id": "death-janazah",
+      "title": "When someone dies",
+      "description": "First steps, funeral basics and who to call.",
+      "group": "life-events",
+      "goal": "death-janazah",
+      "order": 22,
+      "sensitive": true,
+      "artSubject": "soft white flowers on a table in calm light"
+    },
+    {
+      "id": "talk-privately",
+      "title": "Talk to someone privately",
+      "description": "Support lines and a real person, with no sign-up.",
+      "group": "people-life",
+      "goal": "find-mentor-community",
+      "order": 23,
+      "sensitive": true,
+      "artSubject": "a quiet window with a lamp"
+    }
+  ]
+}

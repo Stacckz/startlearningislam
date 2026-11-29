@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  CardsBacklogSchema,
   CardsConfigSchema,
   ConstantsSchema,
   GoalsConfigSchema,
@@ -30,6 +31,7 @@ const checks: Array<[string, string, { safeParse(v: unknown): { success: boolean
   ["questions", "config/islam/questions.json", QuestionsConfigSchema],
   ["constants", "config/islam/constants.json", ConstantsSchema],
   ["cards", "config/islam/cards.json", CardsConfigSchema],
+  ["cards-backlog", "config/islam/cards.backlog.json", CardsBacklogSchema],
   ["seed-queries", "config/islam/seed-queries.json", SeedQueriesSchema],
 ];
 
