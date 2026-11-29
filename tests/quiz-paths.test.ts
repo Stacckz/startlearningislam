@@ -1,19 +1,23 @@
 import { describe, it, expect } from "vitest";
 import { answer, current, start, toProfile } from "../packages/quiz-engine/src/index";
-import type { QuizConfig, QuizState } from "../packages/quiz-engine/src/types";
+import type { QuizState } from "../packages/quiz-engine/src/types";
 import { makeQuizConfig } from "./quiz-helpers";
 
 const config = makeQuizConfig();
 
 /**
- * Depth-first walk of every path. For multi nodes we test: the exclusive
- * "none" option, each single option, and all options together. Every path must
- * end in a valid profile with the goal the user selected at the start.
+ * Depth-first walk of every choice-branch. Scale nodes are driven with a fixed
+ * "somewhat" (score 2) strategy — their internal branching is covered by
+ * next-item.test.ts and quiz-scale.test.ts.
  */
 function walkAll(state: QuizState, goal: string, onEnd: (state: QuizState) => void): void {
   const view = current(state, config);
   if ("done" in view) {
     onEnd(state);
+    return;
+  }
+  if (view.kind === "scale") {
+    walkAll(answer(state, view.nodeId, { score: 2 }, config), goal, onEnd);
     return;
   }
 
@@ -25,16 +29,12 @@ function walkAll(state: QuizState, goal: string, onEnd: (state: QuizState) => vo
   } else {
     const exclusive = node.options.filter((o) => o.exclusive);
     const nonExclusive = node.options.filter((o) => !o.exclusive);
-
-    // "none" via the exclusive option (e.g. "None of these yet").
     for (const o of exclusive) {
       walkAll(answer(state, view.nodeId, [o.id], config), goal, onEnd);
     }
-    // each single option.
     for (const o of nonExclusive) {
       walkAll(answer(state, view.nodeId, [o.id], config), goal, onEnd);
     }
-    // all options together.
     if (nonExclusive.length > 0) {
       walkAll(answer(state, view.nodeId, nonExclusive.map((o) => o.id), config), goal, onEnd);
     }
@@ -43,6 +43,7 @@ function walkAll(state: QuizState, goal: string, onEnd: (state: QuizState) => vo
 
 describe("every path ends in a valid profile with the right goal", () => {
   const startNode = config.nodes[config.start]!;
+  if (startNode.type === "scale") throw new Error("start node must be a choice node");
   const goalOptions = startNode.options.filter((o) => o.sets && typeof o.sets.goal === "string");
 
   let pathCount = 0;
@@ -63,8 +64,9 @@ describe("every path ends in a valid profile with the right goal", () => {
     });
   }
 
-  it("covered every goal", () => {
-    expect(goalsCovered.size).toBe(config.validation!.goals.length);
+  it("covered every goal that has a question path", () => {
+    // goals.json includes 4 coming-soon goals with no question path yet.
+    expect(goalsCovered.size).toBe(goalOptions.length);
   });
 
   it("walked a meaningful number of paths", () => {

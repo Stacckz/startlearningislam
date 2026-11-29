@@ -5,8 +5,10 @@ import goalsJson from "../../../config/islam/goals.json";
 import skillsJson from "../../../config/islam/skills.json";
 import questionsJson from "../../../config/islam/questions.json";
 import constantsJson from "../../../config/islam/constants.json";
+import cardsJson from "../../../config/islam/cards.json";
 import libraryJson from "../../../library/resources.json";
 import {
+  CardsConfigSchema,
   ConstantsSchema,
   GoalsConfigSchema,
   LibrarySchema,
@@ -15,6 +17,7 @@ import {
 } from "./schema";
 import { libraryVersion } from "./hash";
 import type {
+  Card,
   Constants,
   Goal,
   LibraryIndex,
@@ -117,6 +120,7 @@ function buildProfileSchema(
   const formatCodes = constants.formats;
   const traditionCodes = constants.traditions;
   const regionCodes = constants.regions;
+  const bandCodes = constants.levelBands.map((b) => b.code);
 
   const enumOf = <T extends readonly string[]>(values: T) =>
     zz.enum(values as unknown as [string, ...string[]]);
@@ -132,6 +136,8 @@ function buildProfileSchema(
       tradition: enumOf(traditionCodes).optional(),
       supportFirst: zz.boolean().optional(),
       region: enumOf(regionCodes).optional(),
+      level: enumOf(bandCodes).optional(),
+      needsOverview: zz.boolean().optional(),
     })
     .strict() as unknown as z.ZodType<Profile>;
 }
@@ -141,6 +147,7 @@ export function buildIndex(): LibraryIndex {
   const skillsConfig = parseOrThrow(SkillsConfigSchema, skillsJson, "config/islam/skills.json");
   const questionsConfig = parseOrThrow(QuestionsConfigSchema, questionsJson, "config/islam/questions.json");
   const constantsRaw = parseOrThrow(ConstantsSchema, constantsJson, "config/islam/constants.json");
+  const cardsConfig = parseOrThrow(CardsConfigSchema, cardsJson, "config/islam/cards.json");
   const library = parseOrThrow(LibrarySchema, libraryJson, "library/resources.json");
 
   const constants: Constants = {
@@ -151,6 +158,8 @@ export function buildIndex(): LibraryIndex {
     traditions: constantsRaw.traditions,
     regions: constantsRaw.regions,
     timeBuckets: constantsRaw.time_buckets,
+    scaleLabels: constantsRaw.scaleLabels,
+    levelBands: constantsRaw.levelBands,
     defaults: constantsRaw.defaults,
   };
 
@@ -161,6 +170,14 @@ export function buildIndex(): LibraryIndex {
     ...validateLibrary(library.resources as Resource[], goalCodes, skillCodes),
     ...validateSkillDag(skillsConfig.skills as Skill[]),
   ];
+
+  // Cards cross-reference: live goal cards must reference a known goal code.
+  for (const card of cardsConfig.cards as Card[]) {
+    if (card.type === "goal" && card.status === "live" && card.goal && !goalCodes.has(card.goal)) {
+      errors.push(`card ${card.id}: live goal "${card.goal}" not in goals.json`);
+    }
+  }
+
   if (errors.length > 0) {
     throw new Error(`config cross-reference errors:\n${errors.join("\n")}`);
   }
@@ -185,5 +202,27 @@ export function buildIndex(): LibraryIndex {
     constants,
     profileSchema: buildProfileSchema(constants, goalCodes, skillCodes),
     questions: questionsConfig,
+    cards: cardsConfig,
   };
+}
+
+/**
+ * Return ids of resources whose URL host is a placeholder (example.com/org).
+ * In production these must not be served.
+ */
+export function placeholderHostIds(index: LibraryIndex): string[] {
+  const bad: string[] = [];
+  for (const r of index.byId.values()) {
+    let host = "";
+    try {
+      host = new URL(r.url).host;
+    } catch {
+      bad.push(r.id);
+      continue;
+    }
+    if (host === "example.com" || host === "example.org" || host.endsWith(".example.com") || host.endsWith(".example.org")) {
+      bad.push(r.id);
+    }
+  }
+  return bad;
 }

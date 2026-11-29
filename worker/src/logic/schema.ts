@@ -8,7 +8,11 @@ import { z } from "zod";
 export const LEVELS = ["absolute-beginner", "beginner", "intermediate", "advanced"] as const;
 export const LevelSchema = z.enum(LEVELS);
 
-export const FORMATS = ["video", "reading", "course", "app", "live-class", "mentor", "podcast", "local-program"] as const;
+/** Placement band derived from the self-assessment scale (never shown as a grade). */
+export const LEVEL_BANDS = ["beginner", "early", "developing", "confident"] as const;
+export const LevelBandSchema = z.enum(LEVEL_BANDS);
+
+export const FORMATS = ["video", "reading", "course", "app", "live-class", "mentor", "podcast", "local-program", "helpline"] as const;
 export const FormatSchema = z.enum(FORMATS);
 
 export const COSTS = ["free", "freemium", "paid"] as const;
@@ -19,6 +23,12 @@ export const TraditionSchema = z.enum(TRADITIONS);
 
 export const STATUSES = ["active", "suspect", "hidden", "archived"] as const;
 export const StatusSchema = z.enum(STATUSES);
+
+export const CONTACT_TYPES = ["none", "email", "phone", "chat", "whatsapp", "in-person"] as const;
+export const ContactTypeSchema = z.enum(CONTACT_TYPES);
+
+export const CONFIDENCE = ["high", "medium", "low"] as const;
+export const ConfidenceSchema = z.enum(CONFIDENCE);
 
 /** Lowercase kebab-case slug: letters, digits, dashes. */
 const slugSchema = z
@@ -78,8 +88,28 @@ export const ResourceSchema = z
     status: StatusSchema,
     failure_count: z.number().int().min(0).max(1000),
     notes: z.string().max(2000),
+    // Optional live/private-help fields (added for the scale-probe).
+    anonymous_friendly: z.boolean().optional(),
+    contact_type: ContactTypeSchema.optional(),
+    hours_or_schedule: z.string().max(500).optional(),
+    red_flags: z.array(z.string().min(1).max(200)).max(20).optional(),
+    confidence: ConfidenceSchema.optional(),
+    how_verified: z.string().max(500).optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((r, ctx) => {
+    if (r.format === "helpline") {
+      if (!r.hours_or_schedule || r.hours_or_schedule.trim().length === 0) {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: hours_or_schedule is required` });
+      }
+      if (!r.contact_type || r.contact_type === "none") {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: contact_type is required` });
+      }
+      if (r.status === "active" && r.confidence !== "high") {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: active requires confidence "high"` });
+      }
+    }
+  });
 
 export const LibrarySchema = z
   .object({
@@ -107,6 +137,14 @@ export const TimeBucketSchema = z
   })
   .strict();
 
+export const LevelBandEntrySchema = z
+  .object({
+    code: LevelBandSchema,
+    min: z.number().int().min(0).max(16),
+    max: z.number().int().min(0).max(16),
+  })
+  .strict();
+
 export const ConstantsSchema = z
   .object({
     niche: nicheSchema,
@@ -116,6 +154,8 @@ export const ConstantsSchema = z
     traditions: z.array(TraditionSchema).min(1),
     regions: z.array(z.string().min(1).max(50)).min(1),
     time_buckets: z.array(TimeBucketSchema).min(1),
+    scaleLabels: z.array(z.string().min(1).max(100)).length(5),
+    levelBands: z.array(LevelBandEntrySchema).length(4),
     defaults: z
       .object({
         language: languageCodeSchema,
@@ -197,7 +237,28 @@ export const QuestionOptionSchema = z
   })
   .strict();
 
-export const QuestionNodeSchema = z
+export const ScaleItemSchema = z
+  .object({
+    id: z.string().min(1).max(80),
+    text: z.string().min(1).max(140),
+    simplerText: z.string().max(140).optional(),
+    skill: codeSchema,
+  })
+  .strict();
+
+export const ScaleNodeSchema = z
+  .object({
+    type: z.literal("scale"),
+    prompt: z.string().max(500),
+    helper: z.string().max(500).optional(),
+    maxQuestions: z.number().int().min(1).max(10),
+    items: z.array(ScaleItemSchema).min(2).max(12),
+    next: NextSchema.optional(),
+    review: z.string().max(500).optional(),
+  })
+  .strict();
+
+export const ChoiceNodeSchema = z
   .object({
     type: z.enum(["single", "multi"]),
     prompt: z.string().max(500),
@@ -207,6 +268,8 @@ export const QuestionNodeSchema = z
     next: NextSchema.optional(),
   })
   .strict();
+
+export const QuestionNodeSchema = z.union([ChoiceNodeSchema, ScaleNodeSchema]);
 
 export const QuestionsConfigSchema = z
   .object({
@@ -228,6 +291,32 @@ export const SeedQueriesSchema = z
   .strict();
 
 // ---------------------------------------------------------------------------
+// Cards (first screen)
+// ---------------------------------------------------------------------------
+
+export const CardSchema = z
+  .object({
+    id: z.string().min(1).max(80),
+    type: z.enum(["goal", "situation"]),
+    title: z.string().min(1).max(200),
+    description: z.string().min(1).max(2000),
+    group: z.string().min(1).max(80),
+    goal: codeSchema.optional(),
+    startNode: z.string().min(1).max(80).optional(),
+    status: z.enum(["live", "coming-soon"]),
+    art: z.string().max(300).optional(),
+    order: z.number().int().min(0),
+  })
+  .strict();
+
+export const CardsConfigSchema = z
+  .object({
+    niche: nicheSchema,
+    cards: z.array(CardSchema).min(1),
+  })
+  .strict();
+
+// ---------------------------------------------------------------------------
 // API request schemas (static parts; enum-validated against config at runtime)
 // ---------------------------------------------------------------------------
 
@@ -243,6 +332,8 @@ export const PlanRequestSchema = z
     tradition: TraditionSchema.optional(),
     supportFirst: z.boolean().optional(),
     region: z.string().min(1).max(50).optional(),
+    level: LevelBandSchema.optional(),
+    needsOverview: z.boolean().optional(),
   })
   .strict();
 

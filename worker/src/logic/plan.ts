@@ -46,7 +46,7 @@ function toShortlistItem(r: Resource): ShortlistItem {
 }
 
 function toStep(r: Resource, order: number, reason: string): PlanStep {
-  return {
+  const step: PlanStep = {
     order,
     resourceId: r.id,
     title: r.title,
@@ -59,6 +59,11 @@ function toStep(r: Resource, order: number, reason: string): PlanStep {
     lastChecked: r.last_checked,
     reason,
   };
+  if (r.format === "helpline") {
+    if (r.hours_or_schedule) step.hours = r.hours_or_schedule;
+    step.note = "Hours can change. Check the official page.";
+  }
+  return step;
 }
 
 /** Neutral, factual fallback "why this" note (no rulings, no free text). */
@@ -169,7 +174,18 @@ export async function buildPlan(opts: BuildPlanOptions): Promise<PlanResponse> {
     }
   }
 
-  const { steps, usedAi } = resolveSteps(aiResult, ranked, profile, index);
+  let { steps, usedAi } = resolveSteps(aiResult, ranked, profile, index);
+
+  // needsOverview: put a plain-language overview/glossary resource first.
+  if (profile.needsOverview) {
+    const overview = filtered.find((r) =>
+      r.topics.some((t) => ["overview", "glossary", "basics", "introduction"].includes(t.toLowerCase())),
+    );
+    if (overview && !steps.some((s) => s.resourceId === overview.id)) {
+      const overviewStep = toStep(overview, 1, "A plain-language overview to start");
+      steps = [overviewStep, ...steps.map((s) => ({ ...s, order: s.order + 1 }))].slice(0, MAX_STEPS);
+    }
+  }
 
   const personResource = pickPerson(index.active, profile);
   const person = personResource

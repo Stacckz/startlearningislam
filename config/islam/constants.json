@@ -51,6 +51,19 @@
     { "code": "some", "label": "2–3 hours a week", "minutesPerWeek": 150 },
     { "code": "lots", "label": "4 or more hours a week", "minutesPerWeek": 300 }
   ],
+  "scaleLabels": [
+    "Not at all",
+    "A little",
+    "Somewhat",
+    "Mostly",
+    "Completely"
+  ],
+  "levelBands": [
+    { "code": "beginner", "min": 0, "max": 4 },
+    { "code": "early", "min": 5, "max": 9 },
+    { "code": "developing", "min": 10, "max": 13 },
+    { "code": "confident", "min": 14, "max": 16 }
+  ],
   "defaults": {
     "language": "en",
     "minutesPerWeek": 60,

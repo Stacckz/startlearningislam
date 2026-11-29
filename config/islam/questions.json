@@ -20,18 +20,18 @@
     },
 
     "pray-wudu-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "pray-wudu-arabic",
-      "options": [
-        { "id": "can-wudu", "label": "I can do wudu (the washing before prayer) on my own", "adds": ["wudu"] },
-        { "id": "know-positions", "label": "I know the prayer positions (standing, bowing, prostrating)", "adds": ["prayer-movements"] },
-        { "id": "know-fatiha", "label": "I know Surah Al-Fatihah by heart", "adds": ["fatiha"] },
-        { "id": "know-short-surah", "label": "I know a short surah (chapter) by heart", "adds": ["short-surahs"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "items": [
+        { "id": "wudu-purpose", "text": "I know what wudu (the washing before prayer) is for.", "skill": "wudu" },
+        { "id": "wudu-steps", "text": "I know the steps of wudu in order.", "skill": "wudu" },
+        { "id": "wudu-without-instructions", "text": "I can do wudu without looking at instructions.", "skill": "wudu" },
+        { "id": "wudu-breakers", "text": "I know what breaks my wudu.", "skill": "wudu" },
+        { "id": "wudu-explain", "text": "I can explain the steps of wudu to someone else.", "skill": "wudu" },
+        { "id": "wudu-automatic", "text": "I can do wudu correctly every time, without a reminder.", "skill": "wudu" }
       ]
     },
     "pray-wudu-arabic": {
@@ -49,32 +49,34 @@
     },
 
     "arabic-letters-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "language",
-      "options": [
-        { "id": "letters-alone", "label": "I know the letters on their own", "adds": ["letters-isolated"] },
-        { "id": "letters-joined", "label": "I can read letters joined into words", "adds": ["letters-joined"] },
-        { "id": "vowel-marks", "label": "I can read with vowel marks", "adds": ["short-vowels"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "items": [
+        { "id": "few-letters", "text": "I can recognize a few Arabic letters.", "skill": "letters-isolated" },
+        { "id": "most-letters", "text": "I can recognize most Arabic letters on their own.", "skill": "letters-isolated" },
+        { "id": "joined-letters", "text": "I can read letters when they join together in a word.", "skill": "letters-joined" },
+        { "id": "vowel-words", "text": "I can read short words with the vowel marks.", "skill": "short-vowels" },
+        { "id": "short-line", "text": "I can read a short line without help.", "skill": "short-vowels" },
+        { "id": "short-passage", "text": "I can read a short passage without stopping.", "skill": "short-vowels" }
       ]
     },
 
     "quran-reading-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "quran-reading-follow",
-      "options": [
-        { "id": "know-letters", "label": "I know the Arabic letters", "adds": ["letters-isolated"] },
-        { "id": "joined-words", "label": "I can read letters joined into words", "adds": ["letters-joined"] },
-        { "id": "vowels", "label": "I can read with vowel marks", "adds": ["short-vowels"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "items": [
+        { "id": "letters-alone", "text": "I can read the Arabic letters on their own.", "skill": "letters-isolated" },
+        { "id": "slow-no-help", "text": "I can read the Quran slowly without help.", "skill": "fluent-reading" },
+        { "id": "vowel-sounds", "text": "I can read with the correct vowel sounds.", "skill": "short-vowels" },
+        { "id": "mouth-letters", "text": "I can pronounce letters from different parts of the mouth correctly.", "skill": "makharij" },
+        { "id": "tajweed-main", "text": "I can apply the main tajweed rules while reading.", "skill": "basic-tajweed" },
+        { "id": "tajweed-page", "text": "I can read a full page with tajweed rules without help.", "skill": "basic-tajweed" }
       ]
     },
     "quran-reading-follow": {
@@ -90,18 +92,19 @@
     },
 
     "memorize-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "memorize-method",
-      "options": [
-        { "id": "know-fatiha", "label": "I know Surah Al-Fatihah by heart", "adds": ["fatiha"] },
-        { "id": "know-short-surahs", "label": "I know a few short surahs by heart", "adds": ["short-surahs"] },
-        { "id": "read-letters", "label": "I can read the Arabic letters", "adds": ["letters-joined"] },
-        { "id": "read-fluently", "label": "I can read Arabic fluently", "adds": ["fluent-reading"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "know-fatiha", "text": "I know Surah Al-Fatihah by heart.", "skill": "fatiha" },
+        { "id": "memorize-by-ear", "text": "I can memorize a short surah by listening.", "skill": "short-surahs-by-ear" },
+        { "id": "read-to-memorize", "text": "I can read Arabic well enough to memorize from the page.", "skill": "fluent-reading" },
+        { "id": "keep-in-memory", "text": "I can memorize a short surah and keep it in memory.", "skill": "short-surahs-by-ear" },
+        { "id": "daily-revision", "text": "I can keep a daily revision habit for what I memorized.", "skill": "daily-revision" },
+        { "id": "longer-portion", "text": "I can memorize a longer portion of the Quran with a plan.", "skill": "longer-portions" }
       ]
     },
     "memorize-method": {
@@ -119,17 +122,19 @@
     },
 
     "understand-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "understand-follow",
-      "options": [
-        { "id": "read-arabic", "label": "I can read Arabic", "adds": ["letters-joined"] },
-        { "id": "read-translation", "label": "I have read a translation of the Quran", "adds": ["read-translation"] },
-        { "id": "know-word-meanings", "label": "I know the meaning of a few Quranic words", "adds": ["word-meaning-short-surahs"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "read-translation", "text": "I have read a translation of the Quran in my language.", "skill": "read-translation" },
+        { "id": "few-word-meanings", "text": "I know the meaning of a few common Quranic words.", "skill": "word-meaning-short-surahs" },
+        { "id": "follow-surah", "text": "I can follow the meaning of a short surah word by word.", "skill": "word-meaning-short-surahs" },
+        { "id": "quran-themes", "text": "I know the main themes of the Quran.", "skill": "themes" },
+        { "id": "revelation-context", "text": "I know the context of when a few verses were revealed.", "skill": "revelation-context" },
+        { "id": "tafsir-help", "text": "I can understand a surah with the help of tafsir (explanation).", "skill": "tafsir-basics" }
       ]
     },
     "understand-follow": {
@@ -145,30 +150,36 @@
     },
 
     "names-check": {
-      "type": "multi",
-      "prompt": "What do you already know?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "language",
-      "options": [
-        { "id": "know-tawhid", "label": "The basics of tawhid (the oneness of Allah)", "adds": ["tawhid-basics"] },
-        { "id": "know-some-names", "label": "The meaning of a few names of Allah", "adds": ["ten-to-twenty-names"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "tawhid-basics", "text": "I know the basics of tawhid (the oneness of Allah).", "skill": "tawhid-basics" },
+        { "id": "few-names", "text": "I know the meaning of a few names of Allah.", "skill": "ten-to-twenty-names" },
+        { "id": "ten-to-twenty", "text": "I know the meaning of ten to twenty names of Allah.", "skill": "ten-to-twenty-names" },
+        { "id": "names-in-quran-dua", "text": "I can recognize some names of Allah in the Quran and in dua.", "skill": "names-in-quran-and-dua" },
+        { "id": "explain-attributes", "text": "I can explain what a few attributes of Allah mean.", "skill": "attributes" },
+        { "id": "many-names", "text": "I can explain many names of Allah and their attributes.", "skill": "attributes" }
       ]
     },
 
     "belief-check": {
-      "type": "multi",
-      "prompt": "What do you already know?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "belief-area",
-      "options": [
-        { "id": "pillars-faith", "label": "The pillars of faith (what Muslims believe)", "adds": ["pillars-faith"] },
-        { "id": "pillars-islam", "label": "The pillars of Islam (the main acts of worship)", "adds": ["pillars-islam"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "pillars-faith", "text": "I know the pillars of faith (what Muslims believe).", "skill": "pillars-faith" },
+        { "id": "pillars-islam", "text": "I know the pillars of Islam (the main acts of worship).", "skill": "pillars-islam" },
+        { "id": "food-rulings", "text": "I know the main rulings on food and drink.", "skill": "core-rulings-food-money-daily" },
+        { "id": "money-rulings", "text": "I know the main rulings on money and daily life.", "skill": "core-rulings-food-money-daily" },
+        { "id": "unclear-cases", "text": "I know what to do when a ruling is unclear.", "skill": "uncertain-cases" },
+        { "id": "ask-scholar", "text": "I know when to ask a scholar about a question.", "skill": "when-to-ask-scholar" }
       ]
     },
     "belief-area": {
@@ -187,16 +198,19 @@
     },
 
     "seerah-check": {
-      "type": "multi",
-      "prompt": "What do you already know?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "language",
-      "options": [
-        { "id": "know-overview", "label": "A short overview of the Prophet's life", "adds": ["short-overview"] },
-        { "id": "know-order", "label": "The main events in order", "adds": ["chronological-seerah"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "overview", "text": "I know a short overview of the Prophet's life.", "skill": "short-overview" },
+        { "id": "events-in-order", "text": "I know the main events of the Prophet's life in order.", "skill": "chronological-seerah" },
+        { "id": "people-places", "text": "I know the key people and places in the Prophet's life.", "skill": "chronological-seerah" },
+        { "id": "character-sunnah", "text": "I know the Prophet's character and everyday example (sunnah).", "skill": "character-sunnah" },
+        { "id": "hadith-basics", "text": "I understand what hadith (recorded sayings of the Prophet) are.", "skill": "hadith-basics" },
+        { "id": "explain-seerah", "text": "I can explain the main events of the seerah to someone else.", "skill": "chronological-seerah" }
       ]
     },
 
@@ -247,17 +261,19 @@
     },
 
     "arabic-language-check": {
-      "type": "multi",
-      "prompt": "What can you already do?",
-      "helper": "Pick every one that is true. If you are not sure, choose \"Not sure\".",
-      "skippable": true,
+      "type": "scale",
+      "prompt": "How well can you do these things right now?",
+      "helper": "Tap how true each statement is for you. This helps us pick the right starting point.",
+      "maxQuestions": 4,
       "next": "arabic-language-focus",
-      "options": [
-        { "id": "know-letters", "label": "I know the Arabic letters", "adds": ["letters-joined"] },
-        { "id": "know-words", "label": "I know some common Arabic words", "adds": ["high-frequency-vocab"] },
-        { "id": "read-arabic", "label": "I can read Arabic", "adds": ["fluent-reading"] },
-        { "id": "none-yet", "label": "None of these yet", "adds": [], "exclusive": true },
-        { "id": "not-sure", "label": "Not sure", "adds": [] }
+      "review": "NEEDS HUMAN REVIEW",
+      "items": [
+        { "id": "know-letters", "text": "I know the Arabic letters.", "skill": "letters-joined" },
+        { "id": "common-words", "text": "I know some common Arabic words.", "skill": "high-frequency-vocab" },
+        { "id": "read-sentences", "text": "I can read simple Arabic sentences.", "skill": "fluent-reading" },
+        { "id": "noun-verb", "text": "I know the basics of Arabic nouns and verbs.", "skill": "noun-verb-basics" },
+        { "id": "simple-grammar", "text": "I can understand simple Arabic grammar.", "skill": "simple-grammar" },
+        { "id": "quranic-phrases", "text": "I can recognize and understand common phrases from the Quran.", "skill": "quranic-phrases" }
       ]
     },
     "arabic-language-focus": {

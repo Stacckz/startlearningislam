@@ -60,6 +60,30 @@
       "label": "Learn the Arabic language",
       "description": "Learn Arabic as a language — useful words, grammar, and phrases from the Quran.",
       "icon": "language"
+    },
+    {
+      "code": "fasting-ramadan",
+      "label": "Fasting and Ramadan",
+      "description": "Learn how to fast and prepare for Ramadan.",
+      "icon": "moon"
+    },
+    {
+      "code": "duas-adhkar",
+      "label": "Duas and daily remembrance",
+      "description": "Learn daily supplications (duas) and remembrance (adhkar).",
+      "icon": "prayer-beads"
+    },
+    {
+      "code": "first-mosque-visit",
+      "label": "Your first mosque visit",
+      "description": "What to expect and how to prepare for a first visit to a mosque.",
+      "icon": "building"
+    },
+    {
+      "code": "life-family",
+      "label": "Life and family",
+      "description": "Everyday living, family, and relationships.",
+      "icon": "home"
     }
   ]
 }

@@ -19,14 +19,20 @@ Request:
   "formats": ["video", "reading"],
   "tradition": "unstated",       // optional
   "supportFirst": false,         // optional
-  "region": "online"             // optional
+  "region": "online",            // optional
+  "level": "beginner",           // optional placement band (beginner|early|developing|confident)
+  "needsOverview": false         // optional
 }
 ```
 
 - All values are **codes** — no free text, no identity labels.
-- `goal`, `skills`, `language`, `formats`, `tradition`, `region` are validated
-  against `constants.json`, `goals.json`, and `skills.json` (enums built from
-  the config). Unknown codes and extra fields return `400`.
+- `goal`, `skills`, `language`, `formats`, `tradition`, `region`, `level` are
+  validated against `constants.json`, `goals.json`, and `skills.json` (enums
+  built from the config). Unknown codes and extra fields return `400`.
+- `level` is a placement band, never shown to the user as a grade. The plan
+  builder uses it to prefer resources at or just above that level.
+- `needsOverview` (true when the learner was unsure of 2+ scale statements)
+  puts a plain-language overview/glossary resource first when one exists.
 
 Response:
 ```jsonc
@@ -44,7 +50,9 @@ Response:
       "level": "beginner",
       "estHours": 1,
       "lastChecked": "2026-11-27",
-      "reason": "one-line why-this"
+      "reason": "one-line why-this",
+      "hours": "4pm–10pm daily",     // helplines only
+      "note": "Hours can change. Check the official page."   // helplines only
     }
   ],
   "person": { "order": 0, "resourceId": "...", "url": "...", /* ... */ },

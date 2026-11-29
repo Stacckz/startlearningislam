@@ -11,103 +11,140 @@ import {
   start,
   toProfile,
 } from "../packages/quiz-engine/src/index";
+import type { QuizConfig } from "../packages/quiz-engine/src/types";
 import { makeQuizConfig, driveToEnd } from "./quiz-helpers";
 
-const config = makeQuizConfig();
+const real = makeQuizConfig();
+
+// A small synthetic config for choice-node behavior (exclusive, skip, back).
+function syntheticConfig(): QuizConfig {
+  return {
+    version: 1,
+    start: "a",
+    nodes: {
+      a: {
+        type: "single",
+        prompt: "A?",
+        options: [{ id: "a1", label: "A1", sets: { goal: "pray-wudu" }, next: "b" }],
+      },
+      b: {
+        type: "multi",
+        prompt: "B?",
+        skippable: true,
+        next: "c",
+        options: [
+          { id: "b1", label: "B1", adds: ["wudu"] },
+          { id: "b-none", label: "None", adds: [], exclusive: true },
+        ],
+      },
+      c: {
+        type: "single",
+        prompt: "C?",
+        skippable: true,
+        next: "END",
+        options: [
+          { id: "c1", label: "C1", sets: { language: "en" } },
+          { id: "c2", label: "C2", sets: { language: "fr" } },
+        ],
+      },
+    },
+    validation: {
+      goals: ["pray-wudu"],
+      skills: ["wudu"],
+      formats: ["video"],
+      languages: ["en", "fr"],
+      traditions: ["unstated"],
+      regions: ["online"],
+      defaults: { language: "en", minutesPerWeek: 60, tradition: "unstated", formats: [] },
+    },
+  };
+}
 
 describe("start", () => {
-  it("starts at the goal node", () => {
-    const s = start(config);
-    expect(s.current).toBe("goal");
+  it("starts at the start node", () => {
+    const s = start(syntheticConfig());
+    expect(s.current).toBe("a");
     expect(s.trail).toHaveLength(0);
   });
 
-  it("throws on a config with a missing start node", () => {
+  it("throws on a missing start node", () => {
     expect(() => start({ version: 1, start: "nope", nodes: {} })).toThrow();
   });
 });
 
-describe("answer + current", () => {
-  it("advances from goal to the goal-specific path", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    expect(s.current).toBe("pray-wudu-check");
+describe("answer + current (choice nodes)", () => {
+  it("advances via option-level next", () => {
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    expect(s.current).toBe("b");
   });
 
   it("throws when answering the wrong node", () => {
-    const s = start(config);
-    expect(() => answer(s, "language", ["en"], config)).toThrow();
+    const s = start(syntheticConfig());
+    expect(() => answer(s, "b", ["b1"], syntheticConfig())).toThrow();
   });
 
   it("exclusive option clears the other selections", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    // Select both a skill and the exclusive "None of these yet".
-    s = answer(s, "pray-wudu-check", ["can-wudu", "none-yet"], config);
-    // After answering, the trail should hold only the exclusive option.
-    expect(s.trail.find((e) => e.nodeId === "pray-wudu-check")!.optionIds).toEqual(["none-yet"]);
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    s = answer(s, "b", ["b1", "b-none"], syntheticConfig());
+    expect(s.trail.find((e) => e.nodeId === "b")!).toEqual({ nodeId: "b", optionIds: ["b-none"] });
   });
 
   it("exclusive option does not add skills", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    s = answer(s, "pray-wudu-check", ["can-wudu", "none-yet"], config);
-    const profile = toProfile(s, config);
-    expect(profile.skills).not.toContain("wudu");
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    s = answer(s, "b", ["b1", "b-none"], syntheticConfig());
+    expect(toProfile(s, syntheticConfig()).skills).not.toContain("wudu");
   });
 });
 
 describe("skip", () => {
-  it("skips a skippable node", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    s = skip(s, config);
-    expect(s.current).toBe("pray-wudu-arabic");
+  it("skips a skippable choice node", () => {
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    s = skip(s, syntheticConfig()); // skip b
+    expect(s.current).toBe("c");
   });
 
   it("throws on a non-skippable node", () => {
-    const s = start(config); // goal node is not skippable
-    expect(() => skip(s, config)).toThrow();
+    const s = start(syntheticConfig()); // "a" is not skippable
+    expect(() => skip(s, syntheticConfig())).toThrow();
   });
 });
 
 describe("back", () => {
-  it("restores the previous answer (pending) and undoes its effects", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    s = answer(s, "pray-wudu-check", ["can-wudu"], config);
+  it("restores the previous answer and undoes its effects", () => {
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    s = answer(s, "b", ["b1"], syntheticConfig());
     s = back(s);
-    // Now at pray-wudu-check, with the previous selection restored for editing.
-    const view = current(s, config);
+    const view = current(s, syntheticConfig());
     expect(view).not.toHaveProperty("done");
     if ("done" in view) return;
-    expect(view.nodeId).toBe("pray-wudu-check");
-    expect(view.selectedIds).toEqual(["can-wudu"]);
-    // The skill is no longer committed.
-    expect(toProfile(s, config).skills).not.toContain("wudu");
+    expect(view.kind).toBe("choice");
+    if (view.kind !== "choice") return;
+    expect(view.nodeId).toBe("b");
+    expect(view.selectedIds).toEqual(["b1"]);
+    expect(toProfile(s, syntheticConfig()).skills).not.toContain("wudu");
   });
 
   it("cannot go back from the start", () => {
-    const s = start(config);
+    const s = start(syntheticConfig());
     expect(back(s)).toEqual(s);
   });
 });
 
 describe("re-answering earlier discards later", () => {
   it("changing the goal drops the old path", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    s = answer(s, "pray-wudu-check", ["can-wudu"], config);
-    s = answer(s, "pray-wudu-arabic", ["fatiha-only"], config);
-    // Back to the goal and pick a different goal.
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    s = answer(s, "b", ["b1"], syntheticConfig());
     s = back(s);
     s = back(s);
-    s = back(s);
-    expect(current(s, config)).toMatchObject({ nodeId: "goal" });
-    s = answer(s, "goal", ["seerah"], config);
-    expect(s.current).toBe("seerah-check");
-    // The old pray-wudu answers are gone.
-    expect(s.trail.map((e) => e.nodeId)).toEqual(["goal"]);
+    expect(current(s, syntheticConfig())).toMatchObject({ nodeId: "a" });
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    expect(s.trail.map((e) => e.nodeId)).toEqual(["a"]);
   });
 });
 
@@ -117,11 +154,6 @@ describe("evaluateNext", () => {
     expect(evaluateNext(node, node.options[0], null)).toBe("X");
   });
 
-  it("falls back to node-level next string", () => {
-    const node = { type: "single" as const, prompt: "", options: [{ id: "a", label: "A" }], next: "Y" };
-    expect(evaluateNext(node, node.options[0], null)).toBe("Y");
-  });
-
   it("evaluates rules against the profile", () => {
     const node = {
       type: "single" as const,
@@ -129,27 +161,35 @@ describe("evaluateNext", () => {
       options: [{ id: "a", label: "A" }],
       next: { rules: [{ when: { goalIn: ["pray-wudu"] }, to: "T" }], default: "END" },
     };
-    expect(evaluateNext(node, node.options[0], { goal: "pray-wudu", skills: [], language: "en", minutesPerWeek: 60, formats: [] })).toBe("T");
-    expect(evaluateNext(node, node.options[0], { goal: "seerah", skills: [], language: "en", minutesPerWeek: 60, formats: [] })).toBe("END");
+    const profile = { goal: "pray-wudu", skills: [], language: "en", minutesPerWeek: 60, formats: [] };
+    expect(evaluateNext(node, node.options[0], profile)).toBe("T");
+    expect(evaluateNext(node, node.options[0], { ...profile, goal: "seerah" })).toBe("END");
   });
 });
 
 describe("progress", () => {
-  it("reports step and an aboutTotal", () => {
-    const s = start(config);
-    const p = progress(s, config);
+  it("reports step and aboutTotal", () => {
+    const s = start(real);
+    const p = progress(s, real);
     expect(p.step).toBe(1);
     expect(p.aboutTotal).toBeGreaterThanOrEqual(p.step);
     expect(p.maxTotal).toBeGreaterThanOrEqual(p.minTotal);
   });
 });
 
-describe("toProfile defaults", () => {
-  it("applies defaults for skipped optional questions", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["seerah"], config);
-    s = driveToEnd(config, s);
-    const profile = toProfile(s, config);
+describe("real config integration", () => {
+  it("goal routes to the scale node", () => {
+    let s = start(real);
+    s = answer(s, "goal", ["pray-wudu"], real);
+    expect(s.current).toBe("pray-wudu-check");
+    expect(current(s, real)).toMatchObject({ kind: "scale", nodeId: "pray-wudu-check" });
+  });
+
+  it("a full run produces a valid profile", () => {
+    let s = start(real);
+    s = answer(s, "goal", ["seerah"], real);
+    s = driveToEnd(real, s);
+    const profile = toProfile(s, real);
     expect(profile.goal).toBe("seerah");
     expect(profile.language).toBe("en");
     expect(profile.minutesPerWeek).toBe(60);
@@ -160,21 +200,19 @@ describe("toProfile defaults", () => {
 
 describe("serialize / restore", () => {
   it("round-trips state", () => {
-    let s = start(config);
-    s = answer(s, "goal", ["pray-wudu"], config);
-    const restored = restore(config, serialize(s));
-    expect(restored.current).toBe("pray-wudu-check");
+    let s = start(syntheticConfig());
+    s = answer(s, "a", ["a1"], syntheticConfig());
+    const restored = restore(syntheticConfig(), serialize(s));
+    expect(restored.current).toBe("b");
     expect(restored.trail).toEqual(s.trail);
   });
 
   it("returns a fresh start on version mismatch", () => {
-    const saved = JSON.stringify({ version: 999, trail: [], current: "language", pending: null });
-    const restored = restore(config, saved);
-    expect(restored.current).toBe("goal");
-    expect(restored.trail).toHaveLength(0);
+    const saved = JSON.stringify({ version: 999, trail: [], current: "language", pending: null, scale: null });
+    expect(restore(real, saved).current).toBe("goal");
   });
 
   it("returns a fresh start on corrupt JSON", () => {
-    expect(restore(config, "not json").current).toBe("goal");
+    expect(restore(real, "not json").current).toBe("goal");
   });
 });

@@ -3,6 +3,9 @@ import type { z } from "zod";
 
 export type Level = "absolute-beginner" | "beginner" | "intermediate" | "advanced";
 
+/** Placement band from the self-assessment scale (never shown as a grade). */
+export type LevelBand = "beginner" | "early" | "developing" | "confident";
+
 export type ResourceFormat =
   | "video"
   | "reading"
@@ -11,7 +14,11 @@ export type ResourceFormat =
   | "live-class"
   | "mentor"
   | "podcast"
-  | "local-program";
+  | "local-program"
+  | "helpline";
+
+export type ContactType = "none" | "email" | "phone" | "chat" | "whatsapp" | "in-person";
+export type Confidence = "high" | "medium" | "low";
 
 export type Cost = "free" | "freemium" | "paid";
 
@@ -52,6 +59,13 @@ export interface Resource {
   status: ResourceStatus;
   failure_count: number;
   notes: string;
+  // Optional live/private-help fields.
+  anonymous_friendly?: boolean;
+  contact_type?: ContactType;
+  hours_or_schedule?: string;
+  red_flags?: string[];
+  confidence?: Confidence;
+  how_verified?: string;
 }
 
 export interface Goal {
@@ -60,6 +74,19 @@ export interface Goal {
   description: string;
   icon: string;
   topics?: string[];
+}
+
+export interface Card {
+  id: string;
+  type: "goal" | "situation";
+  title: string;
+  description: string;
+  group: string;
+  goal?: string;
+  startNode?: string;
+  status: "live" | "coming-soon";
+  art?: string;
+  order: number;
 }
 
 export interface Skill {
@@ -80,6 +107,12 @@ export interface TimeBucket {
   minutesPerWeek: number;
 }
 
+export interface LevelBandEntry {
+  code: LevelBand;
+  min: number;
+  max: number;
+}
+
 export interface Constants {
   niche: string;
   version: number;
@@ -88,6 +121,8 @@ export interface Constants {
   traditions: Tradition[];
   regions: string[];
   timeBuckets: TimeBucket[];
+  scaleLabels: string[];
+  levelBands: LevelBandEntry[];
   defaults: {
     language: string;
     minutesPerWeek: number;
@@ -117,6 +152,8 @@ export interface LibraryIndex {
   profileSchema: z.ZodType<Profile>;
   /** The validated questions config (version/start/nodes). */
   questions: { version: number; start: string; nodes: Record<string, unknown> };
+  /** The validated cards config (first screen). */
+  cards: { niche: string; cards: Card[] };
 }
 
 /** The normalized, privacy-safe profile. No free text, no identity labels. */
@@ -130,6 +167,10 @@ export interface Profile {
   tradition?: Tradition;
   supportFirst?: boolean;
   region?: string;
+  /** Placement band from the self-assessment (never shown as a grade). */
+  level?: LevelBand;
+  /** True when the learner was unsure of 2+ scale statements (needs an overview). */
+  needsOverview?: boolean;
 }
 
 export interface PlanStep {
@@ -144,6 +185,10 @@ export interface PlanStep {
   estHours: number;
   lastChecked: string;
   reason: string;
+  /** Hours/schedule, shown for helplines. */
+  hours?: string;
+  /** Short neutral note (e.g. "Hours can change. Check the official page."). */
+  note?: string;
 }
 
 export interface PlanResponse {

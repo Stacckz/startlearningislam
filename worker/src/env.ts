@@ -12,6 +12,12 @@ export interface Env {
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
   ALLOWED_ORIGIN?: string;
+  /** Production safety guard: refuse to serve placeholder hosts. */
+  PRODUCTION?: string;
+  /** When "true", allow indexing; otherwise every response sends noindex. */
+  INDEXING_ENABLED?: string;
+  /** When "true", include candidate (unreviewed) resources in plans. Never in production. */
+  INCLUDE_CANDIDATES?: string;
 }
 
 export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
