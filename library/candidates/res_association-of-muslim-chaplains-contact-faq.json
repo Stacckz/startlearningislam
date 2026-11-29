@@ -1,0 +1,49 @@
+{
+  "id": "res_association-of-muslim-chaplains-contact-faq",
+  "url": "https://www.associationofmuslimchaplains.org/contact",
+  "title": "Association of Muslim Chaplains – Contact/FAQ",
+  "creator": "Association of Muslim Chaplains (US)",
+  "summary": "Professional body for Muslim chaplains (246 members across 40+ states and Canada per its 2025 Annual Report). Does not provide chaplaincy directly but refers to virtual 1:1 chaplaincy (CenterDC, Maristan, Muslim Space, The Majlis, HEART).",
+  "topics": [
+    "chaplaincy",
+    "referrals",
+    "safeguarding"
+  ],
+  "goals": [
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "reading",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "United States",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Has a 'Report Spiritual Abuse' page and Code of Conduct. Its Chaplaincy Resources doc is member-made and not endorsed by AMC.",
+  "anonymous_friendly": true,
+  "contact_type": "email",
+  "hours_or_schedule": "",
+  "red_flags": [],
+  "confidence": "medium",
+  "how_verified": "Page fetched 2026-11-28 (menu rendered); FAQ text via snippet",
+  "type": "live-help",
+  "framing": "support",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

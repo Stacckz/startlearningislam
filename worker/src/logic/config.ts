@@ -7,6 +7,7 @@ import questionsJson from "../../../config/islam/questions.json";
 import constantsJson from "../../../config/islam/constants.json";
 import cardsJson from "../../../config/islam/cards.json";
 import libraryJson from "../../../library/resources.json";
+import candidatesJson from "../../../library/candidates/index.json";
 import {
   CardsConfigSchema,
   ConstantsSchema,
@@ -142,13 +143,13 @@ function buildProfileSchema(
     .strict() as unknown as z.ZodType<Profile>;
 }
 
-export function buildIndex(): LibraryIndex {
+export function buildIndex(libraryOverride?: unknown): LibraryIndex {
   const goalsConfig = parseOrThrow(GoalsConfigSchema, goalsJson, "config/islam/goals.json");
   const skillsConfig = parseOrThrow(SkillsConfigSchema, skillsJson, "config/islam/skills.json");
   const questionsConfig = parseOrThrow(QuestionsConfigSchema, questionsJson, "config/islam/questions.json");
   const constantsRaw = parseOrThrow(ConstantsSchema, constantsJson, "config/islam/constants.json");
   const cardsConfig = parseOrThrow(CardsConfigSchema, cardsJson, "config/islam/cards.json");
-  const library = parseOrThrow(LibrarySchema, libraryJson, "library/resources.json");
+  const library = parseOrThrow(LibrarySchema, libraryOverride ?? libraryJson, "library/resources.json");
 
   const constants: Constants = {
     niche: constantsRaw.niche,
@@ -185,6 +186,20 @@ export function buildIndex(): LibraryIndex {
   const byId = new Map<string, Resource>();
   for (const r of library.resources) byId.set(r.id, r as Resource);
 
+  // Candidates (unreviewed) — never "active"; served only with INCLUDE_CANDIDATES.
+  const candidates: Resource[] = [];
+  const candidatesRaw = Array.isArray(candidatesJson) ? (candidatesJson as unknown[]) : [];
+  for (const c of candidatesRaw) {
+    const parsed = LibrarySchema.shape.resources.element.safeParse(c);
+    if (parsed.success) {
+      const r = parsed.data as Resource;
+      if (r.status === "candidate" && !byId.has(r.id)) {
+        candidates.push(r);
+        byId.set(r.id, r);
+      }
+    }
+  }
+
   const skillsById = new Map<string, Skill>(skillsConfig.skills.map((s) => [s.code, s as Skill]));
   const goalsById = new Map<string, Goal>(goalsConfig.goals.map((g) => [g.code, g as Goal]));
 
@@ -195,6 +210,7 @@ export function buildIndex(): LibraryIndex {
     version: libraryVersion(JSON.stringify(library.resources)),
     byId,
     active,
+    candidates,
     goalCodes,
     skillCodes,
     skillsById,

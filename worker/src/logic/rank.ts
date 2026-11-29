@@ -37,14 +37,21 @@ export function bandToResourceLevels(band: Profile["level"]): { at: Set<Level>; 
 export function filterLibrary(resources: Resource[], profile: Profile): Resource[] {
   const { goal, language, formats, tradition } = profile;
   const formatSet = new Set(formats);
+  // Helplines are shown only for support-first or the mentor/community goal,
+  // and only once their numbers are verified.
+  const showHelpline = profile.supportFirst === true || goal === "find-mentor-community";
 
   return resources.filter((r) => {
-    if (r.status !== "active") return false;
+    if (r.status !== "active" && r.status !== "candidate") return false;
     if (!r.goals.includes(goal)) return false;
     if (r.language !== language) return false;
     if (!formatSet.has(r.format)) return false;
     if (tradition && tradition !== "general") {
       if (r.tradition !== tradition && r.tradition !== "general") return false;
+    }
+    if (r.format === "helpline" || r.type === "helpline") {
+      if (!showHelpline) return false;
+      if (r.numbers_verified !== true) return false;
     }
     return true;
   });
@@ -95,7 +102,7 @@ export function scoreResource(r: Resource, profile: Profile): number {
 
   // Prefer resources that fit a small weekly time budget.
   const weeklyHours = profile.minutesPerWeek / 60;
-  if (weeklyHours > 0 && r.est_hours <= Math.max(1, weeklyHours * 4)) score += 1;
+  if (weeklyHours > 0 && r.est_hours != null && r.est_hours <= Math.max(1, weeklyHours * 4)) score += 1;
 
   // Small penalty for recent failures (active resources should have none).
   score -= r.failure_count;

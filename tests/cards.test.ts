@@ -10,9 +10,11 @@ import questionsJson from "../config/islam/questions.json";
 import libraryJson from "../library/resources.json";
 import type { Card } from "../worker/src/logic/types";
 
+type LibResource = { status: string; goals: string[] };
+
 function makeContext(production: boolean): CardsValidateContext {
   const activeCounts = new Map<string, number>();
-  for (const r of libraryJson.resources) {
+  for (const r of (libraryJson.resources as LibResource[])) {
     if (r.status !== "active") continue;
     for (const g of r.goals) activeCounts.set(g, (activeCounts.get(g) ?? 0) + 1);
   }

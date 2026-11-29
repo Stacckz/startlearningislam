@@ -1,0 +1,49 @@
+{
+  "id": "res_convert-care-find-support-for-converts-to-islam",
+  "url": "https://www.convertcare.org/",
+  "title": "Convert Care – find support for converts to Islam",
+  "creator": "Convert Muslim Foundation (UK charity 1187573)",
+  "summary": "UK directory of registered convert-care providers (shahada services, buddy/mentor, circles, counselling) searchable by locality, plus an international list of 10 groups in the US, Canada, Netherlands, Australia and New Zealand.",
+  "topics": [
+    "convert-care",
+    "directory",
+    "mentoring"
+  ],
+  "goals": [
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "reading",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "UK and Ireland (international list)",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "FAQ: applications not independently validated at sign-up. Search may ask for contact details and conversion stage, so not anonymous. International list carries a no-endorsement note.",
+  "anonymous_friendly": false,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [],
+  "confidence": "high",
+  "how_verified": "About and International pages fetched 2026-11-28; FAQ via snippet",
+  "type": "directory",
+  "framing": "support",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

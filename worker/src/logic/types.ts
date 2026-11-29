@@ -31,7 +31,10 @@ export type Tradition =
   | "shia"
   | "unstated";
 
-export type ResourceStatus = "active" | "suspect" | "hidden" | "archived";
+export type ResourceStatus = "active" | "suspect" | "hidden" | "archived" | "candidate";
+
+export type ResourceType = "learning" | "directory" | "live-help" | "helpline";
+export type Framing = "education" | "outreach" | "support" | "clinical";
 
 /** A curated resource in the library. URLs always come from here, never from model text. */
 export interface Resource {
@@ -48,7 +51,7 @@ export interface Resource {
   teaches_skills: string[];
   language: string;
   format: ResourceFormat;
-  est_hours: number;
+  est_hours: number | null;
   cost: Cost;
   registration_required: boolean;
   tradition: Tradition;
@@ -66,6 +69,19 @@ export interface Resource {
   red_flags?: string[];
   confidence?: Confidence;
   how_verified?: string;
+  // Part-1 classification fields.
+  type?: ResourceType;
+  framing?: Framing;
+  /** Free text shown to people; never sent to Gemini. */
+  tradition_stated?: string;
+  languages_available?: string[];
+  lead_source?: string;
+  // Helpline-only fields.
+  crisis_line?: boolean;
+  hours_timezone?: string;
+  official_url?: string;
+  numbers_verified?: boolean;
+  verified_on?: string;
 }
 
 export interface Goal {
@@ -150,6 +166,8 @@ export interface LibraryIndex {
   byId: Map<string, Resource>;
   /** Active resources as an array. */
   active: Resource[];
+  /** Candidate (unreviewed) resources — never served unless INCLUDE_CANDIDATES. */
+  candidates: Resource[];
   /** Valid goal codes. */
   goalCodes: Set<string>;
   /** Valid skill codes. */
@@ -194,13 +212,19 @@ export interface PlanStep {
   summary: string;
   format: ResourceFormat;
   level: Level;
-  estHours: number;
+  estHours: number | null;
   lastChecked: string;
   reason: string;
   /** Hours/schedule, shown for helplines. */
   hours?: string;
   /** Short neutral note (e.g. "Hours can change. Check the official page."). */
   note?: string;
+  /** Short neutral labels for red flags (e.g. "Asks for donations"). */
+  redFlags?: string[];
+  /** Framing label (e.g. "Run by an outreach group"). */
+  framingLabel?: string;
+  /** True when this is a candidate (unreviewed) resource. */
+  unreviewed?: boolean;
 }
 
 export interface PlanResponse {
@@ -209,6 +233,10 @@ export interface PlanResponse {
   person: PlanStep | null;
   generatedBy: "ai" | "deterministic";
   libraryVersion: string;
+  /** Directory resources (not learning steps) — "More places to look". */
+  morePlaces?: PlanStep[];
+  /** Honest message when a goal has no verified resources. */
+  fallbackMessage?: string;
 }
 
 /** A ranked candidate passed to the model. IDs are the only thing the model may return. */
@@ -218,7 +246,7 @@ export interface ShortlistItem {
   summary: string;
   format: ResourceFormat;
   level: Level;
-  estHours: number;
+  estHours: number | null;
   topics: string[];
   teachesSkills: string[];
 }

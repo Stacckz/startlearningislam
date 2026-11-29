@@ -1,0 +1,57 @@
+{
+  "id": "res_seekersguidance",
+  "url": "https://seekersguidance.org/",
+  "title": "SeekersGuidance",
+  "creator": "SeekersGuidance; founder Shaykh Faraz Rabbani",
+  "summary": "Online seminary with free courses and live classes taught by named scholars (e.g., Ustadh Abdullah Misra, Shaykh Abdul-Rahim Reasat). Courses at academy.seekersguidance.org need an account. English and Arabic.",
+  "topics": [
+    "courses",
+    "fiqh",
+    "aqidah",
+    "seerah"
+  ],
+  "goals": [
+    "belief-halal-haram",
+    "seerah",
+    "understand-quran",
+    "pray-wudu"
+  ],
+  "level": "beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en",
+    "ar"
+  ],
+  "format": "course",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": true,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "global (Canada, Türkiye centres)",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Leaders transparent. Record a tradition label only if a course page states one.",
+  "anonymous_friendly": false,
+  "contact_type": "email",
+  "hours_or_schedule": "Live classes listed for Term Three 2026 (checked 2026-11-28)",
+  "red_flags": [
+    "donation pressure (zakat, $1/day sponsorship)",
+    "paid private Arabic classes (snippet)"
+  ],
+  "confidence": "high",
+  "how_verified": "Homepage opened by research subagent 2026-11-28 (page modified 2026-08-10)",
+  "type": "learning",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

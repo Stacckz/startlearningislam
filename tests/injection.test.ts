@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { buildIndex } from "../worker/src/logic/config";
+import { testIndex } from "./fixtures";
 import { buildPrompt } from "../worker/src/logic/gemini";
 import type { Profile, ShortlistItem } from "../worker/src/logic/types";
 
-const index = buildIndex();
+const index = testIndex();
 
 const valid = {
   niche: "islam",

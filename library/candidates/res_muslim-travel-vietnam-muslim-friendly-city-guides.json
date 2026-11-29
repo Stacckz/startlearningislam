@@ -1,0 +1,50 @@
+{
+  "id": "res_muslim-travel-vietnam-muslim-friendly-city-guides",
+  "url": "https://www.muslimtravelvietnam.com/",
+  "title": "Muslim Travel Vietnam – Muslim-friendly city guides",
+  "creator": "Muslim Travel Vietnam (tour operator, Hanoi; licence 01-2020/2022/TCDL-GPLHQT)",
+  "summary": "Commercial tour site whose free 2026 guides list mosques and prayer spaces: Ho Chi Minh City mosques, Al-Noor Mosque in Hanoi, and a Da Nang surau above a halal restaurant (no purpose-built mosque per the guide).",
+  "topics": [
+    "mosque-finder",
+    "vietnam"
+  ],
+  "goals": [
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "reading",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "Vietnam",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Use only as a lead for Part 2/6. Confirm each mosque and community directly.",
+  "anonymous_friendly": true,
+  "contact_type": "none",
+  "hours_or_schedule": "",
+  "red_flags": [
+    "commercial tour marketing"
+  ],
+  "confidence": "low",
+  "how_verified": "Homepage opened by research subagent 2026-11-28; city guide URLs seen in search, not individually opened",
+  "type": "directory",
+  "framing": "education",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

@@ -1,0 +1,53 @@
+{
+  "id": "res_gainpeace-new-muslim-services",
+  "url": "https://www.gainpeace.com/new-muslim-services",
+  "title": "GainPeace – New Muslim Services",
+  "creator": "GainPeace (ICNA project, Oakbrook Terrace, IL)",
+  "summary": "US outreach group with a toll-free line for questions about Islam and a new-Muslim service: assigned mentor, one-to-one learning, how to pray, Arabic lessons, counseling. Revert-support contact is named.",
+  "topics": [
+    "new-muslim",
+    "mentoring",
+    "hotline"
+  ],
+  "goals": [
+    "find-mentor-community",
+    "pray-wudu",
+    "learn-arabic-language"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "mentor",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "United States",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Mainly an outreach group. Mentoring contact: Akram Shaikh (snippet). Confirm hours and time zone.",
+  "anonymous_friendly": true,
+  "contact_type": "phone",
+  "hours_or_schedule": "1-800-662-ISLAM; '9AM-9PM' (time zone not stated) per snippet, checked 2026-11-28",
+  "red_flags": [
+    "donation pressure (Donate button, zakat appeals)"
+  ],
+  "confidence": "medium",
+  "how_verified": "Page fetched 2026-11-28 (menu only rendered); service details from snippet of same URL",
+  "type": "live-help",
+  "framing": "outreach",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "",
+  "official_url": "",
+  "numbers_verified": false,
+  "verified_on": ""
+}

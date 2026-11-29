@@ -15,6 +15,10 @@
     "questions:validate": "tsx scripts/validate-questions.ts",
     "cards:validate": "tsx scripts/validate-cards.ts",
     "cards:promote": "tsx scripts/cards-promote.ts",
+    "review:list": "tsx scripts/review.ts list",
+    "review:promote": "tsx scripts/review.ts promote",
+    "review:reject": "tsx scripts/review.ts reject",
+    "check:part1": "tsx scripts/check-part1-urls.ts",
     "link-check": "tsx scripts/link-checker.ts",
     "discovery": "tsx scripts/discovery.ts"
   },

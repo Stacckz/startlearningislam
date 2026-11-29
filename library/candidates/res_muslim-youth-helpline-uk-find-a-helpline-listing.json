@@ -1,0 +1,49 @@
+{
+  "id": "res_muslim-youth-helpline-uk-find-a-helpline-listing",
+  "url": "https://findahelpline.com/organizations/muslim-youth-helpline-6fdccf45-4d13-4e41-b054-82ab8bb26e84",
+  "title": "Muslim Youth Helpline (UK) – Find A Helpline listing",
+  "creator": "Listing by ThroughLine Limited; service by Muslim Youth Helpline",
+  "summary": "Free, confidential, faith-based emotional support for young Muslims in the UK by phone and online chat, staffed by trained volunteers and peers. Covers anxiety, family, loneliness and self-harm, and supports people considering suicide.",
+  "topics": [
+    "helpline",
+    "youth",
+    "mental-health"
+  ],
+  "goals": [
+    "find-mentor-community"
+  ],
+  "level": "absolute-beginner",
+  "prereq_skills": [],
+  "teaches_skills": [],
+  "language": "en",
+  "languages_available": [
+    "en"
+  ],
+  "format": "helpline",
+  "est_hours": null,
+  "cost": "free",
+  "registration_required": false,
+  "tradition": "unstated",
+  "tradition_stated": "",
+  "region": "United Kingdom",
+  "reviewer": "",
+  "added_on": "2026-11-28",
+  "last_checked": "2026-11-28",
+  "status": "candidate",
+  "failure_count": 0,
+  "notes": "Confirm number, hours and chat on myh.org.uk before publishing. Find A Helpline has a Quick Exit button. NOTE FOR REVIEW: the report says this service supports people considering suicide but is a volunteer peer line, not a general crisis line — so crisis_line is set false; confirm against the official page.",
+  "anonymous_friendly": true,
+  "contact_type": "phone",
+  "hours_or_schedule": "4pm–10pm, seven days a week incl. holidays, not 24 hours (UK time), per myh.org.uk search excerpt; 0808 808 2008 also takes WhatsApp per NHS London Waiting Room. Checked 2026-11-28",
+  "red_flags": [],
+  "confidence": "medium",
+  "how_verified": "Find A Helpline page fetched 2026-11-28 ('Information verified by this helpline'); myh.org.uk not opened",
+  "type": "helpline",
+  "framing": "support",
+  "lead_source": "docs/research/part1-lead-sources.md",
+  "crisis_line": false,
+  "hours_timezone": "UK time",
+  "official_url": "https://myh.org.uk/",
+  "numbers_verified": false,
+  "verified_on": ""
+}

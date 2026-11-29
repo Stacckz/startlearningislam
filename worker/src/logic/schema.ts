@@ -21,8 +21,14 @@ export const CostSchema = z.enum(COSTS);
 export const TRADITIONS = ["general", "hanafi", "maliki", "shafii", "hanbali", "shia", "unstated"] as const;
 export const TraditionSchema = z.enum(TRADITIONS);
 
-export const STATUSES = ["active", "suspect", "hidden", "archived"] as const;
+export const STATUSES = ["active", "suspect", "hidden", "archived", "candidate"] as const;
 export const StatusSchema = z.enum(STATUSES);
+
+export const RESOURCE_TYPES = ["learning", "directory", "live-help", "helpline"] as const;
+export const ResourceTypeSchema = z.enum(RESOURCE_TYPES);
+
+export const FRAMINGS = ["education", "outreach", "support", "clinical"] as const;
+export const FramingSchema = z.enum(FRAMINGS);
 
 export const CONTACT_TYPES = ["none", "email", "phone", "chat", "whatsapp", "in-person"] as const;
 export const ContactTypeSchema = z.enum(CONTACT_TYPES);
@@ -77,37 +83,62 @@ export const ResourceSchema = z
     teaches_skills: z.array(codeSchema).max(20),
     language: languageCodeSchema,
     format: FormatSchema,
-    est_hours: z.number().positive().max(10000),
+    est_hours: z.number().positive().max(10000).nullable(),
     cost: CostSchema,
     registration_required: z.boolean(),
     tradition: TraditionSchema,
     region: z.string().max(100).nullable(),
-    reviewer: z.string().min(1).max(200),
+    reviewer: z.string().max(200),
     added_on: isoDateSchema,
     last_checked: isoDateSchema,
     status: StatusSchema,
     failure_count: z.number().int().min(0).max(1000),
     notes: z.string().max(2000),
-    // Optional live/private-help fields (added for the scale-probe).
+    // Optional live/private-help fields.
     anonymous_friendly: z.boolean().optional(),
     contact_type: ContactTypeSchema.optional(),
     hours_or_schedule: z.string().max(500).optional(),
     red_flags: z.array(z.string().min(1).max(200)).max(20).optional(),
     confidence: ConfidenceSchema.optional(),
     how_verified: z.string().max(500).optional(),
+    // Part-1 classification fields.
+    type: ResourceTypeSchema.optional(),
+    framing: FramingSchema.optional(),
+    /** Free text shown to people; never sent to Gemini. */
+    tradition_stated: z.string().max(500).optional(),
+    languages_available: z.array(languageCodeSchema).max(20).optional(),
+    lead_source: z.string().max(500).optional(),
+    // Helpline-only fields.
+    crisis_line: z.boolean().optional(),
+    hours_timezone: z.string().max(100).optional(),
+    official_url: z.url().max(2048).optional(),
+    numbers_verified: z.boolean().optional(),
+    verified_on: isoDateSchema.optional(),
   })
   .strict()
   .superRefine((r, ctx) => {
-    if (r.format === "helpline") {
+    if (r.format === "helpline" || r.type === "helpline") {
       if (!r.hours_or_schedule || r.hours_or_schedule.trim().length === 0) {
         ctx.addIssue({ code: "custom", message: `helpline ${r.id}: hours_or_schedule is required` });
       }
       if (!r.contact_type || r.contact_type === "none") {
         ctx.addIssue({ code: "custom", message: `helpline ${r.id}: contact_type is required` });
       }
-      if (r.status === "active" && r.confidence !== "high") {
-        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: active requires confidence "high"` });
+      if (!r.official_url) {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: official_url is required` });
       }
+      if (!r.hours_timezone) {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: hours_timezone is required` });
+      }
+      if (r.crisis_line === undefined) {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: crisis_line is required` });
+      }
+      if (r.status === "active" && (r.numbers_verified !== true || r.confidence !== "high")) {
+        ctx.addIssue({ code: "custom", message: `helpline ${r.id}: active requires numbers_verified and confidence "high"` });
+      }
+    }
+    if (r.status === "active" && r.reviewer.trim().length === 0) {
+      ctx.addIssue({ code: "custom", message: `resource ${r.id}: active requires a reviewer` });
     }
   });
 
